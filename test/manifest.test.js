@@ -44,3 +44,12 @@ test('CHANGELOG has the current version', () => {
   const { version } = json('package.json');
   assert.match(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8'), new RegExp(`## \\[?${version.replace(/\./g, '\\.')}`));
 });
+
+test('package-lock.json matches package.json (plugin installs check it)', () => {
+  const pkg = json('package.json');
+  const root = json('package-lock.json').packages[''];
+  assert.equal(root.version, pkg.version);
+  assert.deepEqual(root.peerDependencies || {}, pkg.peerDependencies || {});
+  assert.deepEqual(root.devDependencies || {}, pkg.devDependencies || {});
+  assert.deepEqual(root.dependencies || {}, pkg.dependencies || {});
+});

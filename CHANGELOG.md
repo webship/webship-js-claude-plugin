@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [Unreleased]
+
+### Fixed
+
+- `package-lock.json` now matches package.json (version and the optional webship-js peer). Claude Code warned about the mismatch when it installed the plugin. The npm package was not affected, because npm does not publish the lock file.
+
 ## [2.0.0] - 2027-01-01
 
 The plugin's version now follows webship-js's major line: plugin 2.0.x works with webship-js 2.0.x. There is no breaking change from 1.1.3.
