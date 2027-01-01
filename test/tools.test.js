@@ -2,7 +2,7 @@ import { after, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { call, cleanTmp, makeProject, rpc } from './helpers.js';
+import { FIXTURE, call, cleanTmp, makeProject, rpc } from './helpers.js';
 import { editConfig } from '../src/tools.js';
 import { matchesTags, parseFeature } from '../src/gherkin.js';
 import { fileURLToPath } from 'node:url';
@@ -280,6 +280,26 @@ describe('webshipjs_list_steps', () => {
     assert.equal(own.data.total, 2);
     const none = await call('webshipjs_list_steps', { project_dir: dir, category: 'nothing-like-this' });
     assert.equal(none.isError, true);
+  });
+
+  test('the steps resource finds a project in a sub-folder such as e2e/', async () => {
+    const repo = makeProject('steps-e2e-repo', { withPackages: false });
+    for (const f of fs.readdirSync(repo)) fs.rmSync(path.join(repo, f), { recursive: true, force: true });
+    fs.cpSync(FIXTURE, path.join(repo, 'e2e'), { recursive: true });
+    fs.mkdirSync(path.join(repo, 'src', 'node_modules', 'x'), { recursive: true });
+    const before = process.env.CLAUDE_PROJECT_DIR;
+    process.env.CLAUDE_PROJECT_DIR = repo;
+    try {
+      const res = await rpc('resources/read', { uri: 'webshipjs://steps/all' });
+      const text = res.result.contents[0].text;
+      assert.match(text, /^# Steps of e2e /);
+      assert.match(text, /I should see the demo badge/);
+      fs.rmSync(path.join(repo, 'e2e'), { recursive: true, force: true });
+      const none = await rpc('resources/read', { uri: 'webshipjs://steps/all' });
+      assert.match(none.result.contents[0].text, /No webship-js project found/);
+    } finally {
+      if (before === undefined) delete process.env.CLAUDE_PROJECT_DIR; else process.env.CLAUDE_PROJECT_DIR = before;
+    }
   });
 
   test('the steps resource reads the same list', async () => {

@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [1.1.3] - 2027-01-01
+
+### Fixed
+
+- The `webshipjs://steps/all` resource read only the folder Claude Code runs in, so with the tests in `e2e/` it answered that webship-js was not installed. It now uses the project root when webship-js is there. Otherwise it uses the first webship-js project found in a folder below it (a folder with a cucumber config and webship-js installed, a few levels deep, skipping `node_modules`). It names the project it read and any others it found.
+
 ## [1.1.2] - 2027-01-01
 
 ### Fixed
@@ -56,6 +62,7 @@ All notable changes to this project are listed here, newest first.
 - Standalone install with `claude mcp add --scope project`, which writes `.mcp.json`.
 - Unit tests for every tool against a tiny fixture project, and CI on Node.js 24 and 26.
 
+[1.1.3]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.3
 [1.1.2]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.2
 [1.1.1]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.1
 [1.1.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.0

@@ -107,3 +107,25 @@ export function dataDir(...parts) {
 
 /** Where the last run of a project is recorded (outside the project). */
 export const runRecordFile = (root) => path.join(dataDir('runs'), `${crypto.createHash('sha1').update(root).digest('hex').slice(0, 16)}.json`);
+
+const SKIP_DIRS = new Set(['node_modules', '.git', 'vendor', 'dist', 'build', 'coverage', 'tests_output', 'web', 'docroot']);
+
+/**
+ * The webship-js projects under base: folders with a cucumber config whose
+ * webship-js resolves (installed there or above). Searched a few levels deep,
+ * the project root first, so tests in e2e/ or tests-e2e/ are found.
+ */
+export function findProjects(base = baseDir(), { maxDepth = 4 } = {}) {
+  const found = [];
+  const visit = (dir, depth) => {
+    if (configFile(dir) && findPackage(dir, 'webship-js')) found.push(dir);
+    if (depth >= maxDepth) return;
+    let entries = [];
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (e.isDirectory() && !e.name.startsWith('.') && !SKIP_DIRS.has(e.name)) visit(path.join(dir, e.name), depth + 1);
+    }
+  };
+  visit(base, 0);
+  return found;
+}

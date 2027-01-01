@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { configFile, findPackage, inside, projectRoot, readJson, readSettings, rel, walk } from './project.js';
+import { baseDir, configFile, findPackage, findProjects, inside, projectRoot, readJson, readSettings, rel, walk } from './project.js';
 import { matchesTags, parseFeature } from './gherkin.js';
 import { allSteps, phrase, stepBlocks, stepMatcher } from './steps.js';
 import { attachFailurePages, collectResults, cucumberBin, failureSnapshot, failureText, reportRun, runCommand, saveRunRecord, tail } from './run.js';
@@ -477,12 +477,17 @@ export const resources = [
     uri: 'webshipjs://steps/all',
     name: 'steps-all',
     title: 'All webship-js steps',
-    description: 'Every step definition the project can use (webship-js, step packs, custom steps), one line each.',
+    description: 'Every step definition the project can use (webship-js, step packs, custom steps), one line each. Reads the webship-js project at the project root, or the first one found in a folder below it (such as e2e/).',
     mimeType: 'text/plain',
     async read() {
-      const steps = allSteps(projectRoot('.'));
-      if (!steps.length) return 'webship-js is not installed in this project: npm install webship-js';
-      return steps.map((s) => `${phrase(s)}  [${s.category}]`).join('\n');
+      // The project root when webship-js is there, else the first webship-js project found below it (e2e/, tests-e2e/...).
+      const base = baseDir();
+      const projects = findPackage(base, 'webship-js') ? [base] : findProjects(base);
+      if (!projects.length) return `No webship-js project found in ${base} or the folders below it (a folder with cucumber.js and webship-js installed). Install it with: npm install webship-js`;
+      const root = projects[0];
+      const steps = allSteps(root);
+      const head = [`# Steps of ${rel(base, root) || '.'} (webship-js project${projects.length > 1 ? `; also found: ${projects.slice(1).map((p) => rel(base, p)).join(', ')}; use webshipjs_list_steps with project_dir for those` : ''})`, ''];
+      return [...head, ...steps.map((s) => `${phrase(s)}  [${s.category}]`)].join('\n');
     },
   },
   {

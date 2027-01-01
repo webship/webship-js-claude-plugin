@@ -53,7 +53,7 @@ claude plugin install webship-js@webship --scope project
 To add just the eight tools to a project, register the server. `--scope project` writes it into `.mcp.json`:
 
 ```bash
-claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.1.2
+claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.1.3
 ```
 
 Or use a clone: `claude mcp add --scope project webship-js -- node /path/to/webship-js-claude-plugin/src/index.js`.
@@ -155,7 +155,7 @@ A remote server cannot run your local project. It can answer questions, though: 
 | `webshipjs_list_steps` | The step reference, read from the installed webship-js, every `@webship-js/*` step pack and the project's own steps. | `category`, `project_dir`, `search` |
 | `webshipjs_update_config` | Change `launchUrl`, `minWaitTime.page` and the step timeout in `cucumber.js`. | `project_dir`, `launch_url`, `min_wait_page`, `timeout` (ms) |
 
-Every tool takes `project_dir`, read against the Claude Code project (default `.`); no tool reaches outside it. Resources: `webshipjs://steps/all`, `webshipjs://tips`, and `webshipjs://books/{book}/{chapter}` (a book chapter, fetched from its public repository and cached for a day).
+Every tool takes `project_dir`, read against the Claude Code project (default `.`); no tool reaches outside it. Resources: `webshipjs://steps/all` (the steps of the webship-js project at the project root, or of the first one found in a folder below it, such as `e2e/`), `webshipjs://tips`, and `webshipjs://books/{book}/{chapter}` (a book chapter, fetched from its public repository and cached for a day).
 
 ### A failed run
 
