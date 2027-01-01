@@ -50,11 +50,13 @@ claude plugin install webship-js@webship --scope project
 
 ### Only the MCP server
 
-To add just the eight tools to a project, register the server. `--scope project` writes it into `.mcp.json`:
+To add just the eight tools to a project, register the server from [npm](https://www.npmjs.com/package/webship-js-claude-plugin). `--scope project` writes it into `.mcp.json`, the same line for every teammate:
 
 ```bash
-claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.1.3
+claude mcp add --scope project webship-js -- npx -y webship-js-claude-plugin
 ```
+
+Pin a version with `webship-js-claude-plugin@1.1.3`.
 
 Or use a clone: `claude mcp add --scope project webship-js -- node /path/to/webship-js-claude-plugin/src/index.js`.
 
