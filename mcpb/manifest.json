@@ -25,7 +25,7 @@
   "tools": [
     { "name": "webshipjs_setup", "description": "Create a webship-js test project." },
     { "name": "webshipjs_create_feature", "description": "Write a .feature file into tests/features/." },
-    { "name": "webshipjs_create_custom_step", "description": "Append a custom step definition." },
+    { "name": "webshipjs_create_custom_step", "description": "Add, change or remove a custom step definition." },
     { "name": "webshipjs_run_tests", "description": "Run the suite, a tag or a feature; list the failures with their failure pages." },
     { "name": "webshipjs_generate_report", "description": "Build and summarise the HTML or PDF report." },
     { "name": "webshipjs_list_features", "description": "List the feature files and their scenarios." },

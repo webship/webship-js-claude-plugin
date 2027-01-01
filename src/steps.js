@@ -73,3 +73,71 @@ export function allSteps(root) {
 
 /** One readable line for a step: its first example, else its pattern. */
 export const phrase = (s) => s.examples[0] || `${s.keyword} ${s.pattern}`;
+
+/** A RegExp for a step pattern as written in code: a regex literal or a Cucumber expression. */
+export function stepMatcher(pattern) {
+  const rx = pattern.match(/^\/(.+)\/([a-z]*)$/s);
+  if (rx) return new RegExp(rx[1], rx[2]);
+  const body = pattern.replace(/^['"`]|['"`]$/g, '')
+    .replace(/[.*+?^$()|[\]\\]/g, '\\$&')
+    .replace(/\{string\}/g, '(?:"[^"]*"|\'[^\']*\')').replace(/\{int\}/g, '-?\\d+').replace(/\{float\}/g, '-?[\\d.]+')
+    .replace(/\{word\}/g, '\\S+').replace(/\{\}/g, '.*');
+  return new RegExp(`^${body}$`);
+}
+
+// Characters after which a "/" starts a regular expression literal, not a division.
+const REGEX_BEFORE = /[(,=:[!&|?{};]\s*$|\breturn\s*$/;
+
+/** Where a call that opens at `open` (the index of its "(") closes: the index after ")". */
+function closeOf(src, open) {
+  let depth = 0;
+  for (let i = open; i < src.length; i += 1) {
+    const c = src[i];
+    const next = src[i + 1];
+    if (c === '/' && next === '/') { i = src.indexOf('\n', i); if (i < 0) return -1; continue; }
+    if (c === '/' && next === '*') { i = src.indexOf('*/', i + 2) + 1; if (i <= 0) return -1; continue; }
+    if (c === '"' || c === "'" || c === '`') {
+      for (i += 1; i < src.length && src[i] !== c; i += 1) if (src[i] === '\\') i += 1;
+      continue;
+    }
+    if (c === '/' && REGEX_BEFORE.test(src.slice(Math.max(0, i - 12), i))) {
+      let inClass = false;
+      for (i += 1; i < src.length; i += 1) {
+        if (src[i] === '\\') { i += 1; continue; }
+        if (src[i] === '[') inClass = true; else if (src[i] === ']') inClass = false;
+        else if (src[i] === '/' && !inClass) break;
+        else if (src[i] === '\n') break;
+      }
+      continue;
+    }
+    if (c === '(') depth += 1;
+    else if (c === ')') { depth -= 1; if (depth === 0) return i + 1; }
+  }
+  return -1;
+}
+
+/**
+ * The step definitions of a file with their extent: from the doc comment above (when
+ * there is one) to the end of the call and its semicolon. For editing custom.js.
+ */
+export function stepBlocks(src) {
+  const blocks = [];
+  for (const m of src.matchAll(DEFINITION)) {
+    const callStart = m.index + m[0].indexOf(m[1]);
+    const open = src.indexOf('(', callStart);
+    const close = closeOf(src, open);
+    if (close < 0) continue;
+    let end = close;
+    if (src[end] === ';') end += 1;
+    if (src[end] === '\n') end += 1;
+    let start = src.lastIndexOf('\n', callStart - 1) + 1;
+    const before = src.slice(0, start);
+    const docEnd = before.lastIndexOf('*/');
+    if (docEnd >= 0 && !before.slice(docEnd + 2).trim()) {
+      const docStart = before.lastIndexOf('/**', docEnd);
+      if (docStart >= 0) start = src.lastIndexOf('\n', docStart - 1) + 1;
+    }
+    blocks.push({ start, end, keyword: m[1], pattern: m[2], line: src.slice(0, callStart).split('\n').length });
+  }
+  return blocks;
+}

@@ -81,8 +81,44 @@ describe('webshipjs_create_custom_step', () => {
     const before = read(dir, 'tests/step-definitions/custom.js');
     const bad = await call('webshipjs_create_custom_step', { project_dir: dir, step_code: "Then('x', function ( {" });
     assert.equal(bad.isError, true);
-    assert.match(bad.text, /does not compile/);
+    assert.match(bad.text, /would not compile/);
     assert.equal(read(dir, 'tests/step-definitions/custom.js'), before);
+  });
+});
+
+describe('webshipjs_create_custom_step: replace and remove', () => {
+  const step = (name) => `/**\n * Press the ${name} button.\n *\n * Example #1: When I press the big button\n */\nWhen(/^(?:I |we )*press the big button$/, async function () {\n  await this.page.getByRole('button', { name: '${name}' }).click();\n});`;
+
+  test('replace swaps the step a phrase matches, doc comment included', async () => {
+    const dir = makeProject('custom-replace');
+    await call('webshipjs_create_custom_step', { project_dir: dir, step_code: step('Sav') });
+    const r = await call('webshipjs_create_custom_step', { project_dir: dir, mode: 'replace', match: 'When I press the big button', step_code: step('Save') });
+    assert.equal(r.isError, false, r.text);
+    const src = read(dir, 'tests/step-definitions/custom.js');
+    assert.ok(src.includes("name: 'Save'"));
+    assert.ok(!src.includes("name: 'Sav'"));
+    assert.equal(src.match(/Press the Save button/g).length, 1);
+    assert.equal((src.match(/press the big button\$/g) || []).length, 1);
+    assert.match(src, /I should see \{string\}/);
+  });
+
+  test('replace by pattern text, remove, and the errors', async () => {
+    const dir = makeProject('custom-remove');
+    const none = await call('webshipjs_create_custom_step', { project_dir: dir, mode: 'replace', match: 'I fly to the moon', step_code: step('x') });
+    assert.equal(none.isError, true);
+    assert.match(none.text, /No custom step matches/);
+    assert.match(none.text, /I am on \{string\}/);
+    const byPattern = await call('webshipjs_create_custom_step', { project_dir: dir, mode: 'replace', match: "I should see {string}", step_code: "Then('I should see {string}', function (t) { if (!this.text.includes(t)) throw new Error('missing ' + t); });" });
+    assert.equal(byPattern.isError, false, byPattern.text);
+    const removed = await call('webshipjs_create_custom_step', { project_dir: dir, mode: 'remove', match: 'I am on "/"' });
+    assert.equal(removed.isError, false, removed.text);
+    const src = read(dir, 'tests/step-definitions/custom.js');
+    assert.doesNotMatch(src, /I am on \{string\}/);
+    assert.match(src, /AfterStep/);
+    const bad = await call('webshipjs_create_custom_step', { project_dir: dir, mode: 'replace', match: 'I should see "x"', step_code: "Then('x', function ( {" });
+    assert.equal(bad.isError, true);
+    const noCode = await call('webshipjs_create_custom_step', { project_dir: dir, mode: 'replace', match: 'x' });
+    assert.match(noCode.text, /step_code is required/);
   });
 });
 

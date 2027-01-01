@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { configFile, findPackage, inside, projectRoot, readJson, readSettings, rel, walk } from './project.js';
 import { matchesTags, parseFeature } from './gherkin.js';
-import { allSteps, phrase } from './steps.js';
+import { allSteps, phrase, stepBlocks, stepMatcher } from './steps.js';
 import { collectResults, cucumberBin, failureSnapshot, failureText, runCommand, tail } from './run.js';
 
 const DEFAULTS = {
@@ -176,24 +176,54 @@ export const tools = [
 
   {
     name: 'webshipjs_create_custom_step',
-    title: 'Add a custom step definition',
-    description: 'Append a custom step definition (JavaScript using Given/When/Then from @cucumber/cucumber) to tests/step-definitions/custom.js. The code is checked for syntax errors first and nothing is written if it does not compile.',
-    annotations: { destructiveHint: false, openWorldHint: false },
+    title: 'Add, change or remove a custom step definition',
+    description: 'Manage the custom step definitions in tests/step-definitions/custom.js (JavaScript using Given/When/Then from @cucumber/cucumber). mode "append" (default) adds step_code at the end. mode "replace" swaps the existing step that match names for step_code, with its doc comment. mode "remove" deletes it. match is a phrase the step handles (such as: I press the "Save" button) or a piece of its pattern. The file is checked for syntax errors first and nothing is written if it would not compile.',
+    annotations: { destructiveHint: true, openWorldHint: false },
     inputSchema: obj({
       project_dir: projectDirProp,
-      step_code: { type: 'string', minLength: 1, description: "Such as: Then('I should see the cart badge {string}', async function (n) { ... });" },
-    }, ['step_code']),
-    async handler({ project_dir, step_code }) {
+      step_code: { type: 'string', description: "The step, with its doc comment. Such as: Then('the cart badge should show {int}', async function (n) { ... }); Required for append and replace." },
+      mode: { type: 'string', enum: ['append', 'replace', 'remove'], default: 'append' },
+      match: { type: 'string', description: 'For replace and remove: a phrase the existing step matches, or text of its pattern.' },
+    }),
+    async handler({ project_dir, step_code, mode, match }) {
       const root = projectRoot(project_dir);
-      const file = path.join(root, 'tests/step-definitions/custom.js');
-      if (!fs.existsSync(file)) return { isError: true, summary: 'No tests/step-definitions/custom.js: run webshipjs_setup first.' };
+      const rel_ = 'tests/step-definitions/custom.js';
+      const file = path.join(root, rel_);
+      if (!fs.existsSync(file)) return { isError: true, summary: `No ${rel_}: run webshipjs_setup first.` };
+      if (mode !== 'remove' && !(step_code && step_code.trim())) return { isError: true, summary: `step_code is required for mode "${mode}".` };
       const before = fs.readFileSync(file, 'utf8');
-      const after = `${before.replace(/\s*$/, '\n')}\n${step_code.trim()}\n`;
+      let after;
+      let line;
+      let replaced = null;
+      if (mode === 'append') {
+        after = `${before.replace(/\s*$/, '\n')}\n${step_code.trim()}\n`;
+        line = before.replace(/\s*$/, '\n').split('\n').length + 1;
+      } else {
+        if (!match || !match.trim()) return { isError: true, summary: `match is required for mode "${mode}": a phrase the step handles, or text of its pattern.` };
+        const blocks = stepBlocks(before);
+        const phrase = match.trim().replace(/^(Given|When|Then|And|But)\s+/, '');
+        const hits = blocks.filter((b) => {
+          if (b.pattern.includes(match.trim())) return true;
+          try { return stepMatcher(b.pattern).test(phrase); } catch { return false; }
+        });
+        if (!hits.length) {
+          return { isError: true, summary: `No custom step matches "${match}". Steps in ${rel_}:\n${blocks.map((b) => `  line ${b.line}: ${b.keyword} ${b.pattern}`).join('\n') || '  (none)'}` };
+        }
+        if (hits.length > 1) {
+          return { isError: true, summary: `"${match}" matches ${hits.length} steps; give more of the pattern:\n${hits.map((b) => `  line ${b.line}: ${b.keyword} ${b.pattern}`).join('\n')}` };
+        }
+        const [b] = hits;
+        replaced = `${b.keyword} ${b.pattern}`;
+        line = b.line;
+        after = mode === 'remove'
+          ? `${before.slice(0, b.start)}${before.slice(b.end).replace(/^\n+/, before.slice(0, b.start).endsWith('\n\n') ? '' : '\n')}`
+          : `${before.slice(0, b.start)}${step_code.trim()}\n${before.slice(b.end)}`;
+      }
       const problem = compiles(after);
-      if (problem) return { isError: true, summary: `Not written: the step code does not compile: ${problem}` };
+      if (problem) return { isError: true, summary: `Not written: ${rel_} would not compile: ${problem}` };
       fs.writeFileSync(file, after);
-      const line = before.replace(/\s*$/, '\n').split('\n').length + 1;
-      return { summary: `Appended to tests/step-definitions/custom.js at line ${line}.`, data: { file: 'tests/step-definitions/custom.js', line } };
+      const verb = { append: `Appended to ${rel_} at line ${line}.`, replace: `Replaced the step at line ${line} of ${rel_} (${replaced}).`, remove: `Removed the step at line ${line} of ${rel_} (${replaced}).` }[mode];
+      return { summary: verb, data: { file: rel_, mode, line, replaced } };
     },
   },
 
@@ -340,7 +370,7 @@ export const tools = [
   {
     name: 'webshipjs_list_steps',
     title: 'Step definition reference',
-    description: 'The step definitions the project can use, read from the installed webship-js, any @webship-js/* step pack and tests/step-definitions. category is a step file name (navigation, form, field, action, assertion, wait, web-first, api, a11y, iframe, ...), a pack name, "project" for custom steps, or "all". Call with category "categories" to list the categories. search filters by words in the phrase, pattern or description.',
+    description: 'The step definitions the project can use, read from the installed webship-js, any @webship-js/* step pack and tests/step-definitions. category is a step file name: action (click, press, follow, attach a file), form (fill in, select, check, radio), field (field states, special fields), input (hover, pointer, double-click), keyboard (keys), assertion (should see text, elements), web-first (visible, count, text, value, attribute, class), element (order, position, attributes), link (link targets), wait, navigation, path (URL and path), modal, dialog (browser alerts), iframe, table, api, rest, response (status, headers), network, cookie, storage, auth, a11y, screenshot, video, responsive, scroll, selectors, clock, javascript, xml, yaml, file-download, metatag, debug; or a pack name, "project" for custom steps, or "all". Call with category "categories" to list the categories. search filters by words in the phrase, pattern or description.',
     annotations: { readOnlyHint: true, openWorldHint: false },
     inputSchema: obj({
       category: { type: 'string', default: 'categories', description: 'A category, a pack name, "project", "all" or "categories".' },

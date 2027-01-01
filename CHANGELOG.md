@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [1.1.1] - 2027-01-01
+
+### Added
+
+- `webshipjs_create_custom_step` can change or remove a custom step: `mode` `replace` or `remove`, with `match` set to a phrase the step handles or text of its pattern. The step's doc comment goes with it. The tool keeps its name from the book.
+- The webship-js-docs and webship-js-steps skills, and the `webshipjs_list_steps` description, say which step file holds which steps (clicks and presses are in `action`).
+- `mcpName` in package.json, for the official MCP Registry.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added
@@ -41,5 +49,6 @@ All notable changes to this project are listed here, newest first.
 - Standalone install with `claude mcp add --scope project`, which writes `.mcp.json`.
 - Unit tests for every tool against a tiny fixture project, and CI on Node.js 24 and 26.
 
+[1.1.1]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.1
 [1.1.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.0.0

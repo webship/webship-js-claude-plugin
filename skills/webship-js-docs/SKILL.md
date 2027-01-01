@@ -10,12 +10,40 @@ The docs of webship-js 2.0.x (https://webship.co/docs/webship-js/2.0.x), kept as
 
 ## How to find a step phrase
 
-1. Pick the step file by what the step does: navigation, form, field, action, assertion, web-first, wait, modal, dialog, iframe, table, link, api, rest, response, network, cookie, storage, auth, a11y, screenshot, video, responsive, scroll, keyboard, selectors, clock, javascript, xml, yaml, file-download, metatag, path, element, input, debug.
+1. Pick the step file by what the step does, with the table below (clicks are in `action`).
 2. Open `references/steps-<file>.md` and copy the phrase of a real example. Change only the quoted values. Every phrase here was read from the webship-js code, with its regular expression.
 3. With the plugin's MCP server, `webshipjs_list_steps` (with `category` or `search`) lists the same steps from the version the project really has installed; it wins when the two differ.
 4. For a platform (Drupal, WordPress, Laravel, ...), also check the **webship-js-step-packs** skill.
 
 Never invent a phrase: an unmatched line is an `undefined` step.
+
+## Which file holds which step
+
+Click and press steps are in **action**, not in a "click" file. Look here first:
+
+| To... | File |
+| --- | --- |
+| click a link or button, press a button, follow a link, attach a file, act in a table row | `action` |
+| fill in fields, select from a list, check or uncheck, pick a radio button | `form` |
+| check a field's state (empty, required, invalid), colour, date, WYSIWYG and multi-value fields | `field` |
+| hover, move the pointer, double-click, drag | `input` |
+| press keys | `keyboard` |
+| see or not see text, an element, text in an element or a row | `assertion` |
+| auto-waiting checks: visible, hidden, count, text, value, attribute, class, enabled | `web-first` |
+| element order, position in the viewport, attributes that exist | `element` |
+| links and their targets | `link` |
+| wait for an element, a text, a URL, the page, AJAX | `wait` |
+| open pages, go back and forward, reload, the homepage | `navigation` |
+| the current path and URL parameters | `path` |
+| HTML modals; browser alerts, confirms and prompts | `modal`; `dialog` |
+| iframes; table rows and columns | `iframe`; `table` |
+| API and REST calls; response status and headers | `api`, `rest`; `response` |
+| mock or block network requests, go offline | `network` |
+| cookies, local and session storage, saved logins | `cookie`, `storage`, `auth` |
+| accessibility checks | `a11y` |
+| screenshots, video, viewport sizes, scrolling | `screenshot`, `video`, `responsive`, `scroll` |
+| named selectors and spatial checks (above, below, inside) | `selectors` |
+| frozen time, JavaScript errors, XML, YAML, downloads, meta tags, printing for debug | `clock`, `javascript`, `xml`, `yaml`, `file-download`, `metatag`, `debug` |
 
 ## Index
 
