@@ -1,7 +1,7 @@
 {
   "name": "webship-js-claude-plugin",
   "mcpName": "io.github.webship/webship-js-claude-plugin",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "The expert in automated functional testing with Cucumber.js and Playwright, through webship-js: a Claude Code plugin with agents, skills (the webship-js docs, every step pack, two books) and an MCP server that runs a suite, a tag or a feature and lists the failure pages.",
   "type": "module",
   "main": "src/index.js",

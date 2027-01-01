@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [1.1.2] - 2027-01-01
+
+### Fixed
+
+- `webshipjs_generate_report` listed failure screenshots left over from earlier runs. It now lists only the failure pages of the run that wrote the report. It knows them from a run record that `webshipjs_run_tests` keeps in the plugin's data folder, or, for a run made elsewhere, from the file times. The result says which run and how many older pages were left out.
+- `webshipjs_run_tests` says that its failure pages are only the files this run saved.
+
 ## [1.1.1] - 2027-01-01
 
 ### Added
@@ -49,6 +56,7 @@ All notable changes to this project are listed here, newest first.
 - Standalone install with `claude mcp add --scope project`, which writes `.mcp.json`.
 - Unit tests for every tool against a tiny fixture project, and CI on Node.js 24 and 26.
 
+[1.1.2]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.2
 [1.1.1]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.1
 [1.1.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.0.0

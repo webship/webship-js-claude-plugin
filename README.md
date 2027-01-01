@@ -53,7 +53,7 @@ claude plugin install webship-js@webship --scope project
 To add just the eight tools to a project, register the server. `--scope project` writes it into `.mcp.json`:
 
 ```bash
-claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.1.1
+claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.1.2
 ```
 
 Or use a clone: `claude mcp add --scope project webship-js -- node /path/to/webship-js-claude-plugin/src/index.js`.
@@ -150,7 +150,7 @@ A remote server cannot run your local project. It can answer questions, though: 
 | `webshipjs_create_feature` | Write a `.feature` file into `tests/features/`. Will not replace a file unless `overwrite` is true. | `project_dir`, `filename`, `content`, `overwrite` |
 | `webshipjs_create_custom_step` | Add a step definition to `tests/step-definitions/custom.js`, or change or remove one: `mode` `replace` or `remove` with `match`, a phrase the step handles. Checks the syntax before it writes. | `project_dir`, `step_code`, `mode` (`append`, `replace`, `remove`), `match` |
 | `webshipjs_run_tests` | Run the suite with the project's own cucumber-js: everything, a tag expression, one feature (or `file:line`), or a scenario name. Returns passed or failed, the counts, and for each failure the step, the error, the failure screenshot and the failure page, plus the report paths. | `project_dir`, `tags`, `feature`, `name`, `timeout` (s) |
-| `webshipjs_generate_report` | Build the HTML (or PDF) report from the last run with webship-js `generate-reports`, and summarise it with the failures and their failure pages. | `project_dir`, `format` (`html`, `pdf`, `all`) |
+| `webshipjs_generate_report` | Build the HTML (or PDF) report from the last run with webship-js `generate-reports`, and summarise it with the failures and their failure pages. It lists only the failure pages of the run that wrote the report (from the run record, or by file time for a run made elsewhere), and says so. | `project_dir`, `format` (`html`, `pdf`, `all`) |
 | `webshipjs_list_features` | List the feature files with their scenario counts, tags and scenarios (name and line). | `project_dir`, `tags` |
 | `webshipjs_list_steps` | The step reference, read from the installed webship-js, every `@webship-js/*` step pack and the project's own steps. | `category`, `project_dir`, `search` |
 | `webshipjs_update_config` | Change `launchUrl`, `minWaitTime.page` and the step timeout in `cucumber.js`. | `project_dir`, `launch_url`, `min_wait_page`, `timeout` (ms) |

@@ -2,6 +2,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
 
 /** The folder project_dir is read against: the Claude Code project, else the server's cwd. */
 export const baseDir = () => process.env.CLAUDE_PROJECT_DIR || process.cwd();
@@ -94,3 +96,14 @@ export function walk(dir, test, { maxDepth = 12 } = {}) {
 }
 
 export const plain = (s) => String(s).replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '');
+
+/** The plugin's own data folder: Claude Code's plugin data dir, else the temp folder. */
+export function dataDir(...parts) {
+  const base = process.env.CLAUDE_PLUGIN_DATA || path.join(os.tmpdir(), 'webship-js-claude-plugin');
+  const dir = path.join(base, ...parts);
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+/** Where the last run of a project is recorded (outside the project). */
+export const runRecordFile = (root) => path.join(dataDir('runs'), `${crypto.createHash('sha1').update(root).digest('hex').slice(0, 16)}.json`);

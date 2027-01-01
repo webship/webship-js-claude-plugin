@@ -5,6 +5,7 @@ import path from 'node:path';
 import { call, cleanTmp, makeProject, rpc } from './helpers.js';
 import { editConfig } from '../src/tools.js';
 import { matchesTags, parseFeature } from '../src/gherkin.js';
+import { fileURLToPath } from 'node:url';
 
 after(cleanTmp);
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8');
@@ -200,6 +201,43 @@ describe('webshipjs_generate_report', () => {
     assert.ok(fs.existsSync(path.join(dir, 'tests/reports/cucumber_report.html')));
     assert.equal(r.data.failures[0].pages.length, 1);
     assert.match(r.text, /5 scenarios: 4 passed, 1 failed/);
+  });
+});
+
+describe('webshipjs_generate_report: only the failure pages of the report run', () => {
+  const oldPage = (dir) => {
+    const f = path.join(dir, 'tests/screenshots/failed_20261231_090000.cart--checkout.feature_11.png');
+    fs.writeFileSync(f, 'old');
+    const past = new Date(Date.now() - 3 * 60 * 60 * 1000);
+    fs.utimesSync(f, past, past);
+    return 'tests/screenshots/failed_20261231_090000.cart--checkout.feature_11.png';
+  };
+
+  test('after webshipjs_run_tests, from the run record', async () => {
+    const dir = makeProject('report-run');
+    const old = oldPage(dir);
+    const run = await call('webshipjs_run_tests', { project_dir: dir });
+    assert.ok(!run.data.failurePages.includes(old));
+    assert.match(run.text, /only the files this run saved/);
+    const r = await call('webshipjs_generate_report', { project_dir: dir });
+    assert.equal(r.data.run.source, 'run record');
+    assert.ok(!r.data.failurePages.includes(old), r.data.failurePages.join());
+    assert.ok(!r.data.failures[0].screenshots.includes(old));
+    assert.equal(r.data.failures[0].screenshots.length, 1);
+    assert.match(r.text, /only those of the run that wrote this report/);
+  });
+
+  test('after a run made elsewhere, from the file times', async () => {
+    const dir = makeProject('report-times');
+    const old = oldPage(dir);
+    const { execFileSync } = await import('node:child_process');
+    const bin = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'node_modules', '@cucumber', 'cucumber', 'bin', 'cucumber.js');
+    try { execFileSync(process.execPath, [bin], { cwd: dir, stdio: 'ignore' }); } catch { /* the run fails on purpose */ }
+    const r = await call('webshipjs_generate_report', { project_dir: dir });
+    assert.equal(r.data.run.source, 'file times');
+    assert.ok(!r.data.failurePages.includes(old));
+    assert.equal(r.data.failurePages.length, 2);
+    assert.match(r.text, /1 older one is left out/);
   });
 });
 

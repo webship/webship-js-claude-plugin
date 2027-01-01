@@ -9,6 +9,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURE = path.join(here, 'fixtures', 'tiny-project');
 // Inside the repository, so the fixture finds the repository's @cucumber/cucumber.
 export const TMP = path.join(here, '.tmp');
+// The plugin's data folder (run records, book cache) stays inside the test folder.
+process.env.CLAUDE_PLUGIN_DATA = path.join(TMP, 'plugin-data');
 
 let n = 0;
 /** A fresh copy of the tiny fixture project. */

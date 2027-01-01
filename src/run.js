@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { findPackage, plain, readJson, readSettings, rel } from './project.js';
+import { findPackage, plain, readJson, readSettings, rel, runRecordFile } from './project.js';
 
 /**
  * Run a command with stdin closed, collecting its output. The whole process group
@@ -164,6 +164,36 @@ export function collectResults(root, since, before = null) {
   const files = failureFiles(root, settings, before);
   const otherFailureFiles = summary && summary.failures ? attachFailurePages(summary.failures, files) : files;
   return { settings, reports, summary, failureFiles: files, otherFailureFiles };
+}
+
+/** Record a run, so the report tool can tell its failure pages from older ones. */
+export function saveRunRecord(root, record) {
+  fs.writeFileSync(runRecordFile(root), `${JSON.stringify({ root, ...record }, null, 2)}\n`);
+}
+
+/**
+ * The run that wrote the JSON report, and the failure pages of that run only:
+ * from the run record when webshipjs_run_tests made the run, else from the file
+ * times (a page saved between the run's start, the report time less the run's
+ * length, and the report time).
+ */
+export function reportRun(root, settings, summary) {
+  const json = path.resolve(root, settings.reportJson);
+  const reportTime = fs.statSync(json).mtimeMs;
+  let record = null;
+  try { record = JSON.parse(fs.readFileSync(runRecordFile(root), 'utf8')); } catch { /* no record */ }
+  if (record && record.root === root && Math.abs(record.reportTime - reportTime) < 2000) {
+    const files = (record.failurePages || []).filter((f) => fs.existsSync(path.resolve(root, f)));
+    return { startedAt: new Date(record.startedAt).toISOString(), finishedAt: new Date(record.finishedAt).toISOString(), source: 'run record', files };
+  }
+  const lengthMs = ((summary && summary.durationSeconds) || 0) * 1000;
+  const start = reportTime - lengthMs - 30000;
+  const all = failureSnapshot(root, settings);
+  const files = [...all.keys()].filter((f) => {
+    const t = fs.statSync(path.resolve(root, f)).mtimeMs;
+    return t >= start && t <= reportTime + 5000;
+  }).sort();
+  return { startedAt: new Date(start).toISOString(), finishedAt: new Date(reportTime).toISOString(), source: 'file times', files, older: all.size - files.length };
 }
 
 /** The last lines of a long output. */

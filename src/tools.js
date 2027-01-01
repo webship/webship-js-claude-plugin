@@ -8,7 +8,7 @@ import vm from 'node:vm';
 import { configFile, findPackage, inside, projectRoot, readJson, readSettings, rel, walk } from './project.js';
 import { matchesTags, parseFeature } from './gherkin.js';
 import { allSteps, phrase, stepBlocks, stepMatcher } from './steps.js';
-import { collectResults, cucumberBin, failureSnapshot, failureText, runCommand, tail } from './run.js';
+import { attachFailurePages, collectResults, cucumberBin, failureSnapshot, failureText, reportRun, runCommand, saveRunRecord, tail } from './run.js';
 
 const DEFAULTS = {
   // Seconds. Tool inputs override these; so do the environment variables.
@@ -268,7 +268,10 @@ export const tools = [
         if (wrapper) fs.rmSync(path.dirname(wrapper), { recursive: true, force: true });
       }
       if (wrapper) args[2] = path.basename(cfg), args.push(feature);
-      const { reports, summary, otherFailureFiles, failureFiles } = collectResults(root, since, before);
+      const { reports, summary, otherFailureFiles, failureFiles, settings } = collectResults(root, since, before);
+      if (reports.json && reports.json.fresh) {
+        saveRunRecord(root, { startedAt: since + 1000, finishedAt: Date.now(), reportTime: fs.statSync(path.resolve(root, settings.reportJson)).mtimeMs, failurePages: failureFiles });
+      }
       const passed = run.code === 0 && !run.timedOut;
       const command = `npx cucumber-js ${args.slice(1).map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ')}`;
       const counts = summary && summary.counts;
@@ -280,6 +283,7 @@ export const tools = [
       if (counts) lines.push(`Scenarios: ${counts.scenarios} (${counts.passed} passed, ${counts.failed} failed${counts.undefined ? `, ${counts.undefined} undefined` : ''}${counts.skipped ? `, ${counts.skipped} skipped` : ''}${counts.pending ? `, ${counts.pending} pending` : ''})`);
       if (failures.length) lines.push('', 'Failures:', failureText(failures));
       if (otherFailureFiles.length) lines.push('', `Other failure pages saved: ${otherFailureFiles.join(', ')}`);
+      if (failureFiles.length) lines.push('', 'Failure pages: only the files this run saved; older ones are left out.');
       const reportList = Object.entries(reports).filter(([, r]) => r.fresh).map(([k, r]) => `${k.toUpperCase()} ${r.path}`);
       if (reportList.length) lines.push('', `Reports: ${reportList.join(', ')}`);
       if (!passed && (!counts || !failures.length)) lines.push('', 'Output:', tail(run.output, DEFAULTS.outputLines));
@@ -305,7 +309,7 @@ export const tools = [
   {
     name: 'webshipjs_generate_report',
     title: 'Generate the test report',
-    description: 'Build the HTML (and optionally PDF) report from the last run\'s tests/reports/cucumber_report.json with webship-js generate-reports, and summarise it: pass/fail counts, failure details with their failure pages, and the report paths.',
+    description: 'Build the HTML (and optionally PDF) report from the last run\'s tests/reports/cucumber_report.json with webship-js generate-reports, and summarise it: pass/fail counts, failure details with their failure pages (only those of the run that wrote the report, never older ones), and the report paths.',
     annotations: { destructiveHint: false, openWorldHint: false },
     inputSchema: obj({
       project_dir: projectDirProp,
@@ -325,18 +329,23 @@ export const tools = [
       } else {
         note = 'webship-js is not installed here, so no HTML report was built; the summary is read from the JSON report.';
       }
-      const { reports, summary, failureFiles } = collectResults(root, 0);
+      const { reports, summary } = collectResults(root, 0);
       if (!summary || summary.error) return { isError: true, summary: summary ? summary.error : 'The JSON report could not be read.' };
       const { counts, failures } = summary;
+      // Only the failure pages of the run that wrote this report, not those of older runs.
+      const run = reportRun(root, settings, summary);
+      const leftOver = attachFailurePages(failures, run.files);
       const lines = [
         `${counts.scenarios} scenario${counts.scenarios === 1 ? '' : 's'}: ${counts.passed} passed, ${counts.failed} failed${counts.undefined ? `, ${counts.undefined} undefined` : ''}${counts.skipped ? `, ${counts.skipped} skipped` : ''}.`,
       ];
       if (failures.length) lines.push('', 'Failures:', failureText(failures));
+      if (leftOver.length) lines.push('', `Other failure pages of this run: ${leftOver.join(', ')}`);
       lines.push('', `Reports: ${Object.entries(reports).map(([k, r]) => `${k.toUpperCase()} ${r.path}`).join(', ')}`);
+      lines.push('', `Failure pages: only those of the run that wrote this report (${run.startedAt} to ${run.finishedAt}, from the ${run.source}); ${run.older === 1 ? '1 older one is left out.' : run.older ? `${run.older} older ones are left out.` : 'older ones are left out.'}`);
       if (note) lines.push('', note);
       return {
         summary: lines.join('\n'),
-        data: { counts, failures, failurePages: failureFiles, reports: Object.fromEntries(Object.entries(reports).map(([k, r]) => [k, r.path])), note: note || undefined },
+        data: { counts, failures, failurePages: run.files, run: { startedAt: run.startedAt, finishedAt: run.finishedAt, source: run.source }, reports: Object.fromEntries(Object.entries(reports).map(([k, r]) => [k, r.path])), note: note || undefined },
       };
     },
   },
