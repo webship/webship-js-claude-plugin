@@ -1,0 +1,53 @@
+{
+  "name": "webship-js-claude-plugin",
+  "version": "1.0.0",
+  "description": "The webship-js test tools for Claude Code: an MCP server and Claude Code plugin that runs a webship-js suite, a tag or a feature and returns structured results with the failure pages.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "webship-js-claude-plugin": "src/index.js"
+  },
+  "files": [
+    "src/",
+    ".claude-plugin/",
+    "assets/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "webship-js",
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "claude-code-plugin",
+    "cucumber",
+    "playwright",
+    "bdd",
+    "testing"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/webship-js-claude-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/webship-js-claude-plugin/issues"
+  },
+  "homepage": "https://github.com/webship/webship-js-claude-plugin",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "webship-js",
+  "displayName": "Webship-js",
+  "version": "1.0.0",
+  "description": "The webship-js test tools: set up a project, write features and custom steps, run the suite, a tag or a feature, and read the failures with their screenshots and failure pages.",
+  "author": {
+    "name": "Webship",
+    "url": "https://webship.co"
+  },
+  "homepage": "https://github.com/webship/webship-js-claude-plugin",
+  "repository": "https://github.com/webship/webship-js-claude-plugin",
+  "license": "MIT",
+  "keywords": ["webship-js", "testing", "bdd", "cucumber", "playwright", "mcp"],
+  "mcpServers": {
+    "webship-js": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/src/index.js"]
+    }
+  }
+}

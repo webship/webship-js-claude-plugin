@@ -1,0 +1,262 @@
+import { after, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { call, cleanTmp, makeProject, rpc } from './helpers.js';
+import { editConfig } from '../src/tools.js';
+import { matchesTags, parseFeature } from '../src/gherkin.js';
+
+after(cleanTmp);
+const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8');
+
+describe('webshipjs_setup', () => {
+  test('uses the installed webship-js scaffold and sets the launch URL and page wait', async () => {
+    const dir = makeProject('setup');
+    fs.rmSync(path.join(dir, 'cucumber.js'));
+    fs.rmSync(path.join(dir, 'tests'), { recursive: true });
+    const r = await call('webshipjs_setup', { project_dir: dir, launch_url: 'https://mystore.example', min_wait_page: 1500, install: false });
+    assert.equal(r.isError, false, r.text);
+    assert.equal(r.data.webshipJs, '2.0.0-fixture');
+    assert.match(read(dir, 'cucumber.js'), /launchUrl: process\.env\.LAUNCH_URL \|\| 'https:\/\/mystore\.example'/);
+    assert.match(read(dir, 'cucumber.js'), /page: 1500/);
+    assert.ok(fs.existsSync(path.join(dir, 'playwright.config.ts')));
+    assert.match(read(dir, 'tests/step-definitions/custom.js'), /Add your custom step definitions here/);
+    for (const d of ['tests/features', 'tests/reports', 'tests/screenshots', 'tests/selectors']) assert.ok(fs.existsSync(path.join(dir, d)), d);
+  });
+
+  test('keeps an existing cucumber.js', async () => {
+    const dir = makeProject('setup-keep');
+    const before = read(dir, 'cucumber.js');
+    const r = await call('webshipjs_setup', { project_dir: dir, launch_url: 'https://other.example', install: false });
+    assert.equal(r.isError, false, r.text);
+    assert.equal(r.data.configKept, true);
+    assert.equal(read(dir, 'cucumber.js'), before);
+  });
+
+  test('without webship-js and install false it says what to do', async () => {
+    const dir = makeProject('setup-bare', { withPackages: false });
+    fs.rmSync(path.join(dir, 'cucumber.js'));
+    const r = await call('webshipjs_setup', { project_dir: dir, launch_url: 'https://mystore.example', install: false });
+    assert.equal(r.isError, true);
+    assert.match(r.text, /npm install webship-js/);
+    assert.ok(fs.existsSync(path.join(dir, 'tests/step-definitions/custom.js')));
+  });
+});
+
+describe('webshipjs_create_feature', () => {
+  test('writes into tests/features and counts scenarios and tags', async () => {
+    const dir = makeProject('feature');
+    const content = '@login\nFeature: Login\n\n  Scenario: Works\n    Given I am on "/"\n';
+    const r = await call('webshipjs_create_feature', { project_dir: dir, filename: 'login--form-validation', content });
+    assert.equal(r.isError, false, r.text);
+    assert.equal(r.data.file, 'tests/features/login--form-validation.feature');
+    assert.equal(r.data.scenarios, 1);
+    assert.deepEqual(r.data.tags, ['@login']);
+    assert.equal(read(dir, 'tests/features/login--form-validation.feature'), content);
+  });
+
+  test('refuses to overwrite unless asked, and refuses paths outside the project', async () => {
+    const dir = makeProject('feature-guard');
+    const content = 'Feature: X\n  Scenario: Y\n    Given I am on "/"\n';
+    const again = await call('webshipjs_create_feature', { project_dir: dir, filename: 'home--smoke.feature', content });
+    assert.equal(again.isError, true);
+    assert.match(again.text, /overwrite: true/);
+    const ok = await call('webshipjs_create_feature', { project_dir: dir, filename: 'home--smoke.feature', content, overwrite: true });
+    assert.equal(ok.data.replaced, true);
+    const out = await call('webshipjs_create_feature', { project_dir: dir, filename: '../../evil.feature', content });
+    assert.equal(out.isError, true);
+    assert.match(out.text, /outside the project/);
+    const bad = await call('webshipjs_create_feature', { project_dir: dir, filename: 'x', content: 'Scenario: no feature' });
+    assert.equal(bad.isError, true);
+  });
+});
+
+describe('webshipjs_create_custom_step', () => {
+  test('appends code that compiles and refuses code that does not', async () => {
+    const dir = makeProject('custom');
+    const step = "Then('I should see the badge {string}', function (n) { return n; });";
+    const r = await call('webshipjs_create_custom_step', { project_dir: dir, step_code: step });
+    assert.equal(r.isError, false, r.text);
+    assert.ok(read(dir, 'tests/step-definitions/custom.js').includes(step));
+    const before = read(dir, 'tests/step-definitions/custom.js');
+    const bad = await call('webshipjs_create_custom_step', { project_dir: dir, step_code: "Then('x', function ( {" });
+    assert.equal(bad.isError, true);
+    assert.match(bad.text, /does not compile/);
+    assert.equal(read(dir, 'tests/step-definitions/custom.js'), before);
+  });
+});
+
+describe('webshipjs_run_tests', () => {
+  test('a passing tag returns PASSED with the counts and the report', async () => {
+    const dir = makeProject('run-pass');
+    const r = await call('webshipjs_run_tests', { project_dir: dir, tags: '@smoke' });
+    assert.equal(r.data.passed, true, r.text);
+    assert.deepEqual([r.data.counts.scenarios, r.data.counts.passed, r.data.counts.failed], [1, 1, 0]);
+    assert.equal(r.data.reports.json, 'tests/reports/cucumber_report.json');
+    assert.deepEqual(r.data.failures, []);
+    assert.match(r.text, /Result: PASSED/);
+  });
+
+  test('a failure lists the step, the error, the screenshot and the failure page', async () => {
+    const dir = makeProject('run-fail');
+    const r = await call('webshipjs_run_tests', { project_dir: dir });
+    assert.equal(r.isError, false);
+    assert.equal(r.data.passed, false);
+    assert.equal(r.data.counts.scenarios, 5);
+    assert.equal(r.data.counts.failed, 1);
+    const [f] = r.data.failures;
+    assert.equal(f.scenario, 'An empty checkout shows the warning');
+    assert.equal(f.uri, 'tests/features/cart--checkout.feature');
+    assert.equal(f.stepLine, 11);
+    assert.match(f.step, /Then I should see "Your cart is empty"/);
+    assert.match(f.error, /was not found on the page "\/checkout"/);
+    assert.deepEqual(f.screenshots, ['tests/screenshots/failed_20270101_120000.cart--checkout.feature_11.png']);
+    assert.deepEqual(f.pages, ['tests/screenshots/failed_20270101_120000.cart--checkout.feature_11.html']);
+    assert.equal(r.data.failurePages.length, 2);
+    assert.match(r.text, /Failure page: tests\/screenshots\/failed_.*\.html/);
+    assert.match(r.text, /Screenshot: tests\/screenshots\/failed_.*\.png/);
+  });
+
+  test('a passing run after a failed one lists no old failure pages', async () => {
+    const dir = makeProject('run-after');
+    await call('webshipjs_run_tests', { project_dir: dir });
+    const r = await call('webshipjs_run_tests', { project_dir: dir, tags: '@smoke' });
+    assert.equal(r.data.passed, true);
+    assert.deepEqual(r.data.failurePages, []);
+    assert.doesNotMatch(r.text, /failure pages/i);
+  });
+
+  test('runs one feature, one scenario line, a name, and a tag expression', async () => {
+    const dir = makeProject('run-narrow');
+    const one = await call('webshipjs_run_tests', { project_dir: dir, feature: 'tests/features/home--smoke.feature' });
+    assert.equal(one.data.counts.scenarios, 1);
+    const line = await call('webshipjs_run_tests', { project_dir: dir, feature: 'tests/features/cart--checkout.feature:4' });
+    assert.equal(line.data.counts.scenarios, 1);
+    assert.equal(line.data.passed, true);
+    const named = await call('webshipjs_run_tests', { project_dir: dir, name: 'Pages have titles' });
+    assert.equal(named.data.counts.scenarios, 2);
+    const expr = await call('webshipjs_run_tests', { project_dir: dir, tags: '@cart and not @wip' });
+    assert.equal(expr.data.counts.scenarios, 3);
+    assert.equal(expr.data.passed, true);
+    const missing = await call('webshipjs_run_tests', { project_dir: dir, feature: 'tests/features/nope.feature' });
+    assert.equal(missing.isError, true);
+  });
+
+  test('a project without cucumber.js is an error', async () => {
+    const dir = makeProject('run-none');
+    fs.rmSync(path.join(dir, 'cucumber.js'));
+    const r = await call('webshipjs_run_tests', { project_dir: dir });
+    assert.equal(r.isError, true);
+    assert.match(r.text, /webshipjs_setup/);
+  });
+});
+
+describe('webshipjs_generate_report', () => {
+  test('builds the HTML report and summarises the last run with its failure pages', async () => {
+    const dir = makeProject('report');
+    const none = await call('webshipjs_generate_report', { project_dir: dir });
+    assert.equal(none.isError, true);
+    await call('webshipjs_run_tests', { project_dir: dir });
+    const r = await call('webshipjs_generate_report', { project_dir: dir });
+    assert.equal(r.isError, false, r.text);
+    assert.equal(r.data.counts.failed, 1);
+    assert.equal(r.data.reports.html, 'tests/reports/cucumber_report.html');
+    assert.ok(fs.existsSync(path.join(dir, 'tests/reports/cucumber_report.html')));
+    assert.equal(r.data.failures[0].pages.length, 1);
+    assert.match(r.text, /5 scenarios: 4 passed, 1 failed/);
+  });
+});
+
+describe('webshipjs_list_features', () => {
+  test('lists files, scenario counts, lines and tags, and filters by tags', async () => {
+    const dir = makeProject('features');
+    const r = await call('webshipjs_list_features', { project_dir: dir });
+    assert.equal(r.data.features.length, 2);
+    assert.equal(r.data.scenarios, 4);
+    const cart = r.data.features.find((f) => f.file === 'tests/features/cart--checkout.feature');
+    assert.deepEqual(cart.tags, ['@cart', '@wip']);
+    assert.deepEqual(cart.scenarios.map((s) => s.line), [4, 9, 13]);
+    assert.equal(cart.scenarios[2].examples, 2);
+    const wip = await call('webshipjs_list_features', { project_dir: dir, tags: '@wip' });
+    assert.equal(wip.data.scenarios, 1);
+    assert.match(wip.text, /:9 An empty checkout shows the warning/);
+  });
+});
+
+describe('webshipjs_list_steps', () => {
+  test('lists categories from webship-js, packs and the project', async () => {
+    const dir = makeProject('steps');
+    const r = await call('webshipjs_list_steps', { project_dir: dir });
+    assert.equal(r.data.total, 6);
+    assert.deepEqual(Object.keys(r.data.categories).sort(), [
+      'custom (project)', 'demo (@webship-js/demo-steps)', 'form (webship-js@2.0.0-fixture)', 'navigation (webship-js@2.0.0-fixture)',
+    ]);
+  });
+
+  test('one category gives phrases, patterns and descriptions; search narrows', async () => {
+    const dir = makeProject('steps-cat');
+    const nav = await call('webshipjs_list_steps', { project_dir: dir, category: 'navigation' });
+    assert.equal(nav.data.total, 2);
+    assert.equal(nav.data.steps[0].examples[0], 'Given I am on "/about-us.html"');
+    assert.match(nav.data.steps[0].description, /Open a specific page/);
+    const fill = await call('webshipjs_list_steps', { project_dir: dir, category: 'all', search: 'fill in' });
+    assert.equal(fill.data.total, 1);
+    assert.equal(fill.data.steps[0].category, 'form');
+    const own = await call('webshipjs_list_steps', { project_dir: dir, category: 'project' });
+    assert.equal(own.data.total, 2);
+    const none = await call('webshipjs_list_steps', { project_dir: dir, category: 'nothing-like-this' });
+    assert.equal(none.isError, true);
+  });
+
+  test('the steps resource reads the same list', async () => {
+    const dir = makeProject('steps-res');
+    const before = process.env.CLAUDE_PROJECT_DIR;
+    process.env.CLAUDE_PROJECT_DIR = dir;
+    try {
+      const res = await rpc('resources/read', { uri: 'webshipjs://steps/all' });
+      assert.match(res.result.contents[0].text, /I should see the demo badge/);
+    } finally {
+      if (before === undefined) delete process.env.CLAUDE_PROJECT_DIR; else process.env.CLAUDE_PROJECT_DIR = before;
+    }
+  });
+});
+
+describe('webshipjs_update_config', () => {
+  test('changes the launch URL, the page wait and the step timeout', async () => {
+    const dir = makeProject('config');
+    const r = await call('webshipjs_update_config', { project_dir: dir, launch_url: 'https://staging.example', min_wait_page: 500, timeout: 60000 });
+    assert.equal(r.isError, false, r.text);
+    assert.deepEqual(r.data.changed, ['launch_url', 'min_wait_page', 'timeout']);
+    const src = read(dir, 'cucumber.js');
+    assert.match(src, /process\.env\.LAUNCH_URL \|\| 'https:\/\/staging\.example'/);
+    assert.match(src, /page: 500/);
+    assert.match(src, /timeout: 60000/);
+    assert.match(r.text, /launch_url: http:\/\/localhost:8080 -> https:\/\/staging\.example/);
+  });
+
+  test('nothing to change is an error', async () => {
+    const dir = makeProject('config-none');
+    const r = await call('webshipjs_update_config', { project_dir: dir });
+    assert.equal(r.isError, true);
+  });
+
+  test('editConfig adds a timeout when the file has none', () => {
+    const out = editConfig("module.exports = {\n  default: {\n    paths: [],\n  },\n};\n", { timeout: 45000 });
+    assert.deepEqual(out.changed, ['timeout']);
+    assert.match(out.source, /default: \{\n    timeout: 45000,/);
+  });
+});
+
+describe('gherkin', () => {
+  test('tag expressions', () => {
+    assert.equal(matchesTags('@a and not @b', ['@a']), true);
+    assert.equal(matchesTags('@a and not @b', ['@a', '@b']), false);
+    assert.equal(matchesTags('(@a or @c) and @d', ['@c', '@d']), true);
+    assert.equal(matchesTags('', []), true);
+  });
+
+  test('doc strings and backgrounds are not scenarios', () => {
+    const f = parseFeature('Feature: F\n  Background:\n    Given x\n  Scenario: S\n    Given y\n      """\n      Scenario: not one\n      """\n');
+    assert.equal(f.scenarios.length, 1);
+  });
+});

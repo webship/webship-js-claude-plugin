@@ -1,0 +1,16 @@
+{
+  "name": "webship",
+  "description": "Webship plugins for Claude Code.",
+  "owner": {
+    "name": "Webship",
+    "url": "https://webship.co"
+  },
+  "plugins": [
+    {
+      "name": "webship-js",
+      "source": "./",
+      "description": "The webship-js test tools: run the suite, a tag or a feature, and read the failures with their screenshots and failure pages.",
+      "category": "testing"
+    }
+  ]
+}
