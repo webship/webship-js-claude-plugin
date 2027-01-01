@@ -10,7 +10,11 @@
       "name": "webship-js",
       "source": "./",
       "description": "The expert in automated functional testing with Cucumber.js and Playwright, through webship-js: agents, skills and MCP tools.",
-      "category": "testing"
+      "category": "testing",
+      "version": "2.0.0"
     }
-  ]
+  ],
+  "metadata": {
+    "version": "2.0.0"
+  }
 }

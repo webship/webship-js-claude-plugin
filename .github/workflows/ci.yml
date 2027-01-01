@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [2.0.x, main]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -36,3 +36,28 @@ jobs:
             | node src/index.js | tee out.jsonl
           test "$(grep -c '"jsonrpc"' out.jsonl)" = 2
           grep -q webshipjs_run_tests out.jsonl
+
+  webship-js-2:
+    name: Latest webship-js 2.0.x in a real browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: A webship-js 2.0.x project
+        run: |
+          mkdir -p "$RUNNER_TEMP/project" "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/project"
+          npm init -y >/dev/null
+          npm install --ignore-scripts webship-js@^2.0
+          npx init-webship-js --skip-browsers
+          npx playwright install --with-deps chromium
+          node -p "'webship-js ' + require('webship-js/package.json').version"
+      - name: A tiny site
+        run: |
+          printf '%s' '<!doctype html><html><head><title>Tiny Shop</title></head><body><h1>Welcome to Tiny Shop</h1></body></html>' > "$RUNNER_TEMP/site/index.html"
+          (cd "$RUNNER_TEMP/site" && python3 -m http.server 18451 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:18451/ >/dev/null && break; sleep 1; done
+      - name: The MCP tools against it
+        run: node test/e2e/latest-webship-js.mjs "$RUNNER_TEMP/project" http://127.0.0.1:18451

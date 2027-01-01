@@ -31,6 +31,11 @@ test('the plugin starts the server that is in the repository', () => {
 test('no runtime dependencies: the plugin runs from a clone without npm install', () => {
   const pkg = json('package.json');
   assert.equal(pkg.dependencies, undefined);
+  // webship-js is an optional peer: npx and plugin installs never pull it in.
+  assert.equal(pkg.peerDependencies['webship-js'], '^2.0.0');
+  assert.equal(pkg.peerDependenciesMeta['webship-js'].optional, true);
+  assert.equal(json('.claude-plugin/marketplace.json').plugins[0].version, pkg.version);
+  assert.equal(json('mcpb/manifest.json').version, pkg.version);
   assert.equal(pkg.type, 'module');
   assert.match(pkg.engines.node, />=\s*24/);
 });

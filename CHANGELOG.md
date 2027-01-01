@@ -2,6 +2,22 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [2.0.0] - 2027-01-01
+
+The plugin's version now follows webship-js's major line: plugin 2.0.x works with webship-js 2.0.x. There is no breaking change from 1.1.3.
+
+### Added
+
+- The `2.0.x` branch is the default branch, as in webship-js.
+- webship-js `^2.0.0` as an optional peer dependency. `npx` and plugin installs do not install it.
+- `webshipjs_setup` installs `webship-js@^2.0`. `webshipjs_setup` and `webshipjs_run_tests` warn when a project has another webship-js major line.
+- A CI job that runs the MCP tools against the latest webship-js 2.0.x in a real browser (`test/e2e/latest-webship-js.mjs`).
+- README: a compatibility table, and the rule for the next line (webship-js 3.0.x gets a plugin `3.0.x` branch).
+
+### Changed
+
+- The README installs the MCP server from npm: `npx -y webship-js-claude-plugin`.
+
 ## [1.1.3] - 2027-01-01
 
 ### Fixed
@@ -62,6 +78,7 @@ All notable changes to this project are listed here, newest first.
 - Standalone install with `claude mcp add --scope project`, which writes `.mcp.json`.
 - Unit tests for every tool against a tiny fixture project, and CI on Node.js 24 and 26.
 
+[2.0.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v2.0.0
 [1.1.3]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.3
 [1.1.2]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.2
 [1.1.1]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.1

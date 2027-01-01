@@ -20,6 +20,20 @@ Install it and Claude knows how to test a website the webship-js way. It writes 
 
 The skills follow the Agent Skills format. Each `SKILL.md` is a short index, and the reference files load only when a task needs them. The same skills work in Claude Code and on claude.ai.
 
+## Compatibility
+
+The plugin follows webship-js's major line. Each plugin branch works with the webship-js line of the same number.
+
+| Plugin | webship-js | Node.js | Branch |
+| --- | --- | --- | --- |
+| 2.0.x | 2.0.x (`^2.0.0`) | 24 and 26 | `2.0.x` (default) |
+| 1.1.x | 2.0.x | 24 and 26 | tags `v1.1.0` to `v1.1.3` |
+
+- `webshipjs_setup` installs `webship-js@^2.0`, and `webshipjs_setup` and `webshipjs_run_tests` warn when a project has another major line.
+- package.json declares webship-js `^2.0.0` as an optional peer, so `npx` and plugin installs never pull it in.
+- CI tests every change against the latest webship-js 2.0.x in a real browser.
+- When webship-js 3.0.x comes, the plugin gets a matching `3.0.x` branch and a 3.0.0 release; the `2.0.x` branch stays for webship-js 2.0.x.
+
 ## Requirements
 
 - Node.js 24 or later (for the MCP server; the skills need nothing).
@@ -56,7 +70,7 @@ To add just the eight tools to a project, register the server from [npm](https:/
 claude mcp add --scope project webship-js -- npx -y webship-js-claude-plugin
 ```
 
-Pin a version with `webship-js-claude-plugin@1.1.3`.
+Pin a version with `webship-js-claude-plugin@2.0.0`, or the line with `webship-js-claude-plugin@2.0`.
 
 Or use a clone: `claude mcp add --scope project webship-js -- node /path/to/webship-js-claude-plugin/src/index.js`.
 

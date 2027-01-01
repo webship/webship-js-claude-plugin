@@ -44,6 +44,21 @@ describe('webshipjs_setup', () => {
   });
 });
 
+describe('webship-js major line', () => {
+  test('a project with another major webship-js gets a warning from setup and run', async () => {
+    const dir = makeProject('major');
+    const pkg = path.join(dir, 'node_modules/webship-js/package.json');
+    fs.writeFileSync(pkg, JSON.stringify({ name: 'webship-js', version: '3.0.0', private: true }));
+    const setup = await call('webshipjs_setup', { project_dir: dir, launch_url: 'https://x.example', install: false });
+    assert.match(setup.text, /Warning: This project has webship-js 3\.0\.0; this plugin line \(2\.0\.x\) works with webship-js 2\.0\.x/);
+    const run = await call('webshipjs_run_tests', { project_dir: dir, tags: '@smoke' });
+    assert.match(run.data.warning, /webship-js 3\.0\.0/);
+    fs.writeFileSync(pkg, JSON.stringify({ name: 'webship-js', version: '2.0.25', private: true }));
+    const ok = await call('webshipjs_run_tests', { project_dir: dir, tags: '@smoke' });
+    assert.equal(ok.data.warning, null);
+  });
+});
+
 describe('webshipjs_create_feature', () => {
   test('writes into tests/features and counts scenarios and tags', async () => {
     const dir = makeProject('feature');

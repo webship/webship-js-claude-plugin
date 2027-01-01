@@ -17,6 +17,21 @@ const DEFAULTS = {
   outputLines: 60,
 };
 
+// The webship-js major line this plugin line works with (plugin 2.0.x for webship-js 2.0.x).
+export const WEBSHIP_JS_RANGE = '^2.0';
+export const WEBSHIP_JS_MAJOR = 2;
+
+/** A warning when the project's webship-js is of another major line, else null. */
+export function majorWarning(root) {
+  const core = findPackage(root, 'webship-js');
+  if (!core) return null;
+  let version = '';
+  try { version = readJson(path.join(core, 'package.json')).version || ''; } catch { return null; }
+  const major = Number(String(version).split('.')[0]);
+  if (major === WEBSHIP_JS_MAJOR) return null;
+  return `This project has webship-js ${version}; this plugin line (2.0.x) works with webship-js ${WEBSHIP_JS_MAJOR}.0.x. Use the plugin line that matches webship-js ${major}.x, or install webship-js@${WEBSHIP_JS_RANGE}.`;
+}
+
 const projectDirProp = {
   type: 'string',
   description: 'The webship-js project folder, relative to the Claude Code project (default ".").',
@@ -78,13 +93,13 @@ export const tools = [
   {
     name: 'webshipjs_setup',
     title: 'Set up a webship-js test project',
-    description: 'Create a webship-js test project in project_dir: tests/features, tests/step-definitions/custom.js, tests/reports, tests/screenshots, cucumber.js and playwright.config.ts, with the launch URL and the page wait set. Installs webship-js (npm) when it is missing and install is true. An existing cucumber.js is kept.',
+    description: 'Create a webship-js test project in project_dir: tests/features, tests/step-definitions/custom.js, tests/reports, tests/screenshots, cucumber.js and playwright.config.ts, with the launch URL and the page wait set. Installs webship-js 2.0.x (npm, webship-js@^2.0) when it is missing and install is true, and warns when the project has another major line. An existing cucumber.js is kept.',
     annotations: { destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: obj({
       project_dir: projectDirProp,
       launch_url: { type: 'string', format: 'uri', description: 'The site under test, such as https://mysite.ddev.site.' },
       min_wait_page: { type: 'integer', minimum: 0, default: 3000, description: 'worldParameters.minWaitTime.page in ms.' },
-      install: { type: 'boolean', default: true, description: 'Run npm install webship-js (and its scaffold) when the project has no webship-js.' },
+      install: { type: 'boolean', default: true, description: 'Run npm install webship-js@^2.0 (and its scaffold) when the project has no webship-js.' },
     }, ['launch_url']),
     async handler({ project_dir, launch_url, min_wait_page, install }) {
       const root = projectRoot(project_dir, { mustExist: false });
@@ -98,10 +113,10 @@ export const tools = [
           fs.writeFileSync(path.join(root, 'package.json'), `${JSON.stringify({ name, version: '1.0.0', private: true }, null, 2)}\n`);
           log.push('wrote package.json');
         }
-        const npm = await runCommand('npm', ['install', '--save', 'webship-js'], { cwd: root, env: { INIT_CWD: root }, timeoutSeconds: DEFAULTS.installTimeout });
-        log.push(`npm install webship-js: ${npm.code === 0 ? 'done' : `failed (exit ${npm.code})`} in ${npm.seconds} s`);
+        const npm = await runCommand('npm', ['install', '--save', `webship-js@${WEBSHIP_JS_RANGE}`], { cwd: root, env: { INIT_CWD: root }, timeoutSeconds: DEFAULTS.installTimeout });
+        log.push(`npm install webship-js@${WEBSHIP_JS_RANGE}: ${npm.code === 0 ? 'done' : `failed (exit ${npm.code})`} in ${npm.seconds} s`);
         if (npm.code !== 0) {
-          return { isError: true, summary: `npm install webship-js failed in ${root}.\n${tail(npm.output, 30)}`, data: { project: root, log } };
+          return { isError: true, summary: `npm install webship-js@${WEBSHIP_JS_RANGE} failed in ${root}.\n${tail(npm.output, 30)}`, data: { project: root, log } };
         }
         core = findPackage(root, 'webship-js');
       }
@@ -127,16 +142,18 @@ export const tools = [
         configNote = `${rel(root, cfg)}: launchUrl ${launch_url}, minWaitTime.page ${min_wait_page} ms.`;
       }
       const browsersNote = core ? 'Install the browser once: npx playwright install chromium' : '';
+      const warning = majorWarning(root);
       const data = {
         project: root,
         webshipJs: core ? readJson(path.join(core, 'package.json')).version : null,
         config: cfg ? rel(root, cfg) : null,
         configKept: hadConfig,
+        warning,
         log,
       };
       return {
         isError: !cfg,
-        summary: [`Project ready in ${root}.`, configNote, browsersNote].filter(Boolean).join('\n'),
+        summary: [`Project ready in ${root}.`, configNote, browsersNote, warning && `Warning: ${warning}`].filter(Boolean).join('\n'),
         data,
       };
     },
@@ -276,7 +293,9 @@ export const tools = [
       const command = `npx cucumber-js ${args.slice(1).map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ')}`;
       const counts = summary && summary.counts;
       const failures = (summary && summary.failures) || [];
+      const warning = majorWarning(root);
       const lines = [
+        ...(warning ? [`Warning: ${warning}`] : []),
         `$ ${command}`,
         `Result: ${passed ? 'PASSED' : run.timedOut ? `STOPPED after ${timeout || DEFAULTS.runTimeout} s` : `FAILED (exit ${run.code})`} in ${run.seconds} s`,
       ];
@@ -297,6 +316,7 @@ export const tools = [
           seconds: run.seconds,
           command,
           counts: counts || null,
+          warning,
           failures,
           failurePages: failureFiles,
           reports: Object.fromEntries(Object.entries(reports).filter(([, r]) => r.fresh).map(([k, r]) => [k, r.path])),

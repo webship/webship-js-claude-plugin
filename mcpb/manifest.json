@@ -2,35 +2,76 @@
   "manifest_version": "0.3",
   "name": "webship-js",
   "display_name": "Webship-js",
-  "version": "0.0.0",
+  "version": "2.0.0",
   "description": "The expert in automated functional testing with Cucumber.js and Playwright, through webship-js: run a suite, a tag or a feature, and read the failures with their screenshots and failure pages.",
   "long_description": "Runs a local webship-js test project from Claude Desktop: set up a project, write features and custom steps, run the suite, a tag or one feature, read the failed step, the error, the failure screenshot and the failure page, build the HTML report, and look up every webship-js step. Needs Node.js 24 or later on the computer.",
-  "author": { "name": "Webship", "url": "https://webship.co" },
+  "author": {
+    "name": "Webship",
+    "url": "https://webship.co"
+  },
   "homepage": "https://github.com/webship/webship-js-claude-plugin",
   "documentation": "https://github.com/webship/webship-js-claude-plugin#readme",
   "support": "https://github.com/webship/webship-js-claude-plugin/issues",
-  "repository": { "type": "git", "url": "https://github.com/webship/webship-js-claude-plugin.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/webship-js-claude-plugin.git"
+  },
   "icon": "assets/logo.png",
   "license": "MIT",
-  "keywords": ["webship-js", "testing", "cucumber", "playwright", "bdd", "gherkin"],
+  "keywords": [
+    "webship-js",
+    "testing",
+    "cucumber",
+    "playwright",
+    "bdd",
+    "gherkin"
+  ],
   "server": {
     "type": "node",
     "entry_point": "src/index.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/src/index.js"],
-      "env": { "CLAUDE_PROJECT_DIR": "${user_config.project_dir}" }
+      "args": [
+        "${__dirname}/src/index.js"
+      ],
+      "env": {
+        "CLAUDE_PROJECT_DIR": "${user_config.project_dir}"
+      }
     }
   },
   "tools": [
-    { "name": "webshipjs_setup", "description": "Create a webship-js test project." },
-    { "name": "webshipjs_create_feature", "description": "Write a .feature file into tests/features/." },
-    { "name": "webshipjs_create_custom_step", "description": "Add, change or remove a custom step definition." },
-    { "name": "webshipjs_run_tests", "description": "Run the suite, a tag or a feature; list the failures with their failure pages." },
-    { "name": "webshipjs_generate_report", "description": "Build and summarise the HTML or PDF report." },
-    { "name": "webshipjs_list_features", "description": "List the feature files and their scenarios." },
-    { "name": "webshipjs_list_steps", "description": "The step reference of webship-js, the step packs and the project." },
-    { "name": "webshipjs_update_config", "description": "Change launchUrl, the page wait and the step timeout." }
+    {
+      "name": "webshipjs_setup",
+      "description": "Create a webship-js test project."
+    },
+    {
+      "name": "webshipjs_create_feature",
+      "description": "Write a .feature file into tests/features/."
+    },
+    {
+      "name": "webshipjs_create_custom_step",
+      "description": "Add, change or remove a custom step definition."
+    },
+    {
+      "name": "webshipjs_run_tests",
+      "description": "Run the suite, a tag or a feature; list the failures with their failure pages."
+    },
+    {
+      "name": "webshipjs_generate_report",
+      "description": "Build and summarise the HTML or PDF report."
+    },
+    {
+      "name": "webshipjs_list_features",
+      "description": "List the feature files and their scenarios."
+    },
+    {
+      "name": "webshipjs_list_steps",
+      "description": "The step reference of webship-js, the step packs and the project."
+    },
+    {
+      "name": "webshipjs_update_config",
+      "description": "Change launchUrl, the page wait and the step timeout."
+    }
   ],
   "user_config": {
     "project_dir": {
@@ -41,7 +82,13 @@
     }
   },
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
-    "runtimes": { "node": ">=24.0.0" }
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=24.0.0"
+    }
   }
 }
