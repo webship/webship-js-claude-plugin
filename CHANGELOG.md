@@ -18,6 +18,11 @@ The plugin's version now follows webship-js's major line: plugin 2.0.x works wit
 
 - The README installs the MCP server from npm: `npx -y webship-js-claude-plugin`.
 
+### Fixed
+
+- `webshipjs_run_tests` reported `npx cucumber-js ...` as the command it ran, but it runs node with the project's cucumber-js directly. It now reports the real command (`command`) and, separately, the same run to type by hand (`rerun`). For a single feature it also names the one-run config it used.
+- `npm test` failed in a fresh clone until `npm install` was run. It now runs with no install, skipping only the tests that run cucumber-js and saying so. The README says to run `npm ci` for the full tests, and a CI job proves a fresh-clone run.
+
 ## [1.1.3] - 2027-01-01
 
 ### Fixed

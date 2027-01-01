@@ -279,6 +279,7 @@ export const tools = [
       const since = Date.now() - 1000;
       const before = failureSnapshot(root, readSettings(root));
       let run;
+      const runArgs = [...args];
       try {
         run = await runCommand(process.execPath, args, { cwd: root, timeoutSeconds: timeout || DEFAULTS.runTimeout });
       } finally {
@@ -290,13 +291,19 @@ export const tools = [
         saveRunRecord(root, { startedAt: since + 1000, finishedAt: Date.now(), reportTime: fs.statSync(path.resolve(root, settings.reportJson)).mtimeMs, failurePages: failureFiles });
       }
       const passed = run.code === 0 && !run.timedOut;
-      const command = `npx cucumber-js ${args.slice(1).map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ')}`;
+      // The exact command this tool ran, and the same run as a person would type it.
+      const quote = (a) => (/[\s"'$]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a);
+      const shown = (a) => (path.isAbsolute(a) && a.startsWith(root + path.sep) ? rel(root, a) : a);
+      const command = ['node', shown(runArgs[0]), ...runArgs.slice(1)].map(quote).join(' ');
+      const rerun = ['npx', 'cucumber-js', ...args.slice(1)].map(quote).join(' ');
       const counts = summary && summary.counts;
       const failures = (summary && summary.failures) || [];
       const warning = majorWarning(root);
       const lines = [
         ...(warning ? [`Warning: ${warning}`] : []),
         `$ ${command}`,
+        ...(wrapper ? [`(a one-run config that loads ${path.basename(cfg)} and runs only ${feature})`] : []),
+        `Rerun by hand: ${rerun}`,
         `Result: ${passed ? 'PASSED' : run.timedOut ? `STOPPED after ${timeout || DEFAULTS.runTimeout} s` : `FAILED (exit ${run.code})`} in ${run.seconds} s`,
       ];
       if (counts) lines.push(`Scenarios: ${counts.scenarios} (${counts.passed} passed, ${counts.failed} failed${counts.undefined ? `, ${counts.undefined} undefined` : ''}${counts.skipped ? `, ${counts.skipped} skipped` : ''}${counts.pending ? `, ${counts.pending} pending` : ''})`);
@@ -315,6 +322,7 @@ export const tools = [
           timedOut: run.timedOut,
           seconds: run.seconds,
           command,
+          rerun,
           counts: counts || null,
           warning,
           failures,

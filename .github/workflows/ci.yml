@@ -37,6 +37,20 @@ jobs:
           test "$(grep -c '"jsonrpc"' out.jsonl)" = 2
           grep -q webshipjs_run_tests out.jsonl
 
+  fresh-clone:
+    name: npm test in a fresh clone, no install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: No node_modules, no install
+        run: |
+          test ! -d node_modules
+          npm test 2>&1 | tee test.log
+          grep -q "^ℹ fail 0" test.log
+
   webship-js-2:
     name: Latest webship-js 2.0.x in a real browser
     runs-on: ubuntu-latest

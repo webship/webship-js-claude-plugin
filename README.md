@@ -211,14 +211,14 @@ Reports: JSON tests/reports/cucumber_report.json, HTML tests/reports/cucumber_re
 ```bash
 git clone https://github.com/webship/webship-js-claude-plugin.git
 cd webship-js-claude-plugin
-npm install
+npm ci                    # the dev dependency: cucumber-js, for the run tests
 npm test                  # the tools, the server, every skill and agent, the zips
 npm run build             # dist/claude-ai-skills/*.zip and dist/webship-js.mcpb
 claude plugin validate .
 claude --plugin-dir .     # try it without installing
 ```
 
-CI runs the tests on Node.js 24 and 26.
+`npm test` also works in a fresh clone with no install: it then skips the tests that run cucumber-js, and says so. CI runs the full tests on Node.js 24 and 26, a fresh-clone run with no install, and the tools against the latest webship-js 2.0.x in a real browser.
 
 ## Links
 

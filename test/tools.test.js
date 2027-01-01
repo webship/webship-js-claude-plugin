@@ -8,6 +8,11 @@ import { matchesTags, parseFeature } from '../src/gherkin.js';
 import { fileURLToPath } from 'node:url';
 
 after(cleanTmp);
+
+// The run tests need the real cucumber-js, a dev dependency. Without `npm ci` they are
+// skipped, so `npm test` still runs everything else in a fresh clone.
+const HAS_CUCUMBER = fs.existsSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'node_modules', '@cucumber', 'cucumber', 'package.json'));
+const needsCucumber = HAS_CUCUMBER ? {} : { skip: 'cucumber-js is not installed: run npm ci first' };
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8');
 
 describe('webshipjs_setup', () => {
@@ -44,7 +49,7 @@ describe('webshipjs_setup', () => {
   });
 });
 
-describe('webship-js major line', () => {
+describe('webship-js major line', needsCucumber, () => {
   test('a project with another major webship-js gets a warning from setup and run', async () => {
     const dir = makeProject('major');
     const pkg = path.join(dir, 'node_modules/webship-js/package.json');
@@ -138,7 +143,7 @@ describe('webshipjs_create_custom_step: replace and remove', () => {
   });
 });
 
-describe('webshipjs_run_tests', () => {
+describe('webshipjs_run_tests', needsCucumber, () => {
   test('a passing tag returns PASSED with the counts and the report', async () => {
     const dir = makeProject('run-pass');
     const r = await call('webshipjs_run_tests', { project_dir: dir, tags: '@smoke' });
@@ -147,6 +152,10 @@ describe('webshipjs_run_tests', () => {
     assert.equal(r.data.reports.json, 'tests/reports/cucumber_report.json');
     assert.deepEqual(r.data.failures, []);
     assert.match(r.text, /Result: PASSED/);
+    // The command it really ran (node and the cucumber-js bin), and the same run to type by hand.
+    assert.match(r.data.command, /^node \S*@cucumber\/cucumber\/bin\/cucumber\.js --config cucumber\.js --tags @smoke$/);
+    assert.equal(r.data.rerun, 'npx cucumber-js --config cucumber.js --tags @smoke');
+    assert.match(r.text, /Rerun by hand: npx cucumber-js --config cucumber\.js --tags @smoke/);
   });
 
   test('a failure lists the step, the error, the screenshot and the failure page', async () => {
@@ -182,6 +191,9 @@ describe('webshipjs_run_tests', () => {
     const dir = makeProject('run-narrow');
     const one = await call('webshipjs_run_tests', { project_dir: dir, feature: 'tests/features/home--smoke.feature' });
     assert.equal(one.data.counts.scenarios, 1);
+    assert.match(one.data.command, /--config \S*webship-js-mcp-\S+cucumber\.cjs$/);
+    assert.equal(one.data.rerun, 'npx cucumber-js --config cucumber.js tests/features/home--smoke.feature');
+    assert.match(one.text, /a one-run config that loads cucumber\.js and runs only tests\/features\/home--smoke\.feature/);
     const line = await call('webshipjs_run_tests', { project_dir: dir, feature: 'tests/features/cart--checkout.feature:4' });
     assert.equal(line.data.counts.scenarios, 1);
     assert.equal(line.data.passed, true);
@@ -203,7 +215,7 @@ describe('webshipjs_run_tests', () => {
   });
 });
 
-describe('webshipjs_generate_report', () => {
+describe('webshipjs_generate_report', needsCucumber, () => {
   test('builds the HTML report and summarises the last run with its failure pages', async () => {
     const dir = makeProject('report');
     const none = await call('webshipjs_generate_report', { project_dir: dir });
@@ -219,7 +231,7 @@ describe('webshipjs_generate_report', () => {
   });
 });
 
-describe('webshipjs_generate_report: only the failure pages of the report run', () => {
+describe('webshipjs_generate_report: only the failure pages of the report run', needsCucumber, () => {
   const oldPage = (dir) => {
     const f = path.join(dir, 'tests/screenshots/failed_20261231_090000.cart--checkout.feature_11.png');
     fs.writeFileSync(f, 'old');
