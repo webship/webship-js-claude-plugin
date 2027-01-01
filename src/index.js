@@ -19,10 +19,14 @@ if (major < 24) {
 export const server = createServer({
   name: 'webship-js',
   version,
-  instructions: 'webship-js test tools. Every tool takes project_dir (the folder with cucumber.js, default the project root). '
-    + 'Use webshipjs_list_steps before writing a feature, write features with webshipjs_create_feature, run them with webshipjs_run_tests '
-    + '(tags or feature to narrow the run), and read the failure screenshots and failure pages it lists for each failure. '
-    + 'Book chapters: resource webshipjs://books/{book}/{chapter}.',
+  instructions: 'webship-js test tools, and the way to work on any webship-js, Cucumber.js or Playwright test task. '
+    + 'Before answering such a task, load the matching skill of the webship-js plugin (or its agent): '
+    + 'writing a feature: webship-js-create, with webship-js-docs or webshipjs_list_steps for the exact phrases and webship-js-step-packs for a platform; '
+    + 'finding a step: webship-js-steps; a custom step: webship-js-custom-step; a red or flaky run: webship-js-debug; '
+    + 'review: webship-js-audit; a release: the-art-of-releasing; general practice: automated-functional-testing; the book: automated-functional-testing-recipes. '
+    + 'Use only real step phrases, never fixed waits or waitForTimeout, and cite the recipe or chapter you followed. '
+    + 'Every tool takes project_dir (the folder with cucumber.js, default the project root). Run only what changed with webshipjs_run_tests (tags or feature), '
+    + 'and read the failure screenshots and failure pages it lists for each failure. Book chapters: resource webshipjs://books/{book}/{chapter}.',
   tools,
   resources,
   resourceTemplates: bookTemplates,

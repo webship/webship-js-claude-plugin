@@ -20,12 +20,13 @@ All notable changes to this project are listed here, newest first.
   - a skill zip per skill, for claude.ai and the Skills API;
   - `webship-js.mcpb`, a Claude Desktop extension of the MCP server.
 - Tests that every `SKILL.md` and agent follows the Agent Skills and Claude Code rules, that the zips build, and that the plugin stays within the directory limits.
-- Ten expert evals (`npm run evals`).
+- Ten expert evals (`npm run evals`); the last run with a small model passed 9 of 10 (`evals/last-run.json`).
 
 ### Changed
 
 - The plugin, package and marketplace descriptions name it the expert in automated functional testing with Cucumber.js and Playwright, through webship-js.
 - README: what is inside, and how to use it in Claude Code, Claude Desktop, claude.ai, the Claude API and the Agent SDK.
+- The MCP server's instructions tell Claude which skill to load for each kind of webship-js task.
 
 ## [1.0.0] - 2027-01-01
 

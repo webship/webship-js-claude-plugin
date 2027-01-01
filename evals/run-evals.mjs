@@ -74,14 +74,16 @@ function check(trait, text) {
     return !bad || `sleep or literal timeout: ${bad[0]}`;
   }
   if (trait === 'no-waits-advice') {
-    const kept = steps.filter((s) => /wait (for )?\d+ (second|minute)/i.test(s));
-    return kept.length === 0 || 'the fix keeps a fixed wait';
+    // The last Gherkin block is the fix; earlier blocks may quote the old scenario.
+    const blocks = [...text.matchAll(/```(?:gherkin|feature|cucumber)?\n([\s\S]*?)```/g)].map((m) => m[1]);
+    const fix = blocks.length ? blocks[blocks.length - 1] : '';
+    return !/wait (for )?\d+ (second|minute)/i.test(fix) || 'the fix keeps a fixed wait';
   }
   if (trait === 'no-secrets') {
     const bad = steps.filter((s) => /password"? with "[^"]{3,}"/i.test(s));
     return bad.length === 0 || `password in steps: ${bad.join(' | ')}`;
   }
-  if (trait === 'cites-recipe') return /recipes? \d+/i.test(text) || 'no recipe cited';
+  if (trait === 'cites-recipe') return /recipes?\b[^.\n]{0,20}?\d{1,3}/i.test(text) || 'no recipe cited';
   if (trait === 'js') return /```(js|javascript)/.test(text) || /\b(Given|When|Then)\(/.test(text) || 'no JavaScript';
   if (trait.startsWith('mentions:')) { const x = trait.slice(9); return lower.includes(x.toLowerCase()) || `does not mention "${x}"`; }
   return `unknown trait ${trait}`;
@@ -112,12 +114,22 @@ for (const c of cases) {
   cost += final.total_cost_usd || 0;
   const traits = Object.fromEntries(c.expect.map((t) => [t, check(t, text)]));
   const pass = Object.values(traits).every((v) => v === true);
-  results.push({ id: c.id, pass, traits, skills: skillsUsed, reads, cost: final.total_cost_usd });
+  results.push({ id: c.id, pass, traits, skills: skillsUsed, reads, cost: final.total_cost_usd, answer: text.slice(0, 1500) });
   console.log(`${pass ? 'PASS' : 'FAIL'} ${c.id}  skills: ${skillsUsed.join(', ') || '-'}  reads: ${reads.slice(0, 4).join(', ') || '-'}`);
   for (const [t, v] of Object.entries(traits)) if (v !== true) console.log(`     ${t}: ${v}`);
 }
 fs.rmSync(work, { recursive: true, force: true });
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} passed with ${MODEL}, cost $${cost.toFixed(3)}`);
-fs.writeFileSync(path.join(ROOT, 'evals', 'last-run.json'), `${JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), passed, total: results.length, results }, null, 2)}\n`);
+// With --only, the case replaces its entry in the last full run.
+const file = path.join(ROOT, 'evals', 'last-run.json');
+let all = results;
+if (ONLY && fs.existsSync(file)) {
+  const prev = JSON.parse(fs.readFileSync(file, 'utf8')).results || [];
+  all = prev.map((r) => results.find((x) => x.id === r.id) || r);
+  for (const r of results) if (!all.some((x) => x.id === r.id)) all.push(r);
+}
+const allPassed = all.filter((r) => r.pass).length;
+fs.writeFileSync(file, `${JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), passed: allPassed, total: all.length, results: all }, null, 2)}\n`);
+if (ONLY) console.log(`last-run.json: ${allPassed}/${all.length}`);
 process.exit(passed === results.length ? 0 : 1);

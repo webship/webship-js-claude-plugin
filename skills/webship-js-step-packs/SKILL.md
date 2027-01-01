@@ -22,158 +22,160 @@ When no pack covers a need, write a custom step (the **automated-functional-test
 <!-- GENERATED:START -->
 Built from npm on 2027-01-01: 150 packs, 7778 steps.
 
-| Pack | Steps | What it covers |
+Each pack is `@webship-js/<name>-steps` on npm.
+
+| Pack | Steps | Covers |
 | --- | --- | --- |
-| [@webship-js/activepieces-steps](references/activepieces-steps.md) | 38 | Cucumber step definitions for Activepieces Community Edition, a pack for webship-js (Playwright and Cucumber). |
-| [@webship-js/actual-budget-steps](references/actual-budget-steps.md) | 57 | Cucumber step definitions for the Actual Budget personal finance app, a plugin for webship-js (Playwright and Cucumber): signing in to the budget server, opening and making budget files, accounts (add |
-| [@webship-js/adminjs-steps](references/adminjs-steps.md) | 39 | Cucumber step definitions for admin panels made with the Node.js admin panel AdminJS, a pack for webship-js (Playwright and Cucumber): the login page and the account menu, the sidebar, resource lists  |
-| [@webship-js/adminlte-steps](references/adminlte-steps.md) | 16 | Cucumber step definitions for the components AdminLTE adds to Bootstrap, for any dashboard built on AdminLTE 4 (and 3.2 where the same step holds), a plugin for webship-js (Playwright and Cucumber): t |
-| [@webship-js/adonisjs-steps](references/adonisjs-steps.md) | 33 | Cucumber step definitions for apps built with AdonisJS, a pack for webship-js (Playwright and Cucumber): pages rendered on the server and pages drawn in the browser from the server's page object, each |
-| [@webship-js/angular-steps](references/angular-steps.md) | 16 | Cucumber step definitions for Angular apps, a plugin for webship-js (Playwright and Cucumber): steps that wait for the app to take the server's page over, follow its router to the end of each navigati |
-| [@webship-js/ant-design-steps](references/ant-design-steps.md) | 74 | Cucumber step definitions for apps built with the Ant Design component set, a pack for webship-js (Playwright and Cucumber): form items and their validation messages, select boxes, cascading selects,  |
-| [@webship-js/appsmith-steps](references/appsmith-steps.md) | 66 | Cucumber step definitions for low-code app builders of the open-source Appsmith kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the sign-up form's refusals, workspa |
-| [@webship-js/appwrite-steps](references/appwrite-steps.md) | 42 | Cucumber step definitions for open-source back ends of the Appwrite kind (the self-hosted console), a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the sign-up's refusal, |
-| [@webship-js/aspnet-core-steps](references/aspnet-core-steps.md) | 85 | Cucumber step definitions for the account pages every ASP.NET Core app with individual accounts has, a plugin for webship-js (Playwright and Cucumber): log in and out and the refusals of the login for |
-| [@webship-js/astro-steps](references/astro-steps.md) | 29 | webship-js step pack for Astro sites: production build, islands, shipped JavaScript, view transitions, optimized images, scoped styles, the 404 page, the sitemap and the RSS feed. |
-| [@webship-js/authelia-steps](references/authelia-steps.md) | 34 | Cucumber step definitions for apps behind the open-source sign-in portal, a pack for webship-js (Playwright and Cucumber): the portal's sign-in page and its refusals, "Remember me", one-factor and two |
-| [@webship-js/backdrop-cms-steps](references/backdrop-cms-steps.md) | 144 | Cucumber step definitions for testing Backdrop CMS sites with webship-js. |
-| [@webship-js/baserow-steps](references/baserow-steps.md) | 49 | Cucumber step definitions for no-code databases of the open-source Baserow kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the sign-up form's refusals, the workspac |
-| [@webship-js/bbpress-steps](references/bbpress-steps.md) | 87 | Cucumber step definitions for forums on WordPress with bbPress, a plugin for webship-js (Playwright and Cucumber): the forum index, a forum and its topics, a topic and its posts, the topic and reply f |
-| [@webship-js/bootstrap-steps](references/bootstrap-steps.md) | 41 | Cucumber step definitions for the components of any site that uses Bootstrap 5.3 (and 4.6 where the same step holds), a plugin for webship-js (Playwright and Cucumber): dialogs, side panels, drop-down |
-| [@webship-js/buddypress-steps](references/buddypress-steps.md) | 85 | Cucumber step definitions for communities on WordPress with BuddyPress, a plugin for webship-js (Playwright and Cucumber): the member directory and a member's profile, the profile fields and who may s |
-| [@webship-js/budibase-steps](references/budibase-steps.md) | 63 | Cucumber step definitions for low-code platforms of the open-source Budibase kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusal, the account menu and the settings each r |
-| [@webship-js/bugzilla-steps](references/bugzilla-steps.md) | 36 | Cucumber step definitions for Bugzilla, the open-source bug tracker, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusal, filing a bug, one bug (its status and resoluti |
-| [@webship-js/bulma-steps](references/bulma-steps.md) | 31 | Cucumber step definitions for the components of any site that uses Bulma 1.0 (and 0.9), a plugin for webship-js (Playwright and Cucumber): dialogs (modals), drop-down menus, the navigation bar and its |
-| [@webship-js/cakephp-steps](references/cakephp-steps.md) | 30 | Cucumber step definitions for CakePHP apps, a pack for webship-js (Playwright and Cucumber): logging in and out with the Authentication plugin, the baked lists, records and forms (pagination, sort lin |
-| [@webship-js/codeigniter-steps](references/codeigniter-steps.md) | 29 | Cucumber step definitions for apps made from the official app starter with the official auth library, a plugin for webship-js (Playwright and Cucumber): the session and the login link through the mail |
-| [@webship-js/contact-form-7-steps](references/contact-form-7-steps.md) | 45 | Cucumber step definitions for forms on WordPress with Contact Form 7, a plugin for webship-js (Playwright and Cucumber): the front-end form (its fields, the submission and the plugin's answer, the val |
-| [@webship-js/contao-steps](references/contao-steps.md) | 59 | Cucumber step definitions for Contao sites, a pack for webship-js (Playwright and Cucumber): the back end (logging in, the menu and its refusals, the page tree, articles and content elements, news, ev |
-| [@webship-js/coolify-steps](references/coolify-steps.md) | 37 | Cucumber step definitions for the self-hosted PaaS Coolify, a pack for webship-js (Playwright and Cucumber): the first-run registration of the root account and the onboarding, signing in and out, proj |
-| [@webship-js/craft-cms-steps](references/craft-cms-steps.md) | 113 | Craft CMS step definitions for webship-js (Playwright and Cucumber): the control panel session, navigation and notices, entries with drafts and revisions, the element index, slide-out editors, fields, |
-| [@webship-js/daisyui-steps](references/daisyui-steps.md) | 25 | Cucumber step definitions for the components of any site that uses daisyUI 5 (and 4), a plugin for webship-js (Playwright and Cucumber): dialogs (<dialog>), side panels (the drawer), drop-down menus ( |
-| [@webship-js/diffy-steps](references/diffy-steps.md) | 16 | Diffy-specific Cucumber step definitions plugin for webship-js — visual-regression testing for any site via the Diffy REST API (Playwright + Cucumber). |
-| [@webship-js/discourse-steps](references/discourse-steps.md) | 107 | Cucumber step definitions for a Discourse forum, a plugin for webship-js (Playwright and Cucumber): the session; the topic lists (Latest, New, Unread, Top, Categories); a topic, read, replied to, quot |
-| [@webship-js/django-cms-steps](references/django-cms-steps.md) | 76 | webship-js step definitions for testing django CMS sites: login by registry handle, the toolbar and its menus, the modal and the sideframe, the create wizard, the structure board and plugins, versions |
-| [@webship-js/django-steps](references/django-steps.md) | 106 | Cucumber step definitions for the Django admin, a plugin for webship-js (Playwright and Cucumber): the admin login and logout; the index with its apps and models; the change list with its search, filt |
-| [@webship-js/docmost-steps](references/docmost-steps.md) | 66 | Cucumber step definitions for the open-source wiki Docmost (community edition), a pack for webship-js (Playwright and Cucumber): the setup of a new workspace, signing in and out, spaces and their memb |
-| [@webship-js/docusaurus-steps](references/docusaurus-steps.md) | 73 | Cucumber step definitions for documentation sites built with Docusaurus, a plugin for webship-js (Playwright and Cucumber): hydration and the production build, pages opened in the same document, the n |
-| [@webship-js/dokuwiki-steps](references/dokuwiki-steps.md) | 95 | Cucumber step definitions for DokuWiki, the open-source wiki that keeps its pages in files, a pack for webship-js (Playwright and Cucumber): signing in and out and the refusals, reading a page and its |
-| [@webship-js/drupal-cms-steps](references/drupal-cms-steps.md) | 75 | Drupal CMS specific Cucumber step definitions plugin for webship-js: email login, the dashboard, the cookie consent dialog, site templates and add-on recipes, and Drupal Canvas (editor and API); it br |
-| [@webship-js/drupal-core-steps](references/drupal-core-steps.md) | 102 | Cucumber step definitions for Drupal core sites, a plugin for webship-js (Playwright and Cucumber): login, access control, content, forms, administration, search and the status report, on Drupal 11 and Drupal 12. |
-| [@webship-js/element-steps](references/element-steps.md) | 25 | Cucumber step definitions for the Element web chat app on a Matrix homeserver, a pack for webship-js (Playwright and Cucumber): signing in and out (with the identity check of a new device), the room l |
-| [@webship-js/elementor-steps](references/elementor-steps.md) | 52 | Cucumber step definitions for sites built with the Elementor page builder on WordPress (the free plugin), a plugin for webship-js (Playwright and Cucumber): opening a page in the builder, the widgets  |
-| [@webship-js/espocrm-steps](references/espocrm-steps.md) | 27 | Cucumber step definitions for EspoCRM, the open-source CRM, a pack for webship-js (Playwright and Cucumber): logging in and its refusal, the cases, one case with its stream posts, status, assignee and |
-| [@webship-js/excalidraw-steps](references/excalidraw-steps.md) | 50 | Cucumber step definitions for the open-source whiteboard (Excalidraw), a plugin for webship-js (Playwright and Cucumber): drawing rectangles, diamonds, ellipses, arrows, lines and free-hand strokes, a |
-| [@webship-js/express-steps](references/express-steps.md) | 19 | Cucumber step definitions for web apps built with Express, a plugin for webship-js (Playwright and Cucumber): steps that register and sign in and out through the app's forms, read its flash messages,  |
-| [@webship-js/fastapi-steps](references/fastapi-steps.md) | 21 | Cucumber step definitions for FastAPI apps, a plugin for webship-js (Playwright and Cucumber): steps that sign in through the API's own token address, read its refusals field by field, check its answe |
-| [@webship-js/filament-steps](references/filament-steps.md) | 101 | Cucumber step definitions for admin panels built on a Laravel app, a plugin for webship-js (Playwright and Cucumber): the panel's navigation, its pages and breadcrumbs, the dashboard widgets (stats, c |
-| [@webship-js/firefly-iii-steps](references/firefly-iii-steps.md) | 47 | Cucumber step definitions for the open-source personal finance manager, a pack for webship-js (Playwright and Cucumber): the first account of a new site (sign-up and the welcome form), the sign-in for |
-| [@webship-js/flask-steps](references/flask-steps.md) | 20 | Cucumber step definitions for Flask web apps, a plugin for webship-js (Playwright and Cucumber): steps that register and sign in and out through the app's own forms, read its flash messages, write, ed |
-| [@webship-js/flutter-steps](references/flutter-steps.md) | 29 | Cucumber step definitions for Flutter web apps, a plugin for webship-js (Playwright and Cucumber): a built app tested as a person gets it in a browser, through the accessibility tree Flutter builds fo |
-| [@webship-js/freescout-steps](references/freescout-steps.md) | 25 | Cucumber step definitions for FreeScout, the open-source help desk and shared mailbox, a pack for webship-js (Playwright and Cucumber): logging in and its refusal, a mailbox's folders, one conversatio |
-| [@webship-js/gatsby-steps](references/gatsby-steps.md) | 24 | webship-js step pack for Gatsby sites: production build, hydration, client-side routing, route announcer, prefetching, scroll restoration, optimized images, page-data, the 404 page, the Head API and the web app manifest. |
-| [@webship-js/ghost-steps](references/ghost-steps.md) | 132 | Cucumber step definitions for testing Ghost sites with webship-js. |
-| [@webship-js/gitea-steps](references/gitea-steps.md) | 32 | Cucumber step definitions for Gitea and Forgejo, the open-source self-hosted Git forges (one pack for both: Forgejo is a fork of Gitea), a pack for webship-js (Playwright and Cucumber): logging in and |
-| [@webship-js/glpi-steps](references/glpi-steps.md) | 41 | Cucumber step definitions for the open-source service desk and asset manager, a pack for webship-js (Playwright and Cucumber): logging in and out, tickets (create, assign, follow up, solve, approve th |
-| [@webship-js/gradio-steps](references/gradio-steps.md) | 35 | Cucumber step definitions for apps built with Gradio, a pack for webship-js (Playwright and Cucumber): waiting for the app to finish an event, its queue and progress, text boxes, numbers, sliders, dro |
-| [@webship-js/grafana-steps](references/grafana-steps.md) | 29 | Cucumber step definitions for Grafana, the open-source observability platform: signing in and out, data sources (added, tested, deleted), dashboards (opened by title, a panel's value, a table's row, t |
-| [@webship-js/headless-ui-steps](references/headless-ui-steps.md) | 30 | Cucumber step definitions for sites and apps built with Headless UI (Tailwind Labs' unstyled, accessible components for React and Vue): menus, select and search lists, dialogs, popovers, panels, tabs, |
-| [@webship-js/home-assistant-steps](references/home-assistant-steps.md) | 28 | Cucumber step definitions for Home Assistant, the open-source home automation platform: signing in and out, devices (turned on and off, their state on their tiles and in their details, the overview's  |
-| [@webship-js/hubspot-cms-steps](references/hubspot-cms-steps.md) | 47 | webship-js step pack for websites built on HubSpot CMS: forms and validation, CTAs, menus, cookie consent, blog listings, site search, languages, tracking code and page meta. |
-| [@webship-js/huginn-steps](references/huginn-steps.md) | 22 | Cucumber step definitions for Huginn, a plugin for webship-js (Playwright and Cucumber): steps for agents that watch and act — signing in as the admin or a user the scenario made, users deactivated an |
-| [@webship-js/hugo-steps](references/hugo-steps.md) | 20 | Cucumber step definitions for sites made with Hugo, the static site generator, a pack for webship-js (Playwright and Cucumber): the main menu, sections and their lists with pagination, tags and catego |
-| [@webship-js/immich-steps](references/immich-steps.md) | 29 | Cucumber step definitions for Immich, the self-hosted photo and video library, for webship-js: signing in through the form or the API (a session, a token or an API key), uploads waited on until the li |
-| [@webship-js/jekyll-steps](references/jekyll-steps.md) | 16 | Cucumber step definitions for static sites built with Jekyll, a plugin for webship-js (Playwright and Cucumber): steps for what a Jekyll site publishes — its post listing and pager, a post opened and  |
-| [@webship-js/jellyfin-steps](references/jellyfin-steps.md) | 24 | Cucumber step definitions for the Jellyfin media server, a plugin for webship-js (Playwright and Cucumber): steps that sign in as the admin or as an account a scenario makes, find libraries, open movi |
-| [@webship-js/jira-steps](references/jira-steps.md) | 103 | Cucumber step definitions for testing Jira Software Data Center sites with webship-js. |
-| [@webship-js/jitsi-meet-steps](references/jitsi-meet-steps.md) | 44 | Cucumber step definitions for the video meeting server Jitsi Meet, a pack for webship-js (Playwright and Cucumber): the start page and its room name, the screen before a meeting (name, camera and micr |
-| [@webship-js/joomla-steps](references/joomla-steps.md) | 81 | Cucumber step definitions for testing Joomla sites with webship-js. |
-| [@webship-js/jupyter-steps](references/jupyter-steps.md) | 49 | Cucumber step definitions for JupyterLab notebooks (and the Notebook 7 pages), a pack for webship-js (Playwright and Cucumber): the password or token login, the menus, side panels, tabs and launcher,  |
-| [@webship-js/kanboard-steps](references/kanboard-steps.md) | 36 | Cucumber step definitions for Kanboard, the open-source Kanban project management software, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusal, a project's board and w |
-| [@webship-js/keycloak-steps](references/keycloak-steps.md) | 70 | Cucumber step definitions for the sign-in of any app that uses Keycloak, a plugin for webship-js (Playwright and Cucumber): the login page and its refusals, "Remember me", the registration form's refu |
-| [@webship-js/krayin-steps](references/krayin-steps.md) | 59 | Cucumber step definitions for the open-source CRM, a pack for webship-js (Playwright and Cucumber): the admin login and its refusals, leads (create, the pipeline board and its stages, won and lost), p |
-| [@webship-js/laminas-steps](references/laminas-steps.md) | 35 | Cucumber step definitions for apps built on the PSR-15 middleware framework of the Laminas project and its components, a pack for webship-js (Playwright and Cucumber): the session login and its refusa |
-| [@webship-js/laravel-go-steps](references/laravel-go-steps.md) | 1 | Cucumber step definitions and features for apps made with the official installer of the framework's Go edition, a plugin for webship-js (Playwright and Cucumber): the installer app's own pages (welcom |
-| [@webship-js/laravel-rust-steps](references/laravel-rust-steps.md) | 1 | Cucumber step definitions and features for apps made with the official installer of the framework's Rust edition, a plugin for webship-js (Playwright and Cucumber): the installer app's own pages (welc |
-| [@webship-js/laravel-steps](references/laravel-steps.md) | 39 | Cucumber step definitions for apps made from the official starter kits, a plugin for webship-js (Playwright and Cucumber): the session and its limits, registration refusals, the password reset through |
-| [@webship-js/leaflet-steps](references/leaflet-steps.md) | 30 | Cucumber step definitions for pages with Leaflet maps, a pack for webship-js (Playwright and Cucumber): the map shown and loaded, zoom in and out, markers counted and found in view, popups and tooltip |
-| [@webship-js/leantime-steps](references/leantime-steps.md) | 30 | Cucumber step definitions for Leantime, the open-source project management software, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusals, a project and who may open it |
-| [@webship-js/learnpress-steps](references/learnpress-steps.md) | 39 | Cucumber step definitions for courses on WordPress with LearnPress, a plugin for webship-js (Playwright and Cucumber): the course list and a course page (its curriculum and instructor), enrolling in a |
-| [@webship-js/listmonk-steps](references/listmonk-steps.md) | 76 | Cucumber step definitions for open-source newsletter and mailing list managers of the listmonk kind (Go and PostgreSQL), a pack for webship-js (Playwright and Cucumber): the first-run form, the login  |
-| [@webship-js/magento-steps](references/magento-steps.md) | 128 | Cucumber step definitions for testing Magento Open Source stores with webship-js: the admin panel (session, menu, grids, forms, catalog, orders, customers, cart price rules, content, configuration, ca |
-| [@webship-js/mailpit-steps](references/mailpit-steps.md) | 32 | Cucumber step definitions for the mail a site sends, read in the local mail catcher (Mailpit, built into every DDEV project), a plugin for webship-js (Playwright and Cucumber): the email half of sign-up, password reset and login-code recipes. |
-| [@webship-js/mantisbt-steps](references/mantisbt-steps.md) | 39 | Cucumber step definitions for MantisBT, the open-source issue tracker, a pack for webship-js (Playwright and Cucumber): logging in and out, reporting an issue in a category, one issue with its notes,  |
-| [@webship-js/material-ui-steps](references/material-ui-steps.md) | 49 | Cucumber step definitions for sites and apps built with Material UI (MUI's React components), for webship-js: dialogs, side panels and drop-down menus opened, answered and closed; select lists and sea |
-| [@webship-js/matomo-steps](references/matomo-steps.md) | 33 | Cucumber step definitions for Matomo, the open-source web analytics, a pack for webship-js (Playwright and Cucumber): signing in and out and the refusal, the dashboard and its widgets, the reports (vi |
-| [@webship-js/mautic-steps](references/mautic-steps.md) | 84 | Cucumber step definitions for Mautic, the open-source marketing automation platform, a plugin for webship-js (Playwright and Cucumber): the session and the refusals of a role, the menus, the lists (se |
-| [@webship-js/mediawiki-steps](references/mediawiki-steps.md) | 84 | Cucumber step definitions for MediaWiki, a plugin for webship-js (Playwright and Cucumber): reading a page with its contents list, sections, links, references and categories; the search box with its s |
-| [@webship-js/meilisearch-steps](references/meilisearch-steps.md) | 22 | Cucumber step definitions for the Meilisearch search engine, a plugin for webship-js (Playwright and Cucumber): steps that make indexes from JSON documents and wait for their tasks, set their filterab |
-| [@webship-js/memos-steps](references/memos-steps.md) | 67 | Cucumber step definitions for self-hosted notes apps of the Memos kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the first administrator, sign-up refusals and whet |
-| [@webship-js/metabase-steps](references/metabase-steps.md) | 20 | Cucumber step definitions for Metabase, a plugin for webship-js (Playwright and Cucumber): steps for business intelligence — signing in as the admin or a user the scenario made, a wrong password refus |
-| [@webship-js/meteor-steps](references/meteor-steps.md) | 29 | Cucumber step definitions for apps of the full-stack JavaScript framework Meteor, a pack for webship-js (Playwright and Cucumber): the account menu of the standard login buttons (sign in, its refusals |
-| [@webship-js/moodle-steps](references/moodle-steps.md) | 76 | Cucumber step definitions for learning sites on Moodle, a plugin for webship-js (Playwright and Cucumber): the session and the guest login, the dashboard and My courses, the course page with its secti |
-| [@webship-js/nestjs-steps](references/nestjs-steps.md) | 21 | Cucumber step definitions for NestJS backends, a plugin for webship-js (Playwright and Cucumber): steps that sign in through the backend's own sign-in address, read its answers as Nest writes them (th |
-| [@webship-js/netdata-steps](references/netdata-steps.md) | 30 | Cucumber step definitions for the local dashboard of the monitoring agent Netdata, a pack for webship-js (Playwright and Cucumber): the agent's console page, the dashboard it ships opened without sign |
-| [@webship-js/nextcloud-steps](references/nextcloud-steps.md) | 103 | Cucumber step definitions for testing a Nextcloud file and collaboration server, a plugin for webship-js (Playwright and Cucumber): the login and its refusal, logging out and the forgotten password th |
-| [@webship-js/nextjs-steps](references/nextjs-steps.md) | 48 | Cucumber step definitions for apps built with Next.js, a plugin for webship-js (Playwright and Cucumber): hydration, client-side navigation and the route announcer, prefetching, streaming and loading  |
-| [@webship-js/nocobase-steps](references/nocobase-steps.md) | 63 | Cucumber step definitions for low-code app builders of the open-source NocoBase kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the sign-up form's and the password  |
-| [@webship-js/odoo-steps](references/odoo-steps.md) | 108 | Odoo step definitions for webship-js (Playwright and Cucumber): sessions and the users registry, apps and menus, the search, list, kanban and form views, dialogs, notifications, the chatter, access rights and the website. |
-| [@webship-js/ojs-steps](references/ojs-steps.md) | 51 | Cucumber step definitions for the open-source journal publishing system, a pack for webship-js (Playwright and Cucumber): the login form and its refusals, role-based access, the public journal (curren |
-| [@webship-js/opencart-steps](references/opencart-steps.md) | 56 | Cucumber step definitions for OpenCart shops, a plugin for webship-js (Playwright and Cucumber): the storefront (categories, search, a product with options, the cart and its coupon, the checkout as a  |
-| [@webship-js/openproject-steps](references/openproject-steps.md) | 31 | Cucumber step definitions for OpenProject, the open-source project management software, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusals, a project and who may see  |
-| [@webship-js/orangehrm-steps](references/orangehrm-steps.md) | 32 | Cucumber step definitions for the open-source HR system, a pack for webship-js (Playwright and Cucumber): login and logout, employees with their personal details, the employee list and its search, lea |
-| [@webship-js/osticket-steps](references/osticket-steps.md) | 32 | Cucumber step definitions for osTicket, the open-source helpdesk ticket system, a pack for webship-js (Playwright and Cucumber): the client portal (opening a ticket, the client's tickets, a reply), th |
-| [@webship-js/paperless-ngx-steps](references/paperless-ngx-steps.md) | 40 | Cucumber step definitions for Paperless-ngx, a plugin for webship-js (Playwright and Cucumber): steps for a document archive — signing in as the admin or another user, what the menu offers and the pag |
-| [@webship-js/payload-steps](references/payload-steps.md) | 109 | Cucumber step definitions for the admin and the website of a Payload app, a plugin for webship-js (Playwright and Cucumber): the admin login and logout, the first-user screen and an account the admin  |
-| [@webship-js/penpot-steps](references/penpot-steps.md) | 152 | Cucumber step definitions for Penpot, the open-source design and prototyping platform, with webship-js: the session, the dashboard and its projects and files, teams and their members, the design works |
-| [@webship-js/phoenix-steps](references/phoenix-steps.md) | 49 | Cucumber step definitions for apps built with Phoenix, a pack for webship-js (Playwright and Cucumber): live pages waited on until their socket is connected and no event is waiting for the server, for |
-| [@webship-js/phorge-steps](references/phorge-steps.md) | 34 | Cucumber step definitions for Phorge, the open-source software development platform, a pack for webship-js (Playwright and Cucumber): logging in and out, a new task, one task with its comments, status |
-| [@webship-js/phpbb-steps](references/phpbb-steps.md) | 127 | Cucumber step definitions for phpBB boards, a plugin for webship-js (Playwright and Cucumber): the board index, forums and topics, posting (a new topic, a reply, a quote, the preview, an edit, attachm |
-| [@webship-js/phpmyadmin-steps](references/phpmyadmin-steps.md) | 58 | Cucumber step definitions for the web database manager, a pack for webship-js (Playwright and Cucumber): the cookie login form and its refusals, databases, tables and tabs as the privileges of an acco |
-| [@webship-js/plane-steps](references/plane-steps.md) | 29 | Cucumber step definitions for Plane, the open-source project and work management software (Community Edition), a pack for webship-js (Playwright and Cucumber): logging in and out and its refusals, a p |
-| [@webship-js/pocketbase-steps](references/pocketbase-steps.md) | 52 | Cucumber step definitions for open-source back ends of the PocketBase kind (the superuser dashboard and the app's API), a pack for webship-js (Playwright and Cucumber): signing in to the dashboard and |
-| [@webship-js/portainer-ce-steps](references/portainer-ce-steps.md) | 30 | Cucumber step definitions for the container-management app Portainer CE (Community Edition), a pack for webship-js (Playwright and Cucumber): the sign-in page and the user menu, environments and their |
-| [@webship-js/prestashop-steps](references/prestashop-steps.md) | 141 | Cucumber step definitions for testing PrestaShop shops with webship-js: the back office (session, menu, lists, products, categories, orders, customers, discounts, modules, permissions) and the shop (c |
-| [@webship-js/prometheus-steps](references/prometheus-steps.md) | 55 | Cucumber step definitions for open-source metrics servers of the Prometheus kind (the web UI and the HTTP API), a pack for webship-js (Playwright and Cucumber): the query page with an expression (the  |
-| [@webship-js/rails-steps](references/rails-steps.md) | 22 | Cucumber step definitions for Ruby on Rails apps, a plugin for webship-js (Playwright and Cucumber): steps for the conventions of a Rails app — users made and removed through the app's own console, si |
-| [@webship-js/react-admin-steps](references/react-admin-steps.md) | 53 | Cucumber step definitions for admin apps built with the single-page admin framework React Admin, a pack for webship-js (Playwright and Cucumber): the login page and the account menu, the menu, lists ( |
-| [@webship-js/react-router-steps](references/react-router-steps.md) | 41 | Cucumber step definitions for apps built with React Router in framework mode (the successor of Remix), a pack for webship-js (Playwright and Cucumber): hydration and client-side navigation, active and |
-| [@webship-js/redmine-steps](references/redmine-steps.md) | 31 | Cucumber step definitions for Redmine, the open-source project management and issue tracking software, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusals, a project a |
-| [@webship-js/request-tracker-steps](references/request-tracker-steps.md) | 31 | Cucumber step definitions for Request Tracker (RT), the open-source ticket tracking system, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusal, creating a ticket, one  |
-| [@webship-js/roundcube-steps](references/roundcube-steps.md) | 50 | Cucumber step definitions for Roundcube webmail, a plugin for webship-js (Playwright and Cucumber): the login, the mail list and a message, writing, replying and sending, folders, the address book and |
-| [@webship-js/shadcn-ui-steps](references/shadcn-ui-steps.md) | 58 | Cucumber step definitions for apps built with shadcn/ui on its Radix base: modals and sheets, action menus, pickers, comboboxes and the command palette, tabs, accordion items, popovers, tooltips, toas |
-| [@webship-js/shopify-steps](references/shopify-steps.md) | 81 | Cucumber step definitions for online stores built on Shopify, a plugin for webship-js (Playwright and Cucumber): the collection page (filters and sort), the product page (variant picker, quantity, add |
-| [@webship-js/shopware-steps](references/shopware-steps.md) | 82 | Cucumber step definitions for Shopware 6, the open-source e-commerce platform (Community Edition), a pack for webship-js (Playwright and Cucumber): signing in to the storefront and to the administrati |
-| [@webship-js/spree-commerce-steps](references/spree-commerce-steps.md) | 33 | Cucumber step definitions for the open-source shop Spree Commerce, a pack for webship-js (Playwright and Cucumber): signing in and out of the admin dashboard, its sections and notices, products made,  |
-| [@webship-js/spring-boot-steps](references/spring-boot-steps.md) | 44 | Cucumber step definitions for what Spring Boot and Spring Security give every app, a plugin for webship-js (Playwright and Cucumber): the generated login and logout pages and their refusals, remember- |
-| [@webship-js/squarespace-steps](references/squarespace-steps.md) | 60 | webship-js Cucumber/Playwright steps for Squarespace sites (7.1 and the 7.0 Brine family), with a self-contained demo site. |
-| [@webship-js/statamic-steps](references/statamic-steps.md) | 39 | Cucumber step definitions for Statamic, the flat-file CMS (its free Solo edition), a pack for webship-js (Playwright and Cucumber): signing in and out of the Control Panel and the refusal, entries wit |
-| [@webship-js/stirling-pdf-steps](references/stirling-pdf-steps.md) | 43 | Cucumber step definitions for the web PDF toolkit Stirling-PDF, a pack for webship-js (Playwright and Cucumber): the tools list and its search, choosing a tool, adding PDF files, the files of the work |
-| [@webship-js/storybook-steps](references/storybook-steps.md) | 72 | Cucumber step definitions for component workshops built with Storybook, a pack for webship-js (Playwright and Cucumber): the sidebar and its story tree, the search, opening a story or a docs page, the |
-| [@webship-js/strapi-steps](references/strapi-steps.md) | 108 | Cucumber step definitions for the Strapi admin panel, a plugin for webship-js (Playwright and Cucumber): the admin login and logout; the Content Manager list with its search, filters, sorting, columns |
-| [@webship-js/streamlit-steps](references/streamlit-steps.md) | 54 | Cucumber step definitions for data apps built with Streamlit, a pack for webship-js (Playwright and Cucumber): waiting for the app to finish its run, widgets found by their labels (text boxes, numbers |
-| [@webship-js/suitecrm-steps](references/suitecrm-steps.md) | 24 | Cucumber step definitions for SuiteCRM, the open-source CRM, a pack for webship-js (Playwright and Cucumber): logging in and its refusal, the cases, one case with its updates, status and assignee, the |
-| [@webship-js/superset-steps](references/superset-steps.md) | 24 | Cucumber step definitions for Apache Superset, a plugin for webship-js (Playwright and Cucumber): steps that sign in, connect a database and make a dataset of a table, make a chart in Explore and read |
-| [@webship-js/svelte-steps](references/svelte-steps.md) | 15 | Cucumber step definitions for Svelte apps, SvelteKit first, a plugin for webship-js (Playwright and Cucumber): steps that wait for the app to take the server's page over, follow its own navigation to  |
-| [@webship-js/swagger-ui-steps](references/swagger-ui-steps.md) | 53 | Cucumber step definitions for the API docs page most OpenAPI services serve (Swagger UI), a plugin for webship-js (Playwright and Cucumber): the definition menu and the address box, the operations by  |
-| [@webship-js/symfony-steps](references/symfony-steps.md) | 63 | Cucumber step definitions for Symfony apps, a plugin for webship-js (Playwright and Cucumber): the login form and the session, flash messages, the errors under a field, the error pages of a live app,  |
-| [@webship-js/taiga-steps](references/taiga-steps.md) | 40 | Cucumber step definitions for Taiga, the open-source agile project management platform, a pack for webship-js (Playwright and Cucumber): signing in and out and its refusal, a project and who may open  |
-| [@webship-js/tooljet-steps](references/tooljet-steps.md) | 69 | Cucumber step definitions for low-code app builders of the open-source ToolJet kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the workspace and its apps, its users |
-| [@webship-js/typo3-steps](references/typo3-steps.md) | 70 | Cucumber step definitions for testing TYPO3 sites with webship-js. |
-| [@webship-js/uikit-steps](references/uikit-steps.md) | 52 | Cucumber step definitions for the components of any site built on UIkit 3, a plugin for webship-js (Playwright and Cucumber): dialogs, side panels, drop-down menus and drops, accordions and toggled bl |
-| [@webship-js/umami-steps](references/umami-steps.md) | 21 | Cucumber step definitions for Umami, a plugin for webship-js (Playwright and Cucumber): steps for privacy-friendly web analytics — signing in as the admin or a user the scenario made, a sign-in refuse |
-| [@webship-js/umbraco-steps](references/umbraco-steps.md) | 46 | Cucumber step definitions for Umbraco, the open-source .NET CMS, a pack for webship-js (Playwright and Cucumber): signing in to the back office and its refusals, the sections and the menu a user group |
-| [@webship-js/uptime-kuma-steps](references/uptime-kuma-steps.md) | 26 | Cucumber step definitions for Uptime Kuma, the self-hosted monitoring tool: signing in, monitors (added, paused, resumed, deleted; their state, uptime and heartbeats), pushes, the monitor list and the |
-| [@webship-js/vaultwarden-steps](references/vaultwarden-steps.md) | 28 | Cucumber step definitions for Vaultwarden, the self-hosted password manager server, and its web vault, a plugin for webship-js (Playwright and Cucumber): steps that sign accounts up and in through the |
-| [@webship-js/vikunja-steps](references/vikunja-steps.md) | 37 | Cucumber step definitions for Vikunja, the open-source to-do and project management app, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusals, a project and who may ope |
-| [@webship-js/vue-steps](references/vue-steps.md) | 16 | Cucumber step definitions for Vue apps, Nuxt first, a plugin for webship-js (Playwright and Cucumber): steps that wait for the app to wire the server's page up, follow its views to the end of each nav |
-| [@webship-js/wagtail-steps](references/wagtail-steps.md) | 112 | Cucumber step definitions for Wagtail sites, a plugin for webship-js (Playwright and Cucumber): the admin login and the dashboard, the page explorer (the tree, search, a child page added), page editin |
-| [@webship-js/webflow-steps](references/webflow-steps.md) | 49 | Step definitions for webship-js that understand the markup Webflow publishes: the Navbar, the current page link, CMS collection lists and forms. |
-| [@webship-js/webform-steps](references/webform-steps.md) | 29 | Cucumber step definitions for the forms of Drupal sites built with the Webform module, a plugin for webship-js (Playwright and Cucumber): the form builder (a new form, elements with their options, req |
-| [@webship-js/wekan-steps](references/wekan-steps.md) | 34 | Cucumber step definitions for Wekan, the open-source kanban board, a pack for webship-js (Playwright and Cucumber): signing in and out and its refusal, a board and who may open it, its lists, one card |
-| [@webship-js/woocommerce-steps](references/woocommerce-steps.md) | 69 | Cucumber step definitions for shops on WordPress with WooCommerce, a plugin for webship-js (Playwright and Cucumber): the product list (sorting, pages, categories, search), the product page (options,  |
-| [@webship-js/wordpress-steps](references/wordpress-steps.md) | 106 | WordPress step definitions for webship-js (Playwright and Cucumber): sessions and roles, the administration area, the block editor, comments, search, the REST API, feeds and accessibility. |
-| [@webship-js/yii-steps](references/yii-steps.md) | 42 | Cucumber step definitions for apps built on the Yii framework, a pack for webship-js (Playwright and Cucumber): the login form and its refusals, remember me, role-based access, the welcome, error and  |
+| [activepieces](references/activepieces-steps.md) | 38 | Activepieces Community Edition |
+| [actual-budget](references/actual-budget-steps.md) | 57 | the Actual Budget personal finance app |
+| [adminjs](references/adminjs-steps.md) | 39 | admin panels made with the Node.js admin panel AdminJS |
+| [adminlte](references/adminlte-steps.md) | 16 | the components AdminLTE adds to Bootstrap, for any dashboard built... |
+| [adonisjs](references/adonisjs-steps.md) | 33 | apps built with AdonisJS |
+| [angular](references/angular-steps.md) | 16 | Angular apps |
+| [ant-design](references/ant-design-steps.md) | 74 | apps built with the Ant Design component set |
+| [appsmith](references/appsmith-steps.md) | 66 | low-code app builders of the open-source Appsmith kind |
+| [appwrite](references/appwrite-steps.md) | 42 | open-source back ends of the Appwrite kind (the self-hosted console) |
+| [aspnet-core](references/aspnet-core-steps.md) | 85 | the account pages every ASP.NET Core app with individual accounts has |
+| [astro](references/astro-steps.md) | 29 | webship-js step pack for Astro sites: production build, islands,... |
+| [authelia](references/authelia-steps.md) | 34 | apps behind the open-source sign-in portal |
+| [backdrop-cms](references/backdrop-cms-steps.md) | 144 | testing Backdrop CMS sites with webship-js. |
+| [baserow](references/baserow-steps.md) | 49 | no-code databases of the open-source Baserow kind |
+| [bbpress](references/bbpress-steps.md) | 87 | forums on WordPress with bbPress |
+| [bootstrap](references/bootstrap-steps.md) | 41 | the components of any site that uses Bootstrap 5.3 (and 4.6 where... |
+| [buddypress](references/buddypress-steps.md) | 85 | communities on WordPress with BuddyPress |
+| [budibase](references/budibase-steps.md) | 63 | low-code platforms of the open-source Budibase kind |
+| [bugzilla](references/bugzilla-steps.md) | 36 | Bugzilla, the open-source bug tracker |
+| [bulma](references/bulma-steps.md) | 31 | the components of any site that uses Bulma 1.0 (and 0.9) |
+| [cakephp](references/cakephp-steps.md) | 30 | CakePHP apps |
+| [codeigniter](references/codeigniter-steps.md) | 29 | apps made from the official app starter with the official auth library |
+| [contact-form-7](references/contact-form-7-steps.md) | 45 | forms on WordPress with Contact Form 7 |
+| [contao](references/contao-steps.md) | 59 | Contao sites |
+| [coolify](references/coolify-steps.md) | 37 | the self-hosted PaaS Coolify |
+| [craft-cms](references/craft-cms-steps.md) | 113 | Craft CMS step definitions |
+| [daisyui](references/daisyui-steps.md) | 25 | the components of any site that uses daisyUI 5 (and 4) |
+| [diffy](references/diffy-steps.md) | 16 | Diffy-specific Cucumber step definitions plugin |
+| [discourse](references/discourse-steps.md) | 107 | a Discourse forum |
+| [django-cms](references/django-cms-steps.md) | 76 | webship-js step definitions for testing django CMS sites: login by... |
+| [django](references/django-steps.md) | 106 | the Django admin |
+| [docmost](references/docmost-steps.md) | 66 | the open-source wiki Docmost (community edition) |
+| [docusaurus](references/docusaurus-steps.md) | 73 | documentation sites built with Docusaurus |
+| [dokuwiki](references/dokuwiki-steps.md) | 95 | DokuWiki, the open-source wiki that keeps its pages in files |
+| [drupal-cms](references/drupal-cms-steps.md) | 75 | Drupal CMS specific Cucumber step definitions plugin |
+| [drupal-core](references/drupal-core-steps.md) | 102 | Drupal core sites |
+| [element](references/element-steps.md) | 25 | the Element web chat app on a Matrix homeserver |
+| [elementor](references/elementor-steps.md) | 52 | sites built with the Elementor page builder on WordPress (the free... |
+| [espocrm](references/espocrm-steps.md) | 27 | EspoCRM, the open-source CRM |
+| [excalidraw](references/excalidraw-steps.md) | 50 | the open-source whiteboard (Excalidraw) |
+| [express](references/express-steps.md) | 19 | web apps built with Express |
+| [fastapi](references/fastapi-steps.md) | 21 | FastAPI apps |
+| [filament](references/filament-steps.md) | 101 | admin panels built on a Laravel app |
+| [firefly-iii](references/firefly-iii-steps.md) | 47 | the open-source personal finance manager |
+| [flask](references/flask-steps.md) | 20 | Flask web apps |
+| [flutter](references/flutter-steps.md) | 29 | Flutter web apps |
+| [freescout](references/freescout-steps.md) | 25 | FreeScout, the open-source help desk and shared mailbox |
+| [gatsby](references/gatsby-steps.md) | 24 | webship-js step pack for Gatsby sites: production build,... |
+| [ghost](references/ghost-steps.md) | 132 | testing Ghost sites with webship-js. |
+| [gitea](references/gitea-steps.md) | 32 | Gitea and Forgejo, the open-source self-hosted Git forges (one... |
+| [glpi](references/glpi-steps.md) | 41 | the open-source service desk and asset manager |
+| [gradio](references/gradio-steps.md) | 35 | apps built with Gradio |
+| [grafana](references/grafana-steps.md) | 29 | Grafana, the open-source observability platform: signing in and... |
+| [headless-ui](references/headless-ui-steps.md) | 30 | sites and apps built with Headless UI (Tailwind Labs' unstyled,... |
+| [home-assistant](references/home-assistant-steps.md) | 28 | Home Assistant, the open-source home automation platform: signing... |
+| [hubspot-cms](references/hubspot-cms-steps.md) | 47 | webship-js step pack for websites built on HubSpot CMS: forms and... |
+| [huginn](references/huginn-steps.md) | 22 | Huginn |
+| [hugo](references/hugo-steps.md) | 20 | sites made with Hugo, the static site generator |
+| [immich](references/immich-steps.md) | 29 | Immich, the self-hosted photo and video library |
+| [jekyll](references/jekyll-steps.md) | 16 | static sites built with Jekyll |
+| [jellyfin](references/jellyfin-steps.md) | 24 | the Jellyfin media server |
+| [jira](references/jira-steps.md) | 103 | testing Jira Software Data Center sites with webship-js. |
+| [jitsi-meet](references/jitsi-meet-steps.md) | 44 | the video meeting server Jitsi Meet |
+| [joomla](references/joomla-steps.md) | 81 | testing Joomla sites with webship-js. |
+| [jupyter](references/jupyter-steps.md) | 49 | JupyterLab notebooks (and the Notebook 7 pages) |
+| [kanboard](references/kanboard-steps.md) | 36 | Kanboard, the open-source Kanban project management software |
+| [keycloak](references/keycloak-steps.md) | 70 | the sign-in of any app that uses Keycloak |
+| [krayin](references/krayin-steps.md) | 59 | the open-source CRM |
+| [laminas](references/laminas-steps.md) | 35 | apps built on the PSR-15 middleware framework of the Laminas... |
+| [laravel-go](references/laravel-go-steps.md) | 1 | Cucumber step definitions and features for apps made with the... |
+| [laravel-rust](references/laravel-rust-steps.md) | 1 | Cucumber step definitions and features for apps made with the... |
+| [laravel](references/laravel-steps.md) | 39 | apps made from the official starter kits |
+| [leaflet](references/leaflet-steps.md) | 30 | pages with Leaflet maps |
+| [leantime](references/leantime-steps.md) | 30 | Leantime, the open-source project management software |
+| [learnpress](references/learnpress-steps.md) | 39 | courses on WordPress with LearnPress |
+| [listmonk](references/listmonk-steps.md) | 76 | open-source newsletter and mailing list managers of the listmonk... |
+| [magento](references/magento-steps.md) | 128 | testing Magento Open Source stores with webship-js: the admin... |
+| [mailpit](references/mailpit-steps.md) | 32 | the mail a site sends, read in the local mail catcher (Mailpit,... |
+| [mantisbt](references/mantisbt-steps.md) | 39 | MantisBT, the open-source issue tracker |
+| [material-ui](references/material-ui-steps.md) | 49 | sites and apps built with Material UI (MUI's React components) |
+| [matomo](references/matomo-steps.md) | 33 | Matomo, the open-source web analytics |
+| [mautic](references/mautic-steps.md) | 84 | Mautic, the open-source marketing automation platform |
+| [mediawiki](references/mediawiki-steps.md) | 84 | MediaWiki |
+| [meilisearch](references/meilisearch-steps.md) | 22 | the Meilisearch search engine |
+| [memos](references/memos-steps.md) | 67 | self-hosted notes apps of the Memos kind |
+| [metabase](references/metabase-steps.md) | 20 | Metabase |
+| [meteor](references/meteor-steps.md) | 29 | apps of the full-stack JavaScript framework Meteor |
+| [moodle](references/moodle-steps.md) | 76 | learning sites on Moodle |
+| [nestjs](references/nestjs-steps.md) | 21 | NestJS backends |
+| [netdata](references/netdata-steps.md) | 30 | the local dashboard of the monitoring agent Netdata |
+| [nextcloud](references/nextcloud-steps.md) | 103 | testing a Nextcloud file and collaboration server |
+| [nextjs](references/nextjs-steps.md) | 48 | apps built with Next.js |
+| [nocobase](references/nocobase-steps.md) | 63 | low-code app builders of the open-source NocoBase kind |
+| [odoo](references/odoo-steps.md) | 108 | Odoo step definitions |
+| [ojs](references/ojs-steps.md) | 51 | the open-source journal publishing system |
+| [opencart](references/opencart-steps.md) | 56 | OpenCart shops |
+| [openproject](references/openproject-steps.md) | 31 | OpenProject, the open-source project management software |
+| [orangehrm](references/orangehrm-steps.md) | 32 | the open-source HR system |
+| [osticket](references/osticket-steps.md) | 32 | osTicket, the open-source helpdesk ticket system |
+| [paperless-ngx](references/paperless-ngx-steps.md) | 40 | Paperless-ngx |
+| [payload](references/payload-steps.md) | 109 | the admin and the website of a Payload app |
+| [penpot](references/penpot-steps.md) | 152 | Penpot, the open-source design and prototyping platform, with... |
+| [phoenix](references/phoenix-steps.md) | 49 | apps built with Phoenix |
+| [phorge](references/phorge-steps.md) | 34 | Phorge, the open-source software development platform |
+| [phpbb](references/phpbb-steps.md) | 127 | phpBB boards |
+| [phpmyadmin](references/phpmyadmin-steps.md) | 58 | the web database manager |
+| [plane](references/plane-steps.md) | 29 | Plane, the open-source project and work management software... |
+| [pocketbase](references/pocketbase-steps.md) | 52 | open-source back ends of the PocketBase kind (the superuser... |
+| [portainer-ce](references/portainer-ce-steps.md) | 30 | the container-management app Portainer CE (Community Edition) |
+| [prestashop](references/prestashop-steps.md) | 141 | testing PrestaShop shops with webship-js: the back office... |
+| [prometheus](references/prometheus-steps.md) | 55 | open-source metrics servers of the Prometheus kind (the web UI and... |
+| [rails](references/rails-steps.md) | 22 | Ruby on Rails apps |
+| [react-admin](references/react-admin-steps.md) | 53 | admin apps built with the single-page admin framework React Admin |
+| [react-router](references/react-router-steps.md) | 41 | apps built with React Router in framework mode (the successor of... |
+| [redmine](references/redmine-steps.md) | 31 | Redmine, the open-source project management and issue tracking... |
+| [request-tracker](references/request-tracker-steps.md) | 31 | Request Tracker (RT), the open-source ticket tracking system |
+| [roundcube](references/roundcube-steps.md) | 50 | Roundcube webmail |
+| [shadcn-ui](references/shadcn-ui-steps.md) | 58 | apps built with shadcn/ui on its Radix base: modals and sheets,... |
+| [shopify](references/shopify-steps.md) | 81 | online stores built on Shopify |
+| [shopware](references/shopware-steps.md) | 82 | Shopware 6, the open-source e-commerce platform (Community Edition) |
+| [spree-commerce](references/spree-commerce-steps.md) | 33 | the open-source shop Spree Commerce |
+| [spring-boot](references/spring-boot-steps.md) | 44 | what Spring Boot and Spring Security give every app |
+| [squarespace](references/squarespace-steps.md) | 60 | webship-js Cucumber/Playwright steps for Squarespace sites (7.1... |
+| [statamic](references/statamic-steps.md) | 39 | Statamic, the flat-file CMS (its free Solo edition) |
+| [stirling-pdf](references/stirling-pdf-steps.md) | 43 | the web PDF toolkit Stirling-PDF |
+| [storybook](references/storybook-steps.md) | 72 | component workshops built with Storybook |
+| [strapi](references/strapi-steps.md) | 108 | the Strapi admin panel |
+| [streamlit](references/streamlit-steps.md) | 54 | data apps built with Streamlit |
+| [suitecrm](references/suitecrm-steps.md) | 24 | SuiteCRM, the open-source CRM |
+| [superset](references/superset-steps.md) | 24 | Apache Superset |
+| [svelte](references/svelte-steps.md) | 15 | Svelte apps, SvelteKit first |
+| [swagger-ui](references/swagger-ui-steps.md) | 53 | the API docs page most OpenAPI services serve (Swagger UI) |
+| [symfony](references/symfony-steps.md) | 63 | Symfony apps |
+| [taiga](references/taiga-steps.md) | 40 | Taiga, the open-source agile project management platform |
+| [tooljet](references/tooljet-steps.md) | 69 | low-code app builders of the open-source ToolJet kind |
+| [typo3](references/typo3-steps.md) | 70 | testing TYPO3 sites with webship-js. |
+| [uikit](references/uikit-steps.md) | 52 | the components of any site built on UIkit 3 |
+| [umami](references/umami-steps.md) | 21 | Umami |
+| [umbraco](references/umbraco-steps.md) | 46 | Umbraco, the open-source .NET CMS |
+| [uptime-kuma](references/uptime-kuma-steps.md) | 26 | Uptime Kuma, the self-hosted monitoring tool: signing in, monitors... |
+| [vaultwarden](references/vaultwarden-steps.md) | 28 | Vaultwarden, the self-hosted password manager server, and its web... |
+| [vikunja](references/vikunja-steps.md) | 37 | Vikunja, the open-source to-do and project management app |
+| [vue](references/vue-steps.md) | 16 | Vue apps, Nuxt first |
+| [wagtail](references/wagtail-steps.md) | 112 | Wagtail sites |
+| [webflow](references/webflow-steps.md) | 49 | Step definitions |
+| [webform](references/webform-steps.md) | 29 | the forms of Drupal sites built with the Webform module |
+| [wekan](references/wekan-steps.md) | 34 | Wekan, the open-source kanban board |
+| [woocommerce](references/woocommerce-steps.md) | 69 | shops on WordPress with WooCommerce |
+| [wordpress](references/wordpress-steps.md) | 106 | WordPress step definitions |
+| [yii](references/yii-steps.md) | 42 | apps built on the Yii framework |
 <!-- GENERATED:END -->
 
 ## Sources

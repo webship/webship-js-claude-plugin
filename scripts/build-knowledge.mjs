@@ -32,6 +32,11 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs
 const clean = (dir) => { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const firstSentence = (s) => { const m = String(s || '').replace(/\s+/g, ' ').match(/^(.{20,260}?[.!?])(\s|$)/); return m ? m[1] : String(s || '').replace(/\s+/g, ' ').slice(0, 200); };
+// A pack's purpose in a few words: what it covers, without the shared boilerplate.
+const short = (d) => {
+  const t = String(d || '').replace(/\s+/g, ' ').replace(/\|/g, '/').replace(/,? ?(a pack|a plugin for|for) webship-js.*$/i, '').replace(/, a pack$/i, '').replace(/^(Cucumber )?step definitions (for|of) /i, '');
+  return t.length > 70 ? `${t.slice(0, 67).replace(/\s+\S*$/, '')}...` : t;
+};
 const header = (title, source) => `# ${title}\n\n> Source: ${source}. Generated ${TODAY} by scripts/refresh-knowledge.sh.\n`;
 
 /** A table of contents for a long reference file (Agent Skills: files over 100 lines get one). */
@@ -262,8 +267,8 @@ const indexes = {
   ].join('\n'),
   'webship-js-step-packs': [
     `Built from npm on ${TODAY}: ${packs.length} packs, ${packs.reduce((n, p) => n + p.n, 0)} steps.`, '',
-    '| Pack | Steps | What it covers |', '| --- | --- | --- |',
-    ...packs.map((p) => `| [${p.name}](references/${p.short}.md) | ${p.n} | ${firstSentence(p.description).replace(/\|/g, '/')} |`),
+    'Each pack is `@webship-js/<name>-steps` on npm.', '', '| Pack | Steps | Covers |', '| --- | --- | --- |',
+    ...packs.map((p) => `| [${p.short.replace(/-steps$/, '')}](references/${p.short}.md) | ${p.n} | ${short(p.description)} |`),
   ].join('\n'),
   'automated-functional-testing-recipes': [
     `Book branch 1.1.x, ${afr.chapters.length} files, ${afr.recipes} recipes, indexed ${TODAY}.`, '',

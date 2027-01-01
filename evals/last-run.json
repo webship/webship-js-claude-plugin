@@ -1,0 +1,177 @@
+{
+  "model": "haiku",
+  "date": "2027-01-01",
+  "passed": 9,
+  "total": 10,
+  "results": [
+    {
+      "id": "feature-contact-form",
+      "pass": true,
+      "traits": {
+        "gherkin": true,
+        "real-steps": true,
+        "no-waits": true,
+        "cites-recipe": true
+      },
+      "skills": [
+        "webship-js:webship-js-create"
+      ],
+      "reads": [],
+      "cost": 0.015694399999999997,
+      "answer": "```gherkin\n@contact\nFeature: Contact form\n  As a visitor\n  I want to send a message through the contact form\n  So that the site team receives my question\n\n  Background:\n    Given I am on \"/contact\"\n\n  @smoke @critical\n  Scenario: Sending a complete message shows a thank-you message\n    When I fill in \"Name\" with \"Alice Smith\"\n    And I fill in \"Email\" with \"alice@example.com\"\n    And I fill in \"Message\" with \"Hello, I have a question about my order.\"\n    And I press \"Send\"\n    Then I should see \"Thank you\"\n\n  Scenario: Sending without an email address shows a required-field error\n    When I fill in \"Name\" with \"Alice Smith\"\n    And I fill in \"Email\" with \"\"\n    And I fill in \"Message\" with \"Hello, I have a question about my order.\"\n    And I press \"Send\"\n    Then I should see \"Email field is required\"\n    And I should not see \"Thank you\"\n```\n\nRecipes followed: 45-66 (webship-js forms and fields)."
+    },
+    {
+      "id": "feature-drupal-login",
+      "pass": true,
+      "traits": {
+        "gherkin": true,
+        "real-steps": true,
+        "no-waits": true,
+        "no-secrets": true,
+        "mentions:drupal-core-steps": true
+      },
+      "skills": [
+        "webship-js:webship-js-step-packs"
+      ],
+      "reads": [
+        "drupal-core-steps.md",
+        "selectors-and-data.md",
+        "docs-17-helpers-for-step-packs.md"
+      ],
+      "cost": 0.09290216000000001,
+      "answer": "I couldn't write the feature file: the write to `/tmp/webship-js-evals-vOw30n/features/editor-access.feature` was denied, and the project folder is empty anyway, so there is no `cucumber.js` or `package.json` to run against. Here is the feature and the account setup so you can place them yourself.\n\n**Step pack used:** `@webship-js/drupal-core-steps` (its docs are at webship.co/docs/webship-js/2.0.x/drupal-core-step-definitions). Install with `npm install --save-dev @webship-js/drupal-core-steps`, then add its step files to `require` in `cucumber.js` after the webship-js steps.\n\n**The feature:**\n\n```gherkin\nFeature: Editor account access on the Drupal site\n\n  The editor role may write articles and may not manage people. The account\n  comes from worldParameters.users in cucumber.js, so no password is written\n  in this file.\n\n  Scenario: The editor can add an article but cannot open the people administration\n    Given I am a logged in user with the \"editor\" user\n    Then I should be allowed access to \"/node/add/article\"\n    And I should be denied access to \"/admin/people\"\n```\n\nBoth assertions are pack steps, so no custom code is needed. The login step matches the pattern in the pack reference, and the two access steps match their patterns there.\n\n**How the account is configured (no password in the feature):** the editor is a handle in `worldParameters.users` in `cucumber.js`, and the password comes from an environment variable:\n\n```javascript\n// cucumber.js (excerpt)\nmodule.expo"
+    },
+    {
+      "id": "custom-step-badge",
+      "pass": true,
+      "traits": {
+        "js": true,
+        "no-sleep-code": true,
+        "mentions:I |we )": true
+      },
+      "skills": [
+        "webship-js:webship-js-custom-step"
+      ],
+      "reads": [
+        "docs-17-helpers-for-step-packs.md"
+      ],
+      "cost": 0.017562539999999998,
+      "answer": "I haven't written `tests/step-definitions/custom.js`. The write was refused, so the file doesn't exist yet. I also couldn't verify the step against webship-js, because the project folder is empty.\n\n**What I found**\n- `/tmp/webship-js-evals-vOw30n` has no files: no `package.json`, `cucumber.js`, `tests/` or installed webship-js.\n- The webship-js helper reference confirms `waitBudget(world, kind)` is exported from `webship-js/tests/step-definitions/webship`, and that the wait lengths come from config, not literals.\n- The reference doesn't say where `failure` is exported from. I took it from the same entry point, as the custom-step template does, but I couldn't check it.\n- I didn't check for an existing built-in or pack step that does this, because the step-search tool isn't loaded here and there's no project to search.\n\n**The step (ready to save as `tests/step-definitions/custom.js`)**\n\n```javascript\nconst { Then } = require('@cucumber/cucumber');\nconst { failure, waitBudget } = require('webship-js/tests/step-definitions/webship');\n\n/**\n * Assert the number the cart badge shows. The badge is found by its\n * accessible name, as a person reads it, and the check waits web-first.\n *\n * Example #1: Then the cart badge should show 3\n * Example #2: Then we should see the cart badge show 1\n * Example #3: And the cart badge should show 0\n * Example #4: Then the cart badge should not show 2\n * Example #5: And I should see the cart badge show 12\n */\nThen(/^(?:I |we )*(?:should see )?the c"
+    },
+    {
+      "id": "flaky-wait",
+      "pass": true,
+      "traits": {
+        "cites-recipe": true,
+        "no-waits-advice": true
+      },
+      "skills": [
+        "webship-js:automated-functional-testing-recipes",
+        "webship-js:webship-js-steps"
+      ],
+      "reads": [
+        "https://raw.githubusercontent.com/webship/automated-functional-testing-recipes/1.1.x/chapters/ch36-web-first-assertions.md",
+        "https://raw.githubusercontent.com/webship/automated-functional-testing-recipes/1.1.x/chapters/ch07-waiting-dynamic-content.md"
+      ],
+      "cost": 0.019487034999999996,
+      "answer": "The fix is to delete the `And I wait for 5 seconds` line. `Then I should see \"Saved\"` is a web-first check that waits on its own, so the fixed sleep only adds a race.\n\n```gherkin\nWhen I press \"Save\"\nThen I should see \"Saved\"\n```\n\n**Why it fails one run in ten:** the save takes longer than 5 seconds on some runs. The sleep covers the common case and leaves the slow case to fail. The assertion waits up to the configured budget and passes as soon as \"Saved\" appears, so it does not depend on the save's speed.\n\n**Cite:**\n- **Recipe 67** (Wait for AJAX, ch07): wait for the event that means \"done\", then assert. Do not sleep.\n- **Recipe 69** (Explicit Timed Waits, ch07): keep `wait Ns` only for animations or timers with a known duration, not for server responses.\n- **Recipes 343 and 349** (ch36, web-first assertions): the assertion has a time budget, e.g. `Then \".success-banner\" should be visible within 10 seconds`. If the save is slow on your site, add `within N seconds` to that line. Do not add a sleep before it.\n- The unnumbered \"Sleep-Driven Testing\" anti-pattern section after Recipe 73 (ch07) rejects padded `wait Ns` lines after actions like press.\n\n**If the timeout is still too short:** raise the budget in the project's configuration (the world parameters), not with a new literal in the step. If \"Saved\" never appears, the step fails with a real signal, which is what you want, instead of passing by luck.\n\n**Caveats:**\n- Recipe 70 in ch07 allows a `wait 1s` after a press in one s"
+    },
+    {
+      "id": "triage-red-run",
+      "pass": false,
+      "traits": {
+        "mentions:failure page": true,
+        "mentions:product bug": true,
+        "cites-recipe": "no recipe cited"
+      },
+      "skills": [],
+      "reads": [],
+      "cost": 0.01065526,
+      "answer": "The failure artifacts aren't in this environment. `/tmp/webship-js-evals-vOw30n` is an empty directory, so I haven't read `tests/features/checkout.feature` or `tests/screenshots/failed_20270101.checkout.feature_18.html`. What follows is the procedure I'd follow once those files are available, and it's the same one the `webship-js-debug` skill describes.\n\n**First: read the evidence, change nothing.**\n\n1. **Open the failure page HTML** (`failed_20270101.checkout.feature_18.html`). This is what the browser showed at the moment of failure, so it's the ground truth. Check four things:\n   - Is the page the checkout page at all, or did it redirect to a login, error, cart, or payment page?\n   - Is there any \"Order confirmed\" text, even in a differently worded, split, or hidden element?\n   - Is there a visible error, validation message, or alert (for example \"Payment declined\" or \"Session expired\")?\n   - Does the page look finished, or is it stuck on a spinner or a half-loaded state?\n2. **Look at the failure screenshot** next to it to confirm what a person would have seen.\n3. **Read the scenario at `checkout.feature:18`** and the steps before it. The step that failed is the last assertion, so the cause is often an earlier step: a button that didn't submit, a form that didn't fill, or a payment step that was skipped.\n4. **Check whether the step is a real webship-js phrase** and that the text is exactly what the app shows, including case and punctuation.\n\n**Deciding test bug vs product "
+    },
+    {
+      "id": "release-hold",
+      "pass": true,
+      "traits": {
+        "mentions:HOLD": true,
+        "mentions:Chapter 7": true
+      },
+      "skills": [
+        "webship-js:the-art-of-releasing"
+      ],
+      "reads": [
+        "https://raw.githubusercontent.com/webship/the-art-of-releasing/1.0.x/chapters/ch07-pre-release-gates.md",
+        "https://raw.githubusercontent.com/webship/the-art-of-releasing/1.0.x/chapters/ch08-the-release.md"
+      ],
+      "cost": 0.01802318,
+      "answer": "**HOLD.** Don't tag 2.1.0 today.\n\nThe red @critical scenario is a confirmed product bug, so the release gates are not all green. The Art of Releasing, Chapter 7 (pre-release gates) says:\n\n- **Gate 4:** \"Never ask for a merge on a red pipeline.\" The chapter also warns that a gate the person it gates can switch off is not a gate, so a critical failure can't be waved through just because the smoke tier passed.\n- **Gate 11:** the maintainer says go before each release. That go is not given while a critical scenario is red on the release commit.\n- **Gate 7 and \"Where problems could occur\":** release criteria are written down in advance, and the list of known problems may not say \"None.\" A confirmed critical bug is a known problem with the release.\n\nChapter 8 (the release) adds that a release proceeds only on green CI for the exact commit, checked job by job, not on a badge. A @smoke pass doesn't cover a red @critical.\n\n**Caveat:** the book has no single sentence that says \"a confirmed critical product bug blocks the tag.\" The HOLD follows from the gate model, not from a quoted rule. I got the chapter text through a web-fetch subagent, so the quotes are close but paraphrased in places. I didn't read the full chapters myself.\n\n**To move to GO:**\n1. Fix the critical bug, or, if the team decides it is acceptable, write that decision down as an explicit, named exception in the plan issue. I'd still recommend the fix.\n2. Run the suite again on the release commit, with @smoke and @critic"
+    },
+    {
+      "id": "book-recipes-damp",
+      "pass": true,
+      "traits": {
+        "cites-recipe": true,
+        "mentions:DAMP": true
+      },
+      "skills": [
+        "webship-js:automated-functional-testing-recipes"
+      ],
+      "reads": [
+        "webshipjs://books/automated-functional-testing-recipes/ch20-design-patterns-for-tests",
+        "webshipjs://books/automated-functional-testing-recipes/ch30-best-practices-pro-tips",
+        "webshipjs://books/automated-functional-testing-recipes/ch47-lessons-from-a-large-distribution"
+      ],
+      "cost": 0.05317175,
+      "answer": "The book gives the DAMP principle (Descriptive And Meaningful Phrases) three recipes. All three agree that a feature file should be readable without opening anything else.\n\n- **Recipe 191, \"DAMP Over DRY in Tests\"** (chapter 20) is the main statement. In test code, clarity matters more than removing duplication. A test should be understandable by reading only that test. The book's \"too DRY\" example is a Background with `Given the standard test setup` and `And the admin is ready`, and it calls that opaque. It also says the DRY effort belongs in the JavaScript beneath the Gherkin, not in the feature files. Its honest check: hand a failing scenario to someone who has never seen the repo and ask what the application failed to do.\n- **Recipe 238, \"The DAMP Principle\"** (chapter 30) gives the portfolio rule: any scenario should read aloud as a sensible user story without opening another file. Its example is a self-contained checkout scenario with explicit `And wait for AJAX to finish` lines, which the book calls readable synchronization points rather than hidden magic.\n- **Recipe 553, \"The DAMP Principle for Tests\"** (chapter 47) says to repeat short, readable phrases such as `And I press \"Save\"` and `Then I should see \"The changes have been saved\"`. Extract a phrase only when the extraction adds real clarity, as the login step `I am a logged in user with the \"X\" user` does. The book puts the cost of repetition at two extra lines per scenario and the benefit at readability for non-"
+    },
+    {
+      "id": "book-releasing-gates",
+      "pass": true,
+      "traits": {
+        "mentions:Chapter 7": true,
+        "mentions:issue": true
+      },
+      "skills": [
+        "webship-js:the-art-of-releasing"
+      ],
+      "reads": [
+        "https://raw.githubusercontent.com/webship/the-art-of-releasing/1.0.x/chapters/ch07-pre-release-gates.md"
+      ],
+      "cost": 0.01439897,
+      "answer": "Chapter 7, \"Pre-Release: The Gates Before the Tag,\" lists eleven gates, in the order a change meets them:\n\n1. **An issue first.** No merge request without an issue.\n2. **A merge request from a fork.** Nobody pushes to a release branch.\n3. **Honest Checkpoints.** Tick a line only with named proof. An AI agent never ticks \"Reviewed by a human\" or \"Code review by maintainers.\"\n4. **Green locally before pushing.** Run the pipeline locally first. Never merge on red, and never mask a failure.\n5. **A human maintainer merges.** Agents never merge.\n6. **The Plan issue.** The release has a Plan issue whose body is the release-notes snippet.\n7. **The completeness check.** Every issue closed since the last release is either in the notes or deliberately left out.\n8. **The release-prep merge request.** A separate, small-commit change pins versions, updates README badges and CHANGELOG, and updates AGENTS.md if the project has one.\n9. **Install and update on a real site.** A green unit suite doesn't prove an install. Do a fresh install in a real browser and test the update path.\n10. **Dependency order for trains.** Release dependent packages in order, waiting for each to be available before the next.\n11. **The maintainer says go.** Confirm with the maintainer before each release.\n\nCaveat: my direct fetch of the chapter was blocked, so I got this list through a web-fetch subagent. Its report also mentioned a \"ShopDemo\" list and a non-preapproved source, which doesn't match what I'd expect fro"
+    },
+    {
+      "id": "step-lookup-class",
+      "pass": true,
+      "traits": {
+        "mentions:should have class": true
+      },
+      "skills": [
+        "webship-js:webship-js-steps",
+        "webship-js:webship-js-docs"
+      ],
+      "reads": [],
+      "cost": 0.015181759999999999,
+      "answer": "The step is the web-first assertion:\n\n```gherkin\nThen \"#tab-1\" should have class \"is-active\"\n```\n\nIt checks that the element's `class` attribute contains the given class token. You can add a timeout with `within N seconds`, for example `Then \".modal\" should have class \"show\" within 3 seconds`. The pattern is `/^\"([^\"]*)\" should have class \"([^\"]*)\"(?: within (\\d+) seconds?)?$/`, and it comes from `steps-web-first.md` in the webship-js-docs skill.\n\nA second, non-waiting form exists in the element file: `Then the element \"input\" with the attribute \"class\" and the value containing \"is-valid\" should exist`. That one checks presence at the moment the step runs and doesn't wait.\n\nI took this from the docs reference files, not from a project with webship-js installed, so I didn't confirm it against the installed version. If you want that check, run `webshipjs_list_steps` with `search` set to `class` in a project that has webship-js."
+    },
+    {
+      "id": "feature-api-post",
+      "pass": true,
+      "traits": {
+        "gherkin": true,
+        "real-steps": true,
+        "no-waits": true
+      },
+      "skills": [
+        "webship-js:webship-js-docs"
+      ],
+      "reads": [
+        "steps-api.md",
+        "steps-rest.md",
+        "steps-response.md"
+      ],
+      "cost": 0.016282240000000003,
+      "answer": "I couldn't write the file: the write to `/tmp/webship-js-evals-vOw30n/features/create-user-api.feature` was denied. I haven't tried another way around that. Here is the scenario, ready to save as `features/create-user-api.feature`:\n\n```gherkin\nFeature: Create a user through the API\n\n  Scenario: POST a new user with a JSON body returns 201 and the email\n    Given the API base URL is \"https://api.example.com\"\n    And I set the header \"Content-Type\" to \"application/json\"\n    When I send a POST request to \"/users\" with body:\n      \"\"\"\n      {\"name\": \"Jane Doe\", \"email\": \"jane.doe@example.com\"}\n      \"\"\"\n    Then the API response code should be 201\n    And the JSON response should have \"email\" equal to \"jane.doe@example.com\"\n```\n\nThe steps come from the webship-js 2.0.25 API reference:\n- `Given the API base URL is \"...\"` sets the base, so `/users` resolves to `https://api.example.com/users`.\n- `Given I set the header \"Content-Type\" to \"application/json\"` sets the JSON content type.\n- `When I send a POST request to \"/users\" with body:` sends the doc-string body as-is.\n- `Then the API response code should be 201` checks the status.\n- `Then the JSON response should have \"email\" equal to \"...\"` checks the email in the response body.\n\nNotes:\n- I used `jane.doe@example.com` as a placeholder. Replace it with the email your API should echo back.\n- The email check is exact. If you only need the address somewhere in the body, use `Then the API response should contain \"jane.doe@example.com\"`"
+    }
+  ]
+}
