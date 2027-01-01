@@ -27,7 +27,7 @@ export function toolResult({ summary, data, isError = false }) {
   return result;
 }
 
-export function createServer({ name, version, instructions, tools = [], resources = [] }) {
+export function createServer({ name, version, instructions, tools = [], resources = [], resourceTemplates = [] }) {
   const byName = new Map(tools.map((t) => [t.name, t]));
   const byUri = new Map(resources.map((r) => [r.uri, r]));
 
@@ -85,14 +85,19 @@ export function createServer({ name, version, instructions, tools = [], resource
           resources: resources.map((r) => ({ uri: r.uri, name: r.name, title: r.title, description: r.description, mimeType: r.mimeType })),
         });
       case 'resources/templates/list':
-        return rpcResult(id, { resourceTemplates: [] });
+        return rpcResult(id, {
+          resourceTemplates: resourceTemplates.map((t) => ({ uriTemplate: t.uriTemplate, name: t.name, title: t.title, description: t.description, mimeType: t.mimeType })),
+        });
       case 'resources/read': {
-        const r = byUri.get(params && params.uri);
-        if (!r) return rpcError(id, -32002, `Resource not found: ${params && params.uri}`);
+        const uri = params && params.uri;
+        const r = byUri.get(uri);
+        const t = r ? null : resourceTemplates.find((x) => x.match(uri));
+        if (!r && !t) return rpcError(id, -32002, `Resource not found: ${uri}`);
         try {
-          return rpcResult(id, { contents: [{ uri: r.uri, mimeType: r.mimeType, text: await r.read() }] });
+          const text = r ? await r.read() : await t.read(uri);
+          return rpcResult(id, { contents: [{ uri, mimeType: (r || t).mimeType, text }] });
         } catch (e) {
-          return rpcError(id, -32603, `Could not read ${r.uri}: ${e.message}`);
+          return rpcError(id, -32603, `Could not read ${uri}: ${e.message}`);
         }
       }
       case 'prompts/list':

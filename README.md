@@ -4,90 +4,143 @@
 
 [![CI](https://github.com/webship/webship-js-claude-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/webship/webship-js-claude-plugin/actions/workflows/ci.yml)
 
-The [webship-js](https://www.npmjs.com/package/webship-js) test tools for Claude Code. Once installed, Claude has eight tools next to Bash and Read: it sets up a webship-js project, writes features and custom steps, runs the suite, a tag or a feature, and reads the results. When a scenario fails, the result names the step, the error, and the failure screenshot and failure page that webship-js saved, with the report paths.
+**The expert in automated functional testing with Cucumber.js and Playwright, through [webship-js](https://www.npmjs.com/package/webship-js).**
 
-It is a Model Context Protocol (MCP) server over stdio, packaged as a Claude Code plugin. It has no runtime dependencies: Node.js 24 or later is all it needs.
+Install it and Claude knows how to test a website the webship-js way. It writes BDD features with real webship-js phrases, runs the suite, a tag or one feature, and reads the failure pages. It fixes what is wrong in the test, reports what is wrong in the product, and tells you whether a build can ship. It follows the book [Automated Functional Testing Recipes](https://webship.co/docs/books/automated-functional-testing-recipes), and [The Art of Releasing](https://webship.co/docs/books/the-art-of-releasing) for release gates.
 
-The plugin is described in the book [Automated Functional Testing Recipes](https://github.com/webship/automated-functional-testing-recipes), chapter 31, Recipes 251 to 255.
+## What is inside
+
+| Part | What it gives Claude |
+| --- | --- |
+| **4 agents** | `webship-js-tester` (writes, runs and fixes features), `webship-js-step-author` (custom steps and step packs, the webship-js way), `webship-js-debugger` (red and flaky runs, triage), `webship-js-release-gate` (go or hold, from the test results and the release gates) |
+| **7 task skills** | `webship-js-init` (set up a project), `webship-js-create` (write features), `webship-js-run` (run and report), `webship-js-debug` (a red or flaky run), `webship-js-custom-step` (write a step), `webship-js-audit` (review features and steps), `webship-js-steps` (find a step) |
+| **Expert skill** | `automated-functional-testing`: Gherkin and scenario design, step design, waits and flaky tests, selectors and data, CI and reports, accessibility, visual, API and network checks, debugging and triage, Cucumber.js and Playwright for webship-js users, release gates. It cites the recipes by number. |
+| **Knowledge skills** | `webship-js-docs` (the Webship JS 2.0.x docs and every built-in step, read from the code), `webship-js-step-packs` (all 150 `@webship-js/*-steps` packs and their steps), `automated-functional-testing-recipes` and `the-art-of-releasing` (the books' indexes, with chapters read on demand) |
+| **MCP server** | eight tools that set up a project, write features and steps, run the suite, a tag or a feature, list the failures with their screenshots and failure pages, build the report, and list features and steps; resources for the step list, the tips and every book chapter |
+
+The skills follow the Agent Skills format. Each `SKILL.md` is a short index, and the reference files load only when a task needs them. The same skills work in Claude Code and on claude.ai.
 
 ## Requirements
 
-- Node.js 24 or later.
-- Claude Code.
-- A webship-js project (`npm install webship-js`), or let `webshipjs_setup` create one.
+- Node.js 24 or later (for the MCP server; the skills need nothing).
+- A webship-js project (`npm install webship-js`), or let the plugin create one.
 
-## Install
+## Use it in Claude Code (CLI, desktop app and IDEs)
 
-Pick one of the two ways. Both give the same eight tools.
-
-### 1. As a Claude Code plugin
-
-In your terminal:
+Install the plugin from its marketplace:
 
 ```bash
 claude plugin marketplace add webship/webship-js-claude-plugin
 claude plugin install webship-js@webship
 ```
 
-Or in a Claude Code session:
+Or in a session: `/plugin marketplace add webship/webship-js-claude-plugin`, then `/plugin install webship-js@webship`.
 
-```
-/plugin marketplace add webship/webship-js-claude-plugin
-/plugin install webship-js@webship
-```
+Start a new session (or run `/reload-plugins`). Check what loaded with `/agents`, `/skills` and `/mcp`:
 
-Start a new session (or run `/reload-plugins`). The tools show up as `mcp__plugin_webship-js_webship-js__webshipjs_*`.
+- agents: `webship-js:webship-js-tester` and the other three;
+- skills: `/webship-js:webship-js-create` and the others;
+- MCP: `plugin:webship-js:webship-js`, with tools named `mcp__plugin_webship-js_webship-js__webshipjs_*`.
 
-For a team, install it at project scope, so it is recorded in the project's `.claude/settings.json` and every teammate who clones the repository is offered the same plugin:
+For a team, install it at project scope. This records it in the project's `.claude/settings.json`, so every teammate who clones the repository is offered the plugin:
 
 ```bash
 claude plugin install webship-js@webship --scope project
 ```
 
-### 2. As a standalone MCP server
+### Only the MCP server
 
-Clone the plugin once, then register it in your project with `claude mcp add`. `--scope project` writes the server into `.mcp.json` at the project root, the file you commit for the team:
-
-```bash
-git clone https://github.com/webship/webship-js-claude-plugin.git ~/webship-js-claude-plugin
-cd /path/to/your-project
-claude mcp add --scope project webship-js -- node ~/webship-js-claude-plugin/src/index.js
-```
-
-That `.mcp.json` holds a path on your machine. For a `.mcp.json` that works on every teammate's machine without a clone, let npx fetch the tagged release from GitHub:
+To add just the eight tools to a project, register the server. `--scope project` writes it into `.mcp.json`:
 
 ```bash
-claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.0.0
+claude mcp add --scope project webship-js -- npx -y github:webship/webship-js-claude-plugin#v1.1.0
 ```
 
-Either way, `.mcp.json` looks like this:
+Or use a clone: `claude mcp add --scope project webship-js -- node /path/to/webship-js-claude-plugin/src/index.js`.
 
-```json
-{
-  "mcpServers": {
-    "webship-js": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "github:webship/webship-js-claude-plugin#v1.0.0"],
-      "env": {}
-    }
-  }
-}
-```
+Claude Code does not read `mcpServers` from `.claude/settings.json`. Project servers go in `.mcp.json`, and each teammate approves a project server once, at the prompt in their first session or in `/mcp`. Installing the plugin needs no such approval.
 
-Leave out `--scope project` to register it for yourself only (local scope), or use `--scope user` for all your projects.
+## Use it in Claude Desktop
 
-Claude Code does not read `mcpServers` from `.claude/settings.json`: project servers go in `.mcp.json`, and `claude mcp add` writes them for you.
+Download `webship-js.mcpb` from the [latest release](https://github.com/webship/webship-js-claude-plugin/releases/latest) and open it, or drag it into Settings, then Extensions. Choose your test project folder when it asks. The extension runs the MCP server on your computer, so Node.js 24 or later must be installed. For the expert knowledge in Desktop chats, also add the skills (next section).
 
-### Approve the project server once
+## Use it on claude.ai (web, desktop and mobile apps)
 
-Claude Code does not start a server from a project's `.mcp.json` until you approve it. Each teammate approves the `webship-js` server once, at the prompt in their first session in the project, or in `/mcp`. Check it with:
+Skills are uploaded as zip files, one per skill, each with the skill's folder at its root. Download the zips from the [latest release](https://github.com/webship/webship-js-claude-plugin/releases/latest) (`skill-<name>.zip`), or build them with `npm run build` (they land in `dist/claude-ai-skills/`). Then:
+
+1. On claude.ai, open Settings, then Capabilities, and turn on code execution and file creation (skills need it; Pro, Max, Ultra, Team and Enterprise plans).
+2. In the Skills section, choose to upload a skill, and upload each zip. `automated-functional-testing` is the one to start with; add `webship-js-docs` for the step phrases, `webship-js-step-packs` for a platform, and the two book skills.
+3. On Team and Enterprise plans, an owner can add the skills for the whole organization.
+
+On claude.ai the skills give the knowledge: writing features, reviewing steps, triage, release gates. Running a suite needs your machine, so use Claude Code or Claude Desktop for that. A remote, read-only "knowledge" MCP connector for claude.ai is planned (see below).
+
+## Use it with the Claude API and the Agent SDK
+
+**Skills API.** Upload a skill zip once, then name it in requests that use the code execution tool:
 
 ```bash
-claude mcp list
+curl -X POST https://api.anthropic.com/v1/skills \
+  -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2026-10-21" \
+  -F "files[]=@automated-functional-testing.zip;filename=automated-functional-testing.zip"
 ```
 
-The plugin way (1) needs no such approval: installing the plugin is the approval.
+```python
+import anthropic
+
+client = anthropic.Anthropic()
+skill = client.skills.create(files=[open("automated-functional-testing.zip", "rb")])
+reply = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=4096,
+    container={"skills": [{"type": "custom", "skill_id": skill.id, "version": "latest"}]},
+    tools=[{"type": "code_execution_20250825", "name": "code_execution"}],
+    messages=[{"role": "user", "content": "Write a webship-js feature for a login form."}],
+)
+```
+
+```typescript
+import Anthropic, { toFile } from "@anthropic-ai/sdk";
+import fs from "node:fs";
+
+const client = new Anthropic();
+const skill = await client.skills.create({
+  files: [await toFile(fs.createReadStream("automated-functional-testing.zip"), "automated-functional-testing.zip")],
+});
+const reply = await client.messages.create({
+  model: "claude-opus-5-6",
+  max_tokens: 4096,
+  container: { skills: [{ type: "custom", skill_id: skill.id, version: "latest" }] },
+  tools: [{ type: "code_execution_20250825", name: "code_execution" }],
+  messages: [{ role: "user", content: "Write a webship-js feature for a login form." }],
+});
+```
+
+**Agent SDK.** Load the whole plugin (agents, skills and the MCP server) from a clone:
+
+```typescript
+import { query } from "@anthropic-ai/claude-agent-sdk";
+
+for await (const message of query({
+  prompt: "Run the @smoke tests in ./tests-e2e and explain any failure.",
+  options: { plugins: [{ type: "local", path: "./webship-js-claude-plugin" }] },
+})) console.log(message);
+```
+
+```python
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+async for message in query(
+    prompt="Run the @smoke tests in ./tests-e2e and explain any failure.",
+    options=ClaudeAgentOptions(plugins=[{"type": "local", "path": "./webship-js-claude-plugin"}]),
+):
+    print(message)
+```
+
+**MCP connector (Messages API).** The API's MCP connector reaches remote servers by URL only, so it cannot run the local server. It would connect to the planned remote knowledge server.
+
+### Planned: a remote knowledge server
+
+A remote server cannot run your local project. It can answer questions, though: look up steps and packs, docs, recipes and release gates. The plan is a read-only MCP server over HTTPS, built from the same knowledge files and with no user data. It would need a small Node.js host with TLS (a container or a serverless function) and a public URL. It is not deployed yet.
 
 ## The tools
 
@@ -99,12 +152,10 @@ The plugin way (1) needs no such approval: installing the plugin is the approval
 | `webshipjs_run_tests` | Run the suite with the project's own cucumber-js: everything, a tag expression, one feature (or `file:line`), or a scenario name. Returns passed or failed, the counts, and for each failure the step, the error, the failure screenshot and the failure page, plus the report paths. | `project_dir`, `tags`, `feature`, `name`, `timeout` (s) |
 | `webshipjs_generate_report` | Build the HTML (or PDF) report from the last run with webship-js `generate-reports`, and summarise it with the failures and their failure pages. | `project_dir`, `format` (`html`, `pdf`, `all`) |
 | `webshipjs_list_features` | List the feature files with their scenario counts, tags and scenarios (name and line). | `project_dir`, `tags` |
-| `webshipjs_list_steps` | The step reference, read from the installed webship-js, every `@webship-js/*` step pack and the project's own steps. | `category` (`categories`, `all`, `navigation`, `form`, `project`, a pack name, ...), `project_dir`, `search` |
+| `webshipjs_list_steps` | The step reference, read from the installed webship-js, every `@webship-js/*` step pack and the project's own steps. | `category`, `project_dir`, `search` |
 | `webshipjs_update_config` | Change `launchUrl`, `minWaitTime.page` and the step timeout in `cucumber.js`. | `project_dir`, `launch_url`, `min_wait_page`, `timeout` (ms) |
 
-Every tool takes `project_dir`, the folder that holds `cucumber.js`, read against the Claude Code project (default `.`). No tool reaches outside it, and everything the tools write is an ordinary file that shows up in `git diff`.
-
-It also serves two resources: `webshipjs://steps/all`, every step the project can use, one line each, and `webshipjs://tips`, the house rules for writing features.
+Every tool takes `project_dir`, read against the Claude Code project (default `.`); no tool reaches outside it. Resources: `webshipjs://steps/all`, `webshipjs://tips`, and `webshipjs://books/{book}/{chapter}` (a book chapter, fetched from its public repository and cached for a day).
 
 ### A failed run
 
@@ -116,33 +167,28 @@ Scenarios: 3 (2 passed, 1 failed)
 Failures:
 1. Cart checkout / An empty checkout shows the warning (tests/features/cart--checkout.feature:9)
    Step (line 11): Then I should see "Your cart is empty"
-   The text "Your cart is empty" was not found on the page.
+   The text "Your cart is empty" was not found on the page after 5 seconds.
    Screenshot: tests/screenshots/failed_20270101_120000.cart--checkout.feature_11.png
    Failure page: tests/screenshots/failed_20270101_120000.cart--checkout.feature_11.html
 
 Reports: JSON tests/reports/cucumber_report.json, HTML tests/reports/cucumber_report.html
 ```
 
-The same result comes back as structured content (`passed`, `counts`, `failures[]` with `screenshots` and `pages`, `failurePages`, `reports`), so Claude can open the failure page and the screenshot next.
+## The knowledge and where it comes from
 
-## In a conversation
+| Skill | Source | Licence | In the plugin |
+| --- | --- | --- | --- |
+| `webship-js-docs` | webship-js on npm (its `docs/` and step definitions) | MIT | bundled |
+| `webship-js-step-packs` | every `@webship-js/*-steps` package on npm, with links to webship.co/docs | MIT | bundled (steps and links) |
+| `automated-functional-testing-recipes` | github.com/webship/automated-functional-testing-recipes | all rights reserved | the index only; chapters read on demand |
+| `the-art-of-releasing` | github.com/webship/the-art-of-releasing | all rights reserved | the index only; chapters read on demand |
+| Webship Workspace docs | webship.co/docs/webship-workspace | GPL-2.0 | the index only, with links |
 
-```
-You: Set up a test project for https://mystore.ddev.site in tests-e2e
-You: Which steps can fill in a form?
-You: Write a login test and run it
-You: Rerun only @checkout
-You: Why did it fail? Show me the failure page
-```
+`knowledge-sources.json` records the versions and the date. `npm run refresh-knowledge` (`scripts/refresh-knowledge.sh`) rebuilds the knowledge from npm and GitHub. With `WEBSHIP_SITE_SOURCES` it also reads the webship.co generator sources, to link each step to its docs page.
 
-## Settings
+## Expert evals
 
-| Environment variable | Default | What it is |
-| --- | --- | --- |
-| `WEBSHIP_MCP_RUN_TIMEOUT` | `900` | Seconds before `webshipjs_run_tests` stops a run when no `timeout` is given. |
-| `WEBSHIP_MCP_INSTALL_TIMEOUT` | `900` | Seconds for `npm install webship-js` in `webshipjs_setup`. |
-
-The webship-js variables (`LAUNCH_URL`, `WEBSHIP_SCREENSHOT_DIR`, `WEBSHIP_REPORT_JSON`, `WEBSHIP_REPORT_OUT`, ...) are read the way webship-js reads them. Pass them with `claude mcp add -e NAME=value`.
+`npm run evals` runs ten prompts (`evals/cases.json`) through `claude -p` with the plugin loaded, and checks the answers. Every Gherkin line must be a real webship-js phrase, with no fixed waits and no `waitForTimeout`. The answers must also cite a recipe or chapter and hold the expected facts. `evals/last-run.json` keeps the last result.
 
 ## Development
 
@@ -150,24 +196,20 @@ The webship-js variables (`LAUNCH_URL`, `WEBSHIP_SCREENSHOT_DIR`, `WEBSHIP_REPOR
 git clone https://github.com/webship/webship-js-claude-plugin.git
 cd webship-js-claude-plugin
 npm install
-npm test
+npm test                  # the tools, the server, every skill and agent, the zips
+npm run build             # dist/claude-ai-skills/*.zip and dist/webship-js.mcpb
 claude plugin validate .
+claude --plugin-dir .     # try it without installing
 ```
 
-The tests run every tool against a tiny fixture project in `test/fixtures/tiny-project`, with a real cucumber-js run and no browser. CI runs them on Node.js 24 and 26.
-
-Try the plugin from the clone without installing it:
-
-```bash
-claude --plugin-dir .
-```
+CI runs the tests on Node.js 24 and 26.
 
 ## Links
 
 - webship-js: [npm](https://www.npmjs.com/package/webship-js), [GitHub](https://github.com/webship/webship-js), [docs](https://webship.co/docs/webship-js/2.0.x)
-- The book: [Automated Functional Testing Recipes](https://github.com/webship/automated-functional-testing-recipes)
+- Books: [Automated Functional Testing Recipes](https://webship.co/docs/books/automated-functional-testing-recipes), [The Art of Releasing](https://webship.co/docs/books/the-art-of-releasing)
 - Issues: [github.com/webship/webship-js-claude-plugin/issues](https://github.com/webship/webship-js-claude-plugin/issues)
 
 ## License
 
-MIT, the same as webship-js. See [LICENSE](LICENSE).
+MIT, the same as webship-js. See [LICENSE](LICENSE). The two books are copyright Rajab Natshah, all rights reserved; the plugin holds only their tables of contents.

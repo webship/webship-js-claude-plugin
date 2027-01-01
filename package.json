@@ -1,7 +1,7 @@
 {
   "name": "webship-js-claude-plugin",
-  "version": "1.0.0",
-  "description": "The webship-js test tools for Claude Code: an MCP server and Claude Code plugin that runs a webship-js suite, a tag or a feature and returns structured results with the failure pages.",
+  "version": "1.1.0",
+  "description": "The expert in automated functional testing with Cucumber.js and Playwright, through webship-js: a Claude Code plugin with agents, skills (the webship-js docs, every step pack, two books) and an MCP server that runs a suite, a tag or a feature and lists the failure pages.",
   "type": "module",
   "main": "src/index.js",
   "bin": {
@@ -10,7 +10,12 @@
   "files": [
     "src/",
     ".claude-plugin/",
+    "agents/",
+    "skills/",
+    "mcpb/",
     "assets/",
+    "scripts/",
+    "knowledge-sources.json",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -20,18 +25,25 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "build": "node scripts/build.mjs",
+    "refresh-knowledge": "bash scripts/refresh-knowledge.sh",
+    "evals": "node evals/run-evals.mjs"
   },
   "keywords": [
-    "webship-js",
-    "mcp",
-    "model-context-protocol",
+    "acceptance-testing",
+    "agent-skills",
+    "bdd",
     "claude-code",
     "claude-code-plugin",
     "cucumber",
+    "functional-testing",
+    "gherkin",
+    "mcp",
+    "model-context-protocol",
     "playwright",
-    "bdd",
-    "testing"
+    "testing",
+    "webship-js"
   ],
   "author": "Webship.co",
   "license": "MIT",

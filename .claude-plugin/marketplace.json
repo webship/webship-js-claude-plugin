@@ -9,7 +9,7 @@
     {
       "name": "webship-js",
       "source": "./",
-      "description": "The webship-js test tools: run the suite, a tag or a feature, and read the failures with their screenshots and failure pages.",
+      "description": "The expert in automated functional testing with Cucumber.js and Playwright, through webship-js: agents, skills and MCP tools.",
       "category": "testing"
     }
   ]

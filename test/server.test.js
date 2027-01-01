@@ -39,6 +39,8 @@ test('resources: the step list and the tips', async () => {
   const tips = await rpc('resources/read', { uri: 'webshipjs://tips' });
   assert.match(tips.result.contents[0].text, /page--test-category\.feature/);
   const missing = await rpc('resources/read', { uri: 'webshipjs://nope' });
+  const templates = await rpc('resources/templates/list', {});
+  assert.deepEqual(templates.result.resourceTemplates.map((t) => t.uriTemplate), ['webshipjs://books/{book}/{chapter}']);
   assert.equal(missing.error.code, -32002);
 });
 

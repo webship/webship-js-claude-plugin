@@ -2,6 +2,31 @@
 
 All notable changes to this project are listed here, newest first.
 
+## [1.1.0] - 2027-01-01
+
+### Added
+
+- Four agents: `webship-js-tester`, `webship-js-step-author`, `webship-js-debugger`, `webship-js-release-gate`. Each one loads the right skill for its task, and the step author keeps the webship-js steps standard (helpers only, waits from configuration, no literal timeouts, no sleeps).
+- The expert skill `automated-functional-testing`, with reference files that cite the recipes by number: Gherkin and scenarios, steps and packs, waits and flaky tests, selectors and data, CI and reports, accessibility, visual, API and network checks, debugging and triage, Cucumber.js and Playwright for webship-js users, and release gates.
+- Seven task skills: `webship-js-init`, `webship-js-create`, `webship-js-run`, `webship-js-debug`, `webship-js-custom-step`, `webship-js-audit`, `webship-js-steps`.
+- Four knowledge skills:
+  - `webship-js-docs`: the Webship JS 2.0.x docs and every built-in step, read from the code.
+  - `webship-js-step-packs`: 150 published packs and their steps.
+  - `automated-functional-testing-recipes` and `the-art-of-releasing`: the books' indexes, with chapters read on demand.
+- The book notes: fixes to Recipes 249 and 251-263 that are not yet in the book.
+- MCP resource template `webshipjs://books/{book}/{chapter}`: a chapter read from the book's public repository, cached for a day.
+- `scripts/refresh-knowledge.sh`: rebuilds the knowledge from npm, GitHub and the webship.co generator sources. `knowledge-sources.json` records the sources.
+- Release assets, built with `npm run build`:
+  - a skill zip per skill, for claude.ai and the Skills API;
+  - `webship-js.mcpb`, a Claude Desktop extension of the MCP server.
+- Tests that every `SKILL.md` and agent follows the Agent Skills and Claude Code rules, that the zips build, and that the plugin stays within the directory limits.
+- Ten expert evals (`npm run evals`).
+
+### Changed
+
+- The plugin, package and marketplace descriptions name it the expert in automated functional testing with Cucumber.js and Playwright, through webship-js.
+- README: what is inside, and how to use it in Claude Code, Claude Desktop, claude.ai, the Claude API and the Agent SDK.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
@@ -15,4 +40,5 @@ All notable changes to this project are listed here, newest first.
 - Standalone install with `claude mcp add --scope project`, which writes `.mcp.json`.
 - Unit tests for every tool against a tiny fixture project, and CI on Node.js 24 and 26.
 
+[1.1.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/webship/webship-js-claude-plugin/releases/tag/v1.0.0

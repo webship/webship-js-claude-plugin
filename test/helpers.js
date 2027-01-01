@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../src/server.js';
 import { resources, tools } from '../src/tools.js';
+import { bookTemplates } from '../src/books.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURE = path.join(here, 'fixtures', 'tiny-project');
@@ -22,7 +23,7 @@ export function cleanTmp() {
   fs.rmSync(TMP, { recursive: true, force: true });
 }
 
-export const server = createServer({ name: 'webship-js', version: 'test', tools, resources });
+export const server = createServer({ name: 'webship-js', version: 'test', tools, resources, resourceTemplates: bookTemplates });
 
 let id = 0;
 export async function rpc(method, params) {

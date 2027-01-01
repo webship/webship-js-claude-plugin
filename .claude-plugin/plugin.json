@@ -1,8 +1,8 @@
 {
   "name": "webship-js",
   "displayName": "Webship-js",
-  "version": "1.0.0",
-  "description": "The webship-js test tools: set up a project, write features and custom steps, run the suite, a tag or a feature, and read the failures with their screenshots and failure pages.",
+  "version": "1.1.0",
+  "description": "The expert in automated functional testing with Cucumber.js and Playwright, through webship-js: agents that write, run, debug and gate tests; skills with the webship-js docs, every step pack and two books; MCP tools that run a suite, a tag or a feature and list the failure pages.",
   "author": {
     "name": "Webship",
     "url": "https://webship.co"
@@ -10,11 +10,23 @@
   "homepage": "https://github.com/webship/webship-js-claude-plugin",
   "repository": "https://github.com/webship/webship-js-claude-plugin",
   "license": "MIT",
-  "keywords": ["webship-js", "testing", "bdd", "cucumber", "playwright", "mcp"],
+  "keywords": [
+    "webship-js",
+    "testing",
+    "functional-testing",
+    "acceptance-testing",
+    "bdd",
+    "gherkin",
+    "cucumber",
+    "playwright",
+    "mcp"
+  ],
   "mcpServers": {
     "webship-js": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/src/index.js"]
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/src/index.js"
+      ]
     }
   }
 }

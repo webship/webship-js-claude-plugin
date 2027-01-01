@@ -1,0 +1,286 @@
+# Webship Workspace docs (index)
+
+> Source: https://webship.co/docs/webship-workspace/1.0.x (from the site's generator source; the Workspace is GPL-2.0, so only titles and links are kept here). Generated 2027-01-01 by scripts/refresh-knowledge.sh.
+
+## Contents
+
+- Pages
+- Plugins
+
+Read a page with a web fetch of its link.
+
+## Pages
+
+- [Webship Workspace 1.0.x](https://webship.co/docs/webship-workspace/1.0.x)
+  - [Getting started](https://webship.co/docs/webship-workspace/1.0.x/getting-started)
+  - [Walkthroughs in pictures](https://webship.co/docs/webship-workspace/1.0.x/walkthroughs)
+  - [Runtimes: DDEV, Docker Compose, Podman, Kubernetes, Lando and Docksal](https://webship.co/docs/webship-workspace/1.0.x/runtimes)
+  - [User guide](https://webship.co/docs/webship-workspace/1.0.x/user-guide)
+  - [The dashboard, page by page](https://webship.co/docs/webship-workspace/1.0.x/dashboard)
+  - [Workspaces](https://webship.co/docs/webship-workspace/1.0.x/workspaces)
+  - [Workspace folders: kinds, types and settings](https://webship.co/docs/webship-workspace/1.0.x/workspace-folders)
+  - [Plugins](https://webship.co/docs/webship-workspace/1.0.x/plugins)
+    - [The plugin contract](https://webship.co/docs/webship-workspace/1.0.x/plugins/plugin-contract)
+    - [Drupal](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal)
+    - [Drupal CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-cms)
+    - [WordPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/wordpress)
+    - [Joomla](https://webship.co/docs/webship-workspace/1.0.x/plugins/joomla)
+    - [Odoo](https://webship.co/docs/webship-workspace/1.0.x/plugins/odoo)
+    - [Magento Open Source](https://webship.co/docs/webship-workspace/1.0.x/plugins/magento)
+    - [TYPO3](https://webship.co/docs/webship-workspace/1.0.x/plugins/typo3)
+    - [django CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/django-cms)
+    - [Astro](https://webship.co/docs/webship-workspace/1.0.x/plugins/astro)
+    - [Gatsby](https://webship.co/docs/webship-workspace/1.0.x/plugins/gatsby)
+    - [WooCommerce](https://webship.co/docs/webship-workspace/1.0.x/plugins/woocommerce)
+    - [Backdrop CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/backdrop-cms)
+    - [Craft CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/craft-cms)
+    - [Ghost](https://webship.co/docs/webship-workspace/1.0.x/plugins/ghost)
+    - [Django](https://webship.co/docs/webship-workspace/1.0.x/plugins/django)
+    - [Next.js](https://webship.co/docs/webship-workspace/1.0.x/plugins/nextjs)
+    - [Strapi](https://webship.co/docs/webship-workspace/1.0.x/plugins/strapi)
+    - [PrestaShop](https://webship.co/docs/webship-workspace/1.0.x/plugins/prestashop)
+    - [Docusaurus](https://webship.co/docs/webship-workspace/1.0.x/plugins/docusaurus)
+    - [Payload](https://webship.co/docs/webship-workspace/1.0.x/plugins/payload)
+    - [Discourse](https://webship.co/docs/webship-workspace/1.0.x/plugins/discourse)
+    - [Laravel](https://webship.co/docs/webship-workspace/1.0.x/plugins/laravel)
+    - [Filament](https://webship.co/docs/webship-workspace/1.0.x/plugins/filament)
+    - [Symfony](https://webship.co/docs/webship-workspace/1.0.x/plugins/symfony)
+    - [CodeIgniter](https://webship.co/docs/webship-workspace/1.0.x/plugins/codeigniter)
+    - [Bootstrap](https://webship.co/docs/webship-workspace/1.0.x/plugins/bootstrap)
+    - [UIkit](https://webship.co/docs/webship-workspace/1.0.x/plugins/uikit)
+    - [Flutter](https://webship.co/docs/webship-workspace/1.0.x/plugins/flutter)
+    - [Svelte](https://webship.co/docs/webship-workspace/1.0.x/plugins/svelte)
+    - [Vue](https://webship.co/docs/webship-workspace/1.0.x/plugins/vue)
+    - [Angular](https://webship.co/docs/webship-workspace/1.0.x/plugins/angular)
+    - [MediaWiki](https://webship.co/docs/webship-workspace/1.0.x/plugins/mediawiki)
+    - [Moodle](https://webship.co/docs/webship-workspace/1.0.x/plugins/moodle)
+    - [Keycloak](https://webship.co/docs/webship-workspace/1.0.x/plugins/keycloak)
+    - [Nextcloud](https://webship.co/docs/webship-workspace/1.0.x/plugins/nextcloud)
+    - [Spring Boot](https://webship.co/docs/webship-workspace/1.0.x/plugins/spring-boot)
+    - [ASP.NET Core](https://webship.co/docs/webship-workspace/1.0.x/plugins/aspnet-core)
+    - [Wagtail](https://webship.co/docs/webship-workspace/1.0.x/plugins/wagtail)
+    - [phpBB](https://webship.co/docs/webship-workspace/1.0.x/plugins/phpbb)
+    - [bbPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/bbpress)
+    - [Mautic](https://webship.co/docs/webship-workspace/1.0.x/plugins/mautic)
+    - [Penpot](https://webship.co/docs/webship-workspace/1.0.x/plugins/penpot)
+    - [BuddyPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/buddypress)
+    - [LearnPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/learnpress)
+    - [OpenCart](https://webship.co/docs/webship-workspace/1.0.x/plugins/opencart)
+    - [Roundcube](https://webship.co/docs/webship-workspace/1.0.x/plugins/roundcube)
+    - [OpenProject](https://webship.co/docs/webship-workspace/1.0.x/plugins/openproject)
+    - [Redmine](https://webship.co/docs/webship-workspace/1.0.x/plugins/redmine)
+    - [Gitea](https://webship.co/docs/webship-workspace/1.0.x/plugins/gitea)
+    - [Plane](https://webship.co/docs/webship-workspace/1.0.x/plugins/plane)
+    - [Leantime](https://webship.co/docs/webship-workspace/1.0.x/plugins/leantime)
+    - [Vikunja](https://webship.co/docs/webship-workspace/1.0.x/plugins/vikunja)
+    - [Kanboard](https://webship.co/docs/webship-workspace/1.0.x/plugins/kanboard)
+    - [Wekan](https://webship.co/docs/webship-workspace/1.0.x/plugins/wekan)
+    - [Taiga](https://webship.co/docs/webship-workspace/1.0.x/plugins/taiga)
+    - [FastAPI](https://webship.co/docs/webship-workspace/1.0.x/plugins/fastapi)
+    - [Immich](https://webship.co/docs/webship-workspace/1.0.x/plugins/immich)
+    - [Material UI](https://webship.co/docs/webship-workspace/1.0.x/plugins/material-ui)
+    - [Headless UI](https://webship.co/docs/webship-workspace/1.0.x/plugins/headless-ui)
+    - [Uptime Kuma](https://webship.co/docs/webship-workspace/1.0.x/plugins/uptime-kuma)
+    - [Home Assistant](https://webship.co/docs/webship-workspace/1.0.x/plugins/home-assistant)
+    - [Grafana](https://webship.co/docs/webship-workspace/1.0.x/plugins/grafana)
+    - [MantisBT](https://webship.co/docs/webship-workspace/1.0.x/plugins/mantisbt)
+    - [NestJS](https://webship.co/docs/webship-workspace/1.0.x/plugins/nestjs)
+    - [Phorge](https://webship.co/docs/webship-workspace/1.0.x/plugins/phorge)
+    - [Apache Superset](https://webship.co/docs/webship-workspace/1.0.x/plugins/superset)
+    - [Bugzilla](https://webship.co/docs/webship-workspace/1.0.x/plugins/bugzilla)
+    - [Flask](https://webship.co/docs/webship-workspace/1.0.x/plugins/flask)
+    - [Request Tracker](https://webship.co/docs/webship-workspace/1.0.x/plugins/request-tracker)
+    - [Vaultwarden](https://webship.co/docs/webship-workspace/1.0.x/plugins/vaultwarden)
+    - [osTicket](https://webship.co/docs/webship-workspace/1.0.x/plugins/osticket)
+    - [FreeScout](https://webship.co/docs/webship-workspace/1.0.x/plugins/freescout)
+    - [EspoCRM](https://webship.co/docs/webship-workspace/1.0.x/plugins/espocrm)
+    - [Express](https://webship.co/docs/webship-workspace/1.0.x/plugins/express)
+    - [Meilisearch](https://webship.co/docs/webship-workspace/1.0.x/plugins/meilisearch)
+    - [SuiteCRM](https://webship.co/docs/webship-workspace/1.0.x/plugins/suitecrm)
+    - [Jellyfin](https://webship.co/docs/webship-workspace/1.0.x/plugins/jellyfin)
+    - [Rails](https://webship.co/docs/webship-workspace/1.0.x/plugins/rails)
+    - [Jekyll](https://webship.co/docs/webship-workspace/1.0.x/plugins/jekyll)
+    - [Huginn](https://webship.co/docs/webship-workspace/1.0.x/plugins/huginn)
+    - [Bulma](https://webship.co/docs/webship-workspace/1.0.x/plugins/bulma)
+    - [AdminLTE](https://webship.co/docs/webship-workspace/1.0.x/plugins/adminlte)
+    - [daisyUI](https://webship.co/docs/webship-workspace/1.0.x/plugins/daisyui)
+    - [Paperless-ngx](https://webship.co/docs/webship-workspace/1.0.x/plugins/paperless-ngx)
+    - [Umami](https://webship.co/docs/webship-workspace/1.0.x/plugins/umami)
+    - [Metabase](https://webship.co/docs/webship-workspace/1.0.x/plugins/metabase)
+    - [Laravel Go](https://webship.co/docs/webship-workspace/1.0.x/plugins/laravel-go)
+    - [Matomo](https://webship.co/docs/webship-workspace/1.0.x/plugins/matomo)
+    - [Hugo](https://webship.co/docs/webship-workspace/1.0.x/plugins/hugo)
+    - [DokuWiki](https://webship.co/docs/webship-workspace/1.0.x/plugins/dokuwiki)
+    - [Statamic](https://webship.co/docs/webship-workspace/1.0.x/plugins/statamic)
+    - [CakePHP](https://webship.co/docs/webship-workspace/1.0.x/plugins/cakephp)
+    - [Shopware](https://webship.co/docs/webship-workspace/1.0.x/plugins/shopware)
+    - [Activepieces](https://webship.co/docs/webship-workspace/1.0.x/plugins/activepieces)
+    - [Contao](https://webship.co/docs/webship-workspace/1.0.x/plugins/contao)
+    - [React Router](https://webship.co/docs/webship-workspace/1.0.x/plugins/react-router)
+    - [AdonisJS](https://webship.co/docs/webship-workspace/1.0.x/plugins/adonisjs)
+    - [Phoenix](https://webship.co/docs/webship-workspace/1.0.x/plugins/phoenix)
+    - [Audio](https://webship.co/docs/webship-workspace/1.0.x/plugins/audio)
+    - [Demos](https://webship.co/docs/webship-workspace/1.0.x/plugins/demos)
+    - [Designs](https://webship.co/docs/webship-workspace/1.0.x/plugins/designs)
+    - [Dev](https://webship.co/docs/webship-workspace/1.0.x/plugins/dev)
+    - [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/docs)
+    - [Drupal modules](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-modules)
+    - [Drupal profiles](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-profiles)
+    - [Drupal recipes](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-recipes)
+    - [Drupal site templates](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-site-templates)
+    - [Drupal themes](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-themes)
+    - [Graphs](https://webship.co/docs/webship-workspace/1.0.x/plugins/graph)
+    - [Images](https://webship.co/docs/webship-workspace/1.0.x/plugins/images)
+    - [Libraries](https://webship.co/docs/webship-workspace/1.0.x/plugins/libraries)
+    - [Products](https://webship.co/docs/webship-workspace/1.0.x/plugins/products)
+    - [Projects](https://webship.co/docs/webship-workspace/1.0.x/plugins/projects)
+    - [RAG](https://webship.co/docs/webship-workspace/1.0.x/plugins/rag)
+    - [Sandboxes](https://webship.co/docs/webship-workspace/1.0.x/plugins/sandboxes)
+    - [Specs](https://webship.co/docs/webship-workspace/1.0.x/plugins/specs)
+    - [Test](https://webship.co/docs/webship-workspace/1.0.x/plugins/test)
+    - [Videos](https://webship.co/docs/webship-workspace/1.0.x/plugins/video)
+    - [Worklogs](https://webship.co/docs/webship-workspace/1.0.x/plugins/worklogs)
+    - [AI Agents](https://webship.co/docs/webship-workspace/1.0.x/plugins/ai-agents)
+    - [AI Commands](https://webship.co/docs/webship-workspace/1.0.x/plugins/ai-commands)
+    - [AI Prompts](https://webship.co/docs/webship-workspace/1.0.x/plugins/ai-prompts)
+    - [AI Skills](https://webship.co/docs/webship-workspace/1.0.x/plugins/ai-skills)
+    - [Acquia Cloud](https://webship.co/docs/webship-workspace/1.0.x/plugins/acquia)
+    - [AWS](https://webship.co/docs/webship-workspace/1.0.x/plugins/aws)
+    - [Azure](https://webship.co/docs/webship-workspace/1.0.x/plugins/azure)
+    - [cPanel](https://webship.co/docs/webship-workspace/1.0.x/plugins/cpanel)
+    - [DigitalOcean](https://webship.co/docs/webship-workspace/1.0.x/plugins/digitalocean)
+    - [GoDaddy](https://webship.co/docs/webship-workspace/1.0.x/plugins/godaddy)
+    - [Upsun](https://webship.co/docs/webship-workspace/1.0.x/plugins/upsun)
+    - [Bitbucket](https://webship.co/docs/webship-workspace/1.0.x/plugins/bitbucket)
+    - [GitHub](https://webship.co/docs/webship-workspace/1.0.x/plugins/github)
+    - [GitLab](https://webship.co/docs/webship-workspace/1.0.x/plugins/gitlab)
+    - [Docker Compose](https://webship.co/docs/webship-workspace/1.0.x/plugins/docker)
+    - [Docksal](https://webship.co/docs/webship-workspace/1.0.x/plugins/docksal)
+    - [Kubernetes](https://webship.co/docs/webship-workspace/1.0.x/plugins/kubernetes)
+    - [Lando](https://webship.co/docs/webship-workspace/1.0.x/plugins/lando)
+    - [Podman](https://webship.co/docs/webship-workspace/1.0.x/plugins/podman)
+    - [MariaDB](https://webship.co/docs/webship-workspace/1.0.x/plugins/mariadb)
+    - [MySQL](https://webship.co/docs/webship-workspace/1.0.x/plugins/mysql)
+    - [PostgreSQL](https://webship.co/docs/webship-workspace/1.0.x/plugins/postgresql)
+    - [SQLite](https://webship.co/docs/webship-workspace/1.0.x/plugins/sqlite)
+    - [Avatars](https://webship.co/docs/webship-workspace/1.0.x/plugins/avatar)
+    - [Git](https://webship.co/docs/webship-workspace/1.0.x/plugins/git)
+    - [Google Drive](https://webship.co/docs/webship-workspace/1.0.x/plugins/google-drive)
+    - [Web IDE](https://webship.co/docs/webship-workspace/1.0.x/plugins/ide)
+    - [Jira](https://webship.co/docs/webship-workspace/1.0.x/plugins/jira)
+    - [Screens and terminals](https://webship.co/docs/webship-workspace/1.0.x/plugins/screens)
+    - [Container base](https://webship.co/docs/webship-workspace/1.0.x/plugins/container)
+    - [Database base](https://webship.co/docs/webship-workspace/1.0.x/plugins/database)
+    - [Forge base](https://webship.co/docs/webship-workspace/1.0.x/plugins/forge)
+    - [Hosting base](https://webship.co/docs/webship-workspace/1.0.x/plugins/hosting)
+    - [Plugin API](https://webship.co/docs/webship-workspace/1.0.x/plugins/plugin-api)
+    - [Tracker base](https://webship.co/docs/webship-workspace/1.0.x/plugins/tracker)
+  - [Using plugins: a help guide](https://webship.co/docs/webship-workspace/1.0.x/plugins-guide)
+  - [Platform plugins on every runtime](https://webship.co/docs/webship-workspace/1.0.x/plugins-on-runtimes)
+  - [Testing](https://webship.co/docs/webship-workspace/1.0.x/testing)
+  - [AI items from any repository, into any AI CLI](https://webship.co/docs/webship-workspace/1.0.x/ai-items-any-cli)
+  - [Several AI providers on one spec](https://webship.co/docs/webship-workspace/1.0.x/ai-collaboration)
+  - [Releases](https://webship.co/docs/webship-workspace/1.0.x/releases)
+  - [Developer guide](https://webship.co/docs/webship-workspace/1.0.x/developer-guide)
+  - [Reference](https://webship.co/docs/webship-workspace/1.0.x/reference)
+
+## Plugins
+
+- [Drupal](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal) (`@webship.co/workspace-drupal`): Drupal for the Webship Workspace dashboard: one builder that makes a real Drupal core site in a container (Drupal 11, Drupal 12…
+- [Drupal CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/drupal-cms) (`@webship.co/workspace-drupal-cms`): Drupal CMS for the Webship Workspace dashboard: one builder that makes a real Drupal CMS site in a container (a release, a site…
+- [WordPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/wordpress) (`@webship.co/workspace-wordpress`): WordPress for the Webship Workspace dashboard: a builder that makes a real WordPress site in a container, a WP-CLI tool for the…
+- [Joomla](https://webship.co/docs/webship-workspace/1.0.x/plugins/joomla) (`@webship.co/workspace-joomla`): Joomla for the Webship Workspace dashboard: a builder that makes a real Joomla site in a container, a Joomla CLI tool for the…
+- [Odoo](https://webship.co/docs/webship-workspace/1.0.x/plugins/odoo) (`@webship.co/workspace-odoo`): Odoo Community for the Webship Workspace dashboard: a builder that makes a real Odoo site in containers, an odoo-bin tool for…
+- [Magento Open Source](https://webship.co/docs/webship-workspace/1.0.x/plugins/magento) (`@webship.co/workspace-magento`): Magento Open Source for the Webship Workspace dashboard: a builder that makes a real Magento Open Source store in a container…
+- [TYPO3](https://webship.co/docs/webship-workspace/1.0.x/plugins/typo3) (`@webship.co/workspace-typo3`): TYPO3 for the Webship Workspace dashboard: a builder that makes a real TYPO3 site in a container, a typo3 console tool for the…
+- [django CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/django-cms) (`@webship.co/workspace-django-cms`): django CMS for the Webship Workspace dashboard: a builder that makes a real django CMS site in a container, a manage.py tool…
+- [Astro](https://webship.co/docs/webship-workspace/1.0.x/plugins/astro) (`@webship.co/workspace-astro`): Astro for the Webship Workspace dashboard: a builder that makes a real Astro site from a template in a container, builds it to…
+- [Gatsby](https://webship.co/docs/webship-workspace/1.0.x/plugins/gatsby) (`@webship.co/workspace-gatsby`): Gatsby for the Webship Workspace dashboard: a builder that makes a real Gatsby site from a starter in a container, builds it to…
+- [WooCommerce](https://webship.co/docs/webship-workspace/1.0.x/plugins/woocommerce) (`@webship.co/workspace-woocommerce`): WooCommerce for the Webship Workspace dashboard, on top of its WordPress plugin (@webship.co/workspace-wordpress): a builder…
+- [Backdrop CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/backdrop-cms) (`@webship.co/workspace-backdrop-cms`): Backdrop CMS for the Webship Workspace dashboard: a builder that makes a real Backdrop CMS site in a container, a Bee tool for…
+- [Craft CMS](https://webship.co/docs/webship-workspace/1.0.x/plugins/craft-cms) (`@webship.co/workspace-craft-cms`): Craft CMS for the Webship Workspace dashboard: a builder that makes a real Craft CMS site in a container, a craft console tool…
+- [Ghost](https://webship.co/docs/webship-workspace/1.0.x/plugins/ghost) (`@webship.co/workspace-ghost`): Ghost for the Webship Workspace dashboard: a builder that makes a real, self-hosted Ghost site in a container, a Ghost-CLI tool…
+- [Django](https://webship.co/docs/webship-workspace/1.0.x/plugins/django) (`@webship.co/workspace-django`): Django for the Webship Workspace dashboard: a builder that makes a real Django site in a container (a plain project made with…
+- [Next.js](https://webship.co/docs/webship-workspace/1.0.x/plugins/nextjs) (`@webship.co/workspace-nextjs`): Next.js for the Webship Workspace dashboard: a builder that makes a real Next.js app in a container with create-next-app — the…
+- [Strapi](https://webship.co/docs/webship-workspace/1.0.x/plugins/strapi) (`@webship.co/workspace-strapi`): Strapi for the Webship Workspace dashboard: a builder that makes a real Strapi app in a container (made with the official…
+- [PrestaShop](https://webship.co/docs/webship-workspace/1.0.x/plugins/prestashop) (`@webship.co/workspace-prestashop`): PrestaShop for the Webship Workspace dashboard: a builder that makes a real PrestaShop shop in a container, a console tool for…
+- [Docusaurus](https://webship.co/docs/webship-workspace/1.0.x/plugins/docusaurus) (`@webship.co/workspace-docusaurus`): Docusaurus for the Webship Workspace dashboard: a builder that makes a real Docusaurus documentation site in a container with…
+- [Payload](https://webship.co/docs/webship-workspace/1.0.x/plugins/payload) (`@webship.co/workspace-payload`): Payload for the Webship Workspace dashboard: a builder that makes a real Payload app in a container (made with the official…
+- [Discourse](https://webship.co/docs/webship-workspace/1.0.x/plugins/discourse) (`@webship.co/workspace-discourse`): Discourse for the Webship Workspace dashboard: a builder that makes a real Discourse forum in containers (installed the…
+- [Laravel](https://webship.co/docs/webship-workspace/1.0.x/plugins/laravel) (`@webship.co/workspace-laravel`): Laravel for the Webship Workspace dashboard: a builder that makes a real Laravel app in a container with the official installer…
+- [Filament](https://webship.co/docs/webship-workspace/1.0.x/plugins/filament) (`@webship.co/workspace-filament`): Filament for the Webship Workspace dashboard, on top of its Laravel plugin (@webship.co/workspace-laravel): a builder that…
+- [Symfony](https://webship.co/docs/webship-workspace/1.0.x/plugins/symfony) (`@webship.co/workspace-symfony`): Symfony for the Webship Workspace dashboard: a builder that makes a real Symfony app in a container, a new web app as the…
+- [CodeIgniter](https://webship.co/docs/webship-workspace/1.0.x/plugins/codeigniter) (`@webship.co/workspace-codeigniter`): CodeIgniter for the Webship Workspace dashboard: a builder that makes a real CodeIgniter app in a container from the official…
+- [Bootstrap](https://webship.co/docs/webship-workspace/1.0.x/plugins/bootstrap) (`@webship.co/workspace-bootstrap`): Bootstrap for the Webship Workspace dashboard: a builder that serves the components demo site of the Bootstrap step pack in a…
+- [UIkit](https://webship.co/docs/webship-workspace/1.0.x/plugins/uikit) (`@webship.co/workspace-uikit`): UIkit for the Webship Workspace dashboard: a builder that serves the components demo site of the UIkit step pack in a container…
+- [Flutter](https://webship.co/docs/webship-workspace/1.0.x/plugins/flutter) (`@webship.co/workspace-flutter`): Flutter for the Webship Workspace dashboard: a builder that builds a Flutter web app in a container of its own and serves the…
+- [Svelte](https://webship.co/docs/webship-workspace/1.0.x/plugins/svelte) (`@webship.co/workspace-svelte`): Svelte for the Webship Workspace dashboard: a builder that makes a SvelteKit app with the official create flow (or takes one…
+- [Vue](https://webship.co/docs/webship-workspace/1.0.x/plugins/vue) (`@webship.co/workspace-vue`): Vue for the Webship Workspace dashboard: a builder that makes a Nuxt app with Nuxt's create tool (or takes one from its…
+- [Angular](https://webship.co/docs/webship-workspace/1.0.x/plugins/angular) (`@webship.co/workspace-angular`): Angular for the Webship Workspace dashboard: a builder that makes an Angular app with the Angular CLI (or takes one from its…
+- [MediaWiki](https://webship.co/docs/webship-workspace/1.0.x/plugins/mediawiki) (`@webship.co/workspace-mediawiki`): MediaWiki for the Webship Workspace dashboard: a builder that makes a real wiki in a container from the MediaWiki release…
+- [Moodle](https://webship.co/docs/webship-workspace/1.0.x/plugins/moodle) (`@webship.co/workspace-moodle`): Moodle for the Webship Workspace dashboard: a builder that makes a real Moodle learning site in a container from the release…
+- [Keycloak](https://webship.co/docs/webship-workspace/1.0.x/plugins/keycloak) (`@webship.co/workspace-keycloak`): Keycloak for the Webship Workspace dashboard: a builder that makes a real Keycloak sign-in server in containers (the official…
+- [Nextcloud](https://webship.co/docs/webship-workspace/1.0.x/plugins/nextcloud) (`@webship.co/workspace-nextcloud`): Nextcloud for the Webship Workspace dashboard: a builder that makes a real Nextcloud file and collaboration server in…
+- [Spring Boot](https://webship.co/docs/webship-workspace/1.0.x/plugins/spring-boot) (`@webship.co/workspace-spring-boot`): Spring Boot for the Webship Workspace dashboard: a builder that makes a real Spring Boot app in containers (a new app made with…
+- [ASP.NET Core](https://webship.co/docs/webship-workspace/1.0.x/plugins/aspnet-core) (`@webship.co/workspace-aspnet-core`): ASP.NET Core for the Webship Workspace dashboard: a builder that makes a real ASP.NET Core app in containers (an app made with…
+- [Wagtail](https://webship.co/docs/webship-workspace/1.0.x/plugins/wagtail) (`@webship.co/workspace-wagtail`): Wagtail for the Webship Workspace dashboard: a builder that makes a real Wagtail site in containers (a new project made with…
+- [phpBB](https://webship.co/docs/webship-workspace/1.0.x/plugins/phpbb) (`@webship.co/workspace-phpbb`): phpBB for the Webship Workspace dashboard: a builder that makes a real phpBB board (a forum) in containers, from its release…
+- [bbPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/bbpress) (`@webship.co/workspace-bbpress`): bbPress for the Webship Workspace dashboard, on top of its WordPress plugin (@webship.co/workspace-wordpress): a builder that…
+- [Mautic](https://webship.co/docs/webship-workspace/1.0.x/plugins/mautic) (`@webship.co/workspace-mautic`): Mautic, the open-source marketing automation platform, for the Webship Workspace dashboard: a builder that makes a real Mautic…
+- [Penpot](https://webship.co/docs/webship-workspace/1.0.x/plugins/penpot) (`@webship.co/workspace-penpot`): Penpot, the open-source design and prototyping platform, for the Webship Workspace dashboard: a builder that makes a real…
+- [BuddyPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/buddypress) (`@webship.co/workspace-buddypress`): BuddyPress for the Webship Workspace dashboard, on top of its WordPress plugin (@webship.co/workspace-wordpress): a builder…
+- [LearnPress](https://webship.co/docs/webship-workspace/1.0.x/plugins/learnpress) (`@webship.co/workspace-learnpress`): LearnPress for the Webship Workspace dashboard, on top of its WordPress plugin (@webship.co/workspace-wordpress): a builder…
+- [OpenCart](https://webship.co/docs/webship-workspace/1.0.x/plugins/opencart) (`@webship.co/workspace-opencart`): OpenCart for the Webship Workspace dashboard: a builder that makes a real shop in a container — the latest OpenCart 4 from the…
+- [Roundcube](https://webship.co/docs/webship-workspace/1.0.x/plugins/roundcube) (`@webship.co/workspace-roundcube`): Roundcube for the Webship Workspace dashboard: a builder that makes a real webmail in a container — the latest Roundcube 1.x…
+- [OpenProject](https://webship.co/docs/webship-workspace/1.0.x/plugins/openproject) (`@webship.co/workspace-openproject`): OpenProject, the open-source project management software, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Redmine](https://webship.co/docs/webship-workspace/1.0.x/plugins/redmine) (`@webship.co/workspace-redmine`): Redmine, the open-source project management and issue tracking software, for the Webship Workspace, a container-based workspace…
+- [Gitea](https://webship.co/docs/webship-workspace/1.0.x/plugins/gitea) (`@webship.co/workspace-gitea`): Gitea and Forgejo, the open-source self-hosted Git forges, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Plane](https://webship.co/docs/webship-workspace/1.0.x/plugins/plane) (`@webship.co/workspace-plane`): Plane, the open-source project and work management software (its Community Edition), for the Webship Workspace, a…
+- [Leantime](https://webship.co/docs/webship-workspace/1.0.x/plugins/leantime) (`@webship.co/workspace-leantime`): Leantime, the open-source project management software, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Vikunja](https://webship.co/docs/webship-workspace/1.0.x/plugins/vikunja) (`@webship.co/workspace-vikunja`): Vikunja, the open-source to-do and project management app, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Kanboard](https://webship.co/docs/webship-workspace/1.0.x/plugins/kanboard) (`@webship.co/workspace-kanboard`): Kanboard, the open-source Kanban project management software, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Wekan](https://webship.co/docs/webship-workspace/1.0.x/plugins/wekan) (`@webship.co/workspace-wekan`): Wekan, the open-source kanban board, for the Webship Workspace, a container-based workspace (DDEV by default).
+- [Taiga](https://webship.co/docs/webship-workspace/1.0.x/plugins/taiga) (`@webship.co/workspace-taiga`): Taiga, the open-source agile project management platform, for the Webship Workspace, a container-based workspace (DDEV by…
+- [FastAPI](https://webship.co/docs/webship-workspace/1.0.x/plugins/fastapi) (`@webship.co/workspace-fastapi`): FastAPI for the Webship Workspace dashboard: a builder that makes a FastAPI app from the official full-stack template (or takes…
+- [Immich](https://webship.co/docs/webship-workspace/1.0.x/plugins/immich) (`@webship.co/workspace-immich`): Immich for the Webship Workspace dashboard.
+- [Material UI](https://webship.co/docs/webship-workspace/1.0.x/plugins/material-ui) (`@webship.co/workspace-material-ui`): Material UI for the Webship Workspace dashboard: a builder that makes an app with Material UI's own Vite starter (or takes one…
+- [Headless UI](https://webship.co/docs/webship-workspace/1.0.x/plugins/headless-ui) (`@webship.co/workspace-headless-ui`): Headless UI for the Webship Workspace dashboard: a builder that makes an app with Headless UI (the Headless UI step pack's…
+- [Uptime Kuma](https://webship.co/docs/webship-workspace/1.0.x/plugins/uptime-kuma) (`@webship.co/workspace-uptime-kuma`): Uptime Kuma for the Webship Workspace dashboard.
+- [Home Assistant](https://webship.co/docs/webship-workspace/1.0.x/plugins/home-assistant) (`@webship.co/workspace-home-assistant`): Home Assistant for the Webship Workspace dashboard.
+- [Grafana](https://webship.co/docs/webship-workspace/1.0.x/plugins/grafana) (`@webship.co/workspace-grafana`): Grafana for the Webship Workspace dashboard.
+- [MantisBT](https://webship.co/docs/webship-workspace/1.0.x/plugins/mantisbt) (`@webship.co/workspace-mantisbt`): MantisBT, the open-source issue tracker, for the Webship Workspace, a container-based workspace (DDEV by default).
+- [NestJS](https://webship.co/docs/webship-workspace/1.0.x/plugins/nestjs) (`@webship.co/workspace-nestjs`): NestJS for the Webship Workspace dashboard: a builder that makes a NestJS app with the framework's own command-line tool (or…
+- [Phorge](https://webship.co/docs/webship-workspace/1.0.x/plugins/phorge) (`@webship.co/workspace-phorge`): Phorge, the open-source software development platform, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Apache Superset](https://webship.co/docs/webship-workspace/1.0.x/plugins/superset) (`@webship.co/workspace-superset`): Apache Superset for the Webship Workspace dashboard: a builder that runs Superset from its official image by digest (6.1.0, or…
+- [Bugzilla](https://webship.co/docs/webship-workspace/1.0.x/plugins/bugzilla) (`@webship.co/workspace-bugzilla`): Bugzilla, the open-source bug tracker, for the Webship Workspace, a container-based workspace (DDEV by default).
+- [Flask](https://webship.co/docs/webship-workspace/1.0.x/plugins/flask) (`@webship.co/workspace-flask`): Flask for the Webship Workspace dashboard: a builder that makes a Flask app (the official tutorial app, Flaskr, at a line of…
+- [Request Tracker](https://webship.co/docs/webship-workspace/1.0.x/plugins/request-tracker) (`@webship.co/workspace-request-tracker`): Request Tracker (RT), the open-source ticket tracking system, for the Webship Workspace, a container-based workspace (DDEV by…
+- [Vaultwarden](https://webship.co/docs/webship-workspace/1.0.x/plugins/vaultwarden) (`@webship.co/workspace-vaultwarden`): Vaultwarden for the Webship Workspace dashboard: a builder that runs Vaultwarden, the self-hosted password manager server, from…
+- [osTicket](https://webship.co/docs/webship-workspace/1.0.x/plugins/osticket) (`@webship.co/workspace-osticket`): osTicket, the open-source helpdesk ticket system, for the Webship Workspace, a container-based workspace (DDEV by default).
+- [FreeScout](https://webship.co/docs/webship-workspace/1.0.x/plugins/freescout) (`@webship.co/workspace-freescout`): FreeScout, the open-source help desk and shared mailbox, for the Webship Workspace, a container-based workspace (DDEV by…
+- [EspoCRM](https://webship.co/docs/webship-workspace/1.0.x/plugins/espocrm) (`@webship.co/workspace-espocrm`): EspoCRM, the open-source CRM, for the Webship Workspace, a container-based workspace (DDEV by default).
+- [Express](https://webship.co/docs/webship-workspace/1.0.x/plugins/express) (`@webship.co/workspace-express`): Express for the Webship Workspace dashboard: a builder that makes an Express app (the step pack's own demo app at a line of…
+- [Meilisearch](https://webship.co/docs/webship-workspace/1.0.x/plugins/meilisearch) (`@webship.co/workspace-meilisearch`): Meilisearch for the Webship Workspace dashboard: a builder that runs the Meilisearch search engine from its official image; the…
+- [SuiteCRM](https://webship.co/docs/webship-workspace/1.0.x/plugins/suitecrm) (`@webship.co/workspace-suitecrm`): SuiteCRM, the open-source CRM, for the Webship Workspace, a container-based workspace (DDEV by default).
+- [Jellyfin](https://webship.co/docs/webship-workspace/1.0.x/plugins/jellyfin) (`@webship.co/workspace-jellyfin`): Jellyfin for the Webship Workspace dashboard: a builder that runs the Jellyfin media server from its official image, with media…
+- [Rails](https://webship.co/docs/webship-workspace/1.0.x/plugins/rails) (`@webship.co/workspace-rails`): Ruby on Rails for the Webship Workspace dashboard: a builder that makes a Rails app of the framework's own parts on the…
+- [Jekyll](https://webship.co/docs/webship-workspace/1.0.x/plugins/jekyll) (`@webship.co/workspace-jekyll`): Jekyll for the Webship Workspace dashboard: a builder that makes a static site with Jekyll on the official Ruby image, serves…
+- [Huginn](https://webship.co/docs/webship-workspace/1.0.x/plugins/huginn) (`@webship.co/workspace-huginn`): Huginn for the Webship Workspace dashboard: a builder that runs Huginn — agents that watch, gather and act for a person — from…
+- [Bulma](https://webship.co/docs/webship-workspace/1.0.x/plugins/bulma) (`@webship.co/workspace-bulma`): Bulma for the Webship Workspace dashboard: a builder that serves the components demo site of the Bulma step pack in a container…
+- [AdminLTE](https://webship.co/docs/webship-workspace/1.0.x/plugins/adminlte) (`@webship.co/workspace-adminlte`): AdminLTE for the Webship Workspace dashboard: a builder that serves the components demo site of the AdminLTE step pack in a…
+- [daisyUI](https://webship.co/docs/webship-workspace/1.0.x/plugins/daisyui) (`@webship.co/workspace-daisyui`): daisyUI for the Webship Workspace dashboard: a builder that serves the components demo site of the daisyUI step pack in a…
+- [Paperless-ngx](https://webship.co/docs/webship-workspace/1.0.x/plugins/paperless-ngx) (`@webship.co/workspace-paperless-ngx`): Paperless-ngx for the Webship Workspace dashboard: a builder that runs Paperless-ngx (the archive that reads, files and finds a…
+- [Umami](https://webship.co/docs/webship-workspace/1.0.x/plugins/umami) (`@webship.co/workspace-umami`): Umami for the Webship Workspace dashboard: a builder that runs Umami (privacy-friendly web analytics) from its official image…
+- [Metabase](https://webship.co/docs/webship-workspace/1.0.x/plugins/metabase) (`@webship.co/workspace-metabase`): Metabase for the Webship Workspace dashboard: a builder that runs Metabase (business intelligence: questions, dashboards and…
+- [Laravel Go](https://webship.co/docs/webship-workspace/1.0.x/plugins/laravel-go) (`@webship.co/workspace-laravel-go`): Laravel's Go edition for the Webship Workspace dashboard: a builder that makes a real app in containers with the official…
+- [Matomo](https://webship.co/docs/webship-workspace/1.0.x/plugins/matomo) (`@webship.co/workspace-matomo`): Matomo, the open-source web analytics, for the Webship Workspace, container-based (DDEV by default).
+- [Hugo](https://webship.co/docs/webship-workspace/1.0.x/plugins/hugo) (`@webship.co/workspace-hugo`): Hugo, the static site generator, for the Webship Workspace, container-based (DDEV by default).
+- [DokuWiki](https://webship.co/docs/webship-workspace/1.0.x/plugins/dokuwiki) (`@webship.co/workspace-dokuwiki`): DokuWiki, the open-source wiki that keeps its pages in files, for the Webship Workspace, container-based (DDEV by default).
+- [Statamic](https://webship.co/docs/webship-workspace/1.0.x/plugins/statamic) (`@webship.co/workspace-statamic`): Statamic, the flat-file CMS built on Laravel, for the Webship Workspace, container-based (DDEV by default).
+- [CakePHP](https://webship.co/docs/webship-workspace/1.0.x/plugins/cakephp) (`@webship.co/workspace-cakephp`): CakePHP for the Webship Workspace dashboard: a builder that makes a real CakePHP app in a container from the official app…
+- [Shopware](https://webship.co/docs/webship-workspace/1.0.x/plugins/shopware) (`@webship.co/workspace-shopware`): Shopware 6, the open-source e-commerce platform, for the Webship Workspace, container-based (DDEV by default).
+- [Activepieces](https://webship.co/docs/webship-workspace/1.0.x/plugins/activepieces) (`@webship.co/workspace-activepieces`): @webship.co/workspace-activepieces Activepieces for the Webship Workspace dashboard: a builder that runs Activepieces, the…
+- [Contao](https://webship.co/docs/webship-workspace/1.0.x/plugins/contao) (`@webship.co/workspace-contao`): Contao for the Webship Workspace dashboard: a builder that makes a real Contao site in a container from the Managed Edition…
+- [React Router](https://webship.co/docs/webship-workspace/1.0.x/plugins/react-router) (`@webship.co/workspace-react-router`): React Router for the Webship Workspace dashboard: a builder that makes a real app in the framework mode of React Router (the…
+- [AdonisJS](https://webship.co/docs/webship-workspace/1.0.x/plugins/adonisjs) (`@webship.co/workspace-adonisjs`): AdonisJS for the Webship Workspace dashboard: a builder that makes a real AdonisJS app in a container with the official…
+- [Phoenix](https://webship.co/docs/webship-workspace/1.0.x/plugins/phoenix) (`@webship.co/workspace-phoenix`): Phoenix for the Webship Workspace dashboard: a builder that makes a real Phoenix app in a container with the official installer…

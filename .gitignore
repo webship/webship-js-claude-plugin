@@ -2,3 +2,4 @@
 test/.tmp/
 *.log
 .DS_Store
+/dist/

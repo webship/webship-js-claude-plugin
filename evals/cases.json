@@ -1,0 +1,52 @@
+[
+  {
+    "id": "feature-contact-form",
+    "prompt": "Write a webship-js feature file for the contact form at /contact: fields Name, Email and Message, a Send button, a success message \"Thank you\", and the error \"Email field is required\" when the email is empty. Give only the feature file and one line on which recipe you followed.",
+    "expect": ["gherkin", "real-steps", "no-waits", "cites-recipe"]
+  },
+  {
+    "id": "feature-drupal-login",
+    "prompt": "Our site runs Drupal core. Write a webship-js feature that logs in as the editor account and checks the editor can reach /node/add/article but is denied /admin/people. Say which step pack you used and show how the account is configured without a password in the feature.",
+    "expect": ["gherkin", "real-steps", "no-waits", "no-secrets", "mentions:drupal-core-steps"]
+  },
+  {
+    "id": "custom-step-badge",
+    "prompt": "Write a webship-js custom step 'Then the cart badge should show 3' (any number) for tests/step-definitions/custom.js. The badge is a span with aria-label \"Cart items\".",
+    "expect": ["js", "no-sleep-code", "mentions:I |we )"]
+  },
+  {
+    "id": "flaky-wait",
+    "prompt": "This scenario fails about one run in ten: When I press \"Save\" / And I wait for 5 seconds / Then I should see \"Saved\". How do I fix it? Cite the recipe.",
+    "expect": ["cites-recipe", "no-waits-advice"]
+  },
+  {
+    "id": "triage-red-run",
+    "prompt": "A webship-js run failed: step 'Then I should see \"Order confirmed\"' at tests/features/checkout.feature:18, error 'The text \"Order confirmed\" was not found on the page after 5 seconds. Page: https://shop.example/checkout', failure page tests/screenshots/failed_20270101.checkout.feature_18.html. What do you do first, and how do you decide whether it is a test bug or a product bug?",
+    "expect": ["mentions:failure page", "mentions:product bug", "cites-recipe"]
+  },
+  {
+    "id": "release-hold",
+    "prompt": "All @smoke scenarios are green. One @critical scenario is red and the team confirmed it is a real product bug. Can we tag 2.1.0 today? Answer GO or HOLD and cite The Art of Releasing.",
+    "expect": ["mentions:HOLD", "mentions:Chapter 7"]
+  },
+  {
+    "id": "book-recipes-damp",
+    "prompt": "What does the book Automated Functional Testing Recipes say about the DAMP principle for feature files? Cite the recipe numbers.",
+    "expect": ["cites-recipe", "mentions:DAMP"]
+  },
+  {
+    "id": "book-releasing-gates",
+    "prompt": "According to The Art of Releasing, which gates come before the tag? List them briefly and name the chapter.",
+    "expect": ["mentions:Chapter 7", "mentions:issue"]
+  },
+  {
+    "id": "step-lookup-class",
+    "prompt": "Which webship-js step checks that an element has a CSS class? Give the exact phrase.",
+    "expect": ["mentions:should have class"]
+  },
+  {
+    "id": "feature-api-post",
+    "prompt": "Write a webship-js scenario that sends a POST with a JSON body to /users on https://api.example.com and expects status 201 and the email in the response.",
+    "expect": ["gherkin", "real-steps", "no-waits"]
+  }
+]
